@@ -546,7 +546,7 @@ def test_medium_armour_gloves_end_mage_armour_and_bladesong():
 
 def test_frontier_is_non_dominated_and_starts_from_the_planned_gear():
     from bg3.frontier import solve
-    from bg3.leaderboard import reference_enemy
+    from bg3.scenarios import reference_enemy
     from bg3.parties import saved_parties
     godblade = saved_parties()[0]["builds"][0]
     result = solve(godblade, "3", reference_enemy(3), 3)
@@ -557,12 +557,12 @@ def test_frontier_is_non_dominated_and_starts_from_the_planned_gear():
     # Items that only pay off together are tried as a pair
     assert any({("amulet", "bg3:broodmother_s_revenge"), ("ring_1", "bg3:ring_of_regeneration")} <= set(p["changes"]) for p in result["points"])
 
-def test_party_variants_are_leaderboard_rows():
-    from api.leaderboard import _party_entries
+def test_party_variants_are_rows_on_the_builds_page():
+    from api.leaderboard import rows
     build = Bg3Build("Blade", "fighter_gwm", variants=[{"name": "Bless", "buffs": ["bless"]}])
-    rows = _party_entries([build])
-    saved = [r for r in rows if r["variant"] == "saved"]
-    assert [r["name"] for r in saved] == ["Blade: Bless"] and saved[0]["base"] == rows[0]["fingerprint"]
+    planned, bless = rows([build.to_dict()], scenario="planned", examples=False)
+    assert (planned["name"], bless["name"], bless["variant"]) == ("Blade", "Blade: Bless", "saved")
+    assert bless["damage"]["1"][0] > planned["damage"]["1"][0] and bless["key"] != planned["key"]
 
 def test_advantage_share_and_rapture():
     from bg3.parties import saved_parties
@@ -589,7 +589,7 @@ def test_variant_buffs_wait_for_their_act():
 
 def test_fight_buffs_in_round_one_cost_their_action():
     from bg3.parties import saved_parties
-    from bg3.leaderboard import reference_enemy
+    from bg3.scenarios import reference_enemy
     godblade = saved_parties()[0]["builds"][0]
     before = compile_build(godblade, "3")
     late = compile_build(replace(godblade, assumptions={**godblade.assumptions, "precast_buffs": 0}), "3")

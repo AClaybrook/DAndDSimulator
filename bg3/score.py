@@ -13,7 +13,7 @@ from bg3.character import Bg3Character, class_levels, class_order, feat_opportun
 from bg3.checkpoints import act_level
 from bg3.defence import armour_class, hit_chance
 from bg3.items import reverberation_per_round
-from computations.analytic import expected_damage_vs_enemies
+from computations.analytic import expected_damage_by_enemies
 
 WEIGHTS = {"damage": 35, "aoe": 10, "defence": 25, "control": 10, "support": 10, "utility": 10}
 # References per act: what a strong build does (from the planner's example rankings at levels 5, 8 and 12)
@@ -147,8 +147,7 @@ def score(build, act, enemy, rounds_per_fight=3, attack_bonus=6, weights=None):
     act = str(act)
     weights = weights or WEIGHTS
     character = compile_build(build, act)
-    single = expected_damage_vs_enemies(character, enemy, rounds_per_fight, 1)
-    group = expected_damage_vs_enemies(character, enemy, rounds_per_fight, 3)
+    single, group = expected_damage_by_enemies(character, enemy, rounds_per_fight, (1, 3)).values()
     ac, _ = armour_class(build, act)
     hp = hit_points(build, act)
     ehp = hp / hit_chance(ac, attack_bonus)

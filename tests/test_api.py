@@ -90,12 +90,10 @@ def test_planner_endpoints():
     assert advice["suggestions"]
     assert client.get("/api/planner/example", params={"name": "nope"}).status_code == 404
 
-def test_leaderboard_and_map_endpoints():
+def test_saved_runs_and_map_endpoints():
     party = client.get("/api/planner/options").json()["defaultParty"]
-    rows = client.post("/api/leaderboard/entries", json={"party": party}).json()
-    mine = [r for r in rows if r["source"] == "Your party"]
-    assert len(mine) >= 4 and all("reliable@1" in r["damage"] for r in mine)
-    assert len({r["key"] for r in rows}) == len(rows)
+    runs = client.get("/api/leaderboard/runs").json()
+    assert all("reliable@1" in r["damage"] for r in client.get(f"/api/leaderboard/runs/{runs[0]['id']}").json())
     data = client.get("/api/map/data").json()
     assert len(data["points"]) > 200 and data["maps"][0]["image"].startswith("/assets/maps/")
     assert client.get(data["maps"][0]["image"]).status_code == 200

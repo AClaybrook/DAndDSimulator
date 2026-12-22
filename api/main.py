@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from api import leaderboard, map as act_map, planner, schemas, simulator
+from bg3.scenarios import SCENARIOS
 
 app = FastAPI(title="D&D Damage Simulator")
 # A hosted copy is shared by its visitors, so nothing they send may change what the others see: set DAMAGE_LAB_READ_ONLY=1 there
@@ -115,7 +116,7 @@ def simulator_export(request: ExportRequest):
     name = request.kind.lower().replace(" ", "_")
     return PlainTextResponse(csv, media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="{name}.csv"'})
 
-# ---------- Leaderboard
+# ---------- Builds and saved leaderboard runs
 
 class PartyRequest(BaseModel):
     party: list[schemas.Build] = []
@@ -128,13 +129,18 @@ class SaveRequest(PartyRequest):
     label: str = ""
     with_variants: bool = False
 
-@app.get("/api/leaderboard/options", response_model=schemas.LeaderboardOptions)
-def leaderboard_options():
-    return {**leaderboard.options(), "readOnly": READ_ONLY}
+class CatalogueRequest(PartyRequest):
+    honour: bool = False
+    scenario: str = "reliable"
+    enemy: dict | None = None # None: each act's typical enemy
+    examples: bool = True
+    searched: bool = False # The examples with gear found by search instead of their own
 
-@app.post("/api/leaderboard/entries", response_model=list[schemas.LeaderboardEntry])
-def leaderboard_entries(request: PartyRequest):
-    return leaderboard.entries(request.builds())
+@app.post("/api/builds", response_model=list[schemas.CatalogueRow])
+def builds(request: CatalogueRequest):
+    if request.scenario not in SCENARIOS:
+        raise HTTPException(422, f"No scenario called {request.scenario}")
+    return leaderboard.rows(request.builds(), request.honour, request.scenario, request.enemy, request.examples, request.searched)
 
 @app.get("/api/leaderboard/runs", response_model=list[schemas.Run])
 def leaderboard_runs():
@@ -181,7 +187,7 @@ class VariantsRequest(BaseModel):
     enemy: dict | None = None
     rounds_per_fight: int = 3
     enemies: int = 1
-    attack_bonus: int = 6
+    attack_bonus: int | None = None
 
 class FrontierRequest(VariantsRequest):
     selected: int = 0 # The build's place in the party: items the others wear are left out when skip_taken

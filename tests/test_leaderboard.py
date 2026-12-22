@@ -1,9 +1,9 @@
 """ Damage leaderboard: fair scenarios, enemy counts, gear variants, fingerprints, the database and the doc build repairs """
 from copy import deepcopy
 
-from bg3.leaderboard import (SCENARIOS, area_options, compare, entries_for, entry, fingerprint, key, overall, ranked, reliable_advantage,
-                             scenario_build, view)
+from bg3.leaderboard import compare, entries_for, entry, fingerprint, key, overall, ranked, view
 from bg3.presets import PRESETS
+from bg3.scenarios import SCENARIOS, area_options, reliable_advantage, scenario_build
 
 def test_scenarios_give_everyone_the_same_help():
     build = deepcopy(PRESETS["Lae'zel (Champion, GWM)"])
@@ -101,17 +101,8 @@ def test_doc_builds_are_repaired():
     godblade = builds["1. The Godblade"]
     assert not any(n.startswith(("Ability scores guessed", "Feats guessed")) for n in godblade["notes"]) # Complete builds are left alone
 
-def test_party_rows_replace_identical_examples():
-    from api.leaderboard import entries
-    from bg3.presets import DEFAULT_PARTY, PRESETS
-    rows = entries([PRESETS[name].to_dict() for name in DEFAULT_PARTY])
-    mine = [r for r in rows if r["source"] == "Your party"]
-    assert len(mine) == 4 and all(r["same_as"].endswith("(Preset)") for r in mine)
-    assert not any(r["source"] == "Preset" and r["fingerprint"] in {m["fingerprint"] for m in mine} for r in rows)
-
 def test_best_case_scenario():
-    from bg3.leaderboard import damage, scenario_build
-    from bg3.presets import PRESETS
+    from bg3.leaderboard import damage
     build = next(iter(PRESETS.values()))
     best, rounds, held = scenario_build(build, "best")
     assert {"bless", "haste", "rapture"} <= set(best.buffs["3"]) and held and rounds == 3

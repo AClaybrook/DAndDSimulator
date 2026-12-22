@@ -118,6 +118,10 @@ export interface Build {
   variants: Record<string, unknown>[]
   advantage: boolean
   assumptions: Record<string, number>
+  player: string
+  claims: string[]
+  honour: boolean
+  scenario: string
 }
 
 /** A custom character (bg3.character.Bg3Character) */
@@ -158,6 +162,36 @@ export interface BuilderSummary {
   problems: string[]
   notes: string[]
   toggles: Toggle[]
+}
+
+export interface CatalogueRequest {
+  party: Build[]
+  honour: boolean
+  scenario: string
+  enemy?: Record<string, unknown> | null
+  examples: boolean
+  searched: boolean
+}
+
+/** A build on the Builds page, its numbers under the rules asked for */
+export interface CatalogueRow {
+  key: string
+  name: string
+  source: string
+  variant: string
+  fingerprint: string
+  build: Build
+  classes: Record<string, number>
+  styles: string[]
+  tagline: string
+  reference: boolean
+  changes: string
+  damage: Record<string, number[]>
+  area: Record<string, Record<string, string>>
+  ac: Record<string, number>
+  score: Record<string, number>
+  levels: Record<string, number>
+  advantage_source: Record<string, string>
 }
 
 export interface Choice {
@@ -230,7 +264,7 @@ export interface DistributionStats {
 }
 
 export interface Evaluation {
-  attackBonus: number
+  attackBonus: Record<string, number>
   members: MemberResult[]
   conflicts: Conflict[]
   synergies: Record<string, string[]>
@@ -298,7 +332,7 @@ export interface FrontierRequest {
   enemy?: Record<string, unknown> | null
   rounds_per_fight: number
   enemies: number
-  attack_bonus: number
+  attack_bonus?: number | null
   selected: number
   act: string
   skip_taken: boolean
@@ -404,6 +438,7 @@ export interface Labelled {
   value: string
 }
 
+/** A build in a saved run, with every scenario's damage */
 export interface LeaderboardEntry {
   key: string
   name: string
@@ -415,20 +450,7 @@ export interface LeaderboardEntry {
   damage: Record<string, Record<string, number | null>>
   ac: Record<string, number | null>
   score: Record<string, number | null>
-  advantage_source: Record<string, string>
-  area?: Record<string, Record<string, string>> | null
   levels: Record<string, number>
-  same_as?: string | null
-}
-
-export interface LeaderboardOptions {
-  scenarios: Scenario[]
-  enemyCounts: number[]
-  variants: Keyed[]
-  sources: string[]
-  referenceEnemies: Record<string, string>
-  roundsPerFight: number
-  readOnly: boolean
 }
 
 export interface LineSeries {
@@ -553,6 +575,10 @@ export interface PlannerOptions {
   quickVariants: QuickVariant[]
   builder: BuilderOptions
   assumptions: Assumption[]
+  scenarios: Scenario[]
+  typicalEnemies: Record<string, string>
+  styles: string[]
+  storyChoices: StoryChoice[]
   scoreWeights: Record<string, number>
   partLabels: Record<string, string>
   roleLabels: Record<string, string>
@@ -687,6 +713,12 @@ export interface Slot {
   group: string
 }
 
+/** A quest outcome that gives one set of items or another */
+export interface StoryChoice {
+  quest: string
+  paths: Record<string, string[]>
+}
+
 export interface Suggestion {
   key: string
   item: string
@@ -777,5 +809,5 @@ export interface VariantsRequest {
   enemy?: Record<string, unknown> | null
   rounds_per_fight: number
   enemies: number
-  attack_bonus: number
+  attack_bonus?: number | null
 }

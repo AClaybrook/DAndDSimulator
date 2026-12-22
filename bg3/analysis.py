@@ -38,7 +38,12 @@ def slot_suggestions(build, act, slot, enemy, rounds_per_fight=None, items=None,
     base = damage(with_slot(build, act, slot, ""), act, enemy, rounds_per_fight, items)
     users, held = {}, {}
     for other in party if any(o.name == build.name for o in party) else [build, *party]:
-        for gear_slot, key in equipment_at(other, act).items():
+        worn = equipment_at(other, act)
+        if other.name != build.name:
+            for key in other.claims: # Called by a party member who doesn't wear it here
+                if key not in worn.values():
+                    users.setdefault(key, []).append(other.name)
+        for gear_slot, key in worn.items():
             if other.name != build.name:
                 users.setdefault(key, []).append(other.name)
             if other.name != build.name or gear_slot != slot:
@@ -57,6 +62,8 @@ def shared_item_gains(builds, conflict, enemy, rounds_per_fight=None, items=None
     gains = {}
     for name in conflict.members:
         build = by_name[name]
-        slot = next(s for s, k in equipment_at(build, conflict.act).items() if k == conflict.item)
+        slot = next((s for s, k in equipment_at(build, conflict.act).items() if k == conflict.item), None)
+        if slot is None: # Called the item without wearing it
+            continue
         gains[name] = item_gain(build, conflict.act, slot, conflict.item, enemy, rounds_per_fight, items)
     return gains

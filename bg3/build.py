@@ -12,6 +12,7 @@ from game_data import weapons
 from game_data.classes import BUILDS, build_character
 
 ACT_KEYS = [str(a) for a in ACTS]
+HAIR = "hag_hair" # Auntie Ethel's Hair in a claims list: a permanent +1 to one ability, one per playthrough
 
 @dataclass
 class Bg3Build:
@@ -31,6 +32,12 @@ class Bg3Build:
     advantage: bool = False # Attacks with advantage (for class presets; custom characters have the "advantage" toggle)
     # The player's own estimates, replacing the defaults (ASSUMPTIONS): kills a fight with Bloodlust, reaction attacks a fight
     assumptions: dict[str, float] = field(default_factory=dict)
+    # Playing with friends: who plays the character, and the one of a kind things that are theirs (item keys, HAIR for Auntie Ethel's Hair)
+    player: str = ""
+    claims: list[str] = field(default_factory=list)
+    # The rules the numbers are taken under, set for the whole party: Honour Mode, and the help from outside (bg3.scenarios)
+    honour: bool = False
+    scenario: str = "planned"
 
     def to_dict(self):
         return asdict(self)
@@ -154,12 +161,17 @@ def _haste_slot(build, act, character):
             extra["uses_per_fight"] = max(round(extra["uses_per_fight"] - 1, 2), 0.01)
 
 def compile_build(build, act, items=None):
-    """ The build's Character at an act checkpoint, with gear, buffs and toggled conditions applied """
+    """ The build's Character at an act checkpoint, with gear, buffs and toggled conditions applied, under its scenario """
+    if build.scenario != "planned":
+        from bg3.scenarios import scenario_character # pylint: disable=import-outside-toplevel
+        return scenario_character(build, act, items)
     items = items or catalog()
     level = act_level(act, build.levels)
     gear = {slot: items[key] for slot, key in equipment_at(build, act).items() if key in items and items[key].fits(slot)}
     if build.character:
         bg3_character = Bg3Character.from_dict(build.character)
+        if build.honour:
+            bg3_character.toggles = {**bg3_character.toggles, "honour_mode": True}
         character, _ = compile_character(bg3_character, level, main_weapon_finesse(bg3_character, gear))
         for key, label in (("polearm_reactions", "Polearm Master reaction"), ("sentinel_reactions", "Sentinel reaction")):
             uses = assumption(build, key)
@@ -234,7 +246,7 @@ def compile_build(build, act, items=None):
         conditions.append(condition_id("bg3:broodmother_s_revenge", 0))
     effects = [(e, own) for key, effects_, own in sources for e in active_effects(key, effects_, conditions)]
     effects.sort(key=lambda pair: not pair[0].kind.startswith("ability"))
-    honour_mode = bool(build.character) and Bg3Character.from_dict(build.character).toggle("honour_mode")
+    honour_mode = build.honour or bool(build.character) and Bg3Character.from_dict(build.character).toggle("honour_mode")
     extra_actions, limited_haste = 0, 0.0
     for effect, own in effects:
         if effect.kind == "extra_action":

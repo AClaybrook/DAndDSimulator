@@ -193,6 +193,10 @@ class Build(Model):
     variants: list[dict[str, Any]] = []
     advantage: bool = False
     assumptions: dict[str, float] = {} # bg3.build.ASSUMPTIONS, only the ones the player changed
+    player: str = "" # Who plays it, when playing with friends
+    claims: list[str] = [] # One of a kind things that are this character's: item keys, "hag_hair"
+    honour: bool = False # Honour Mode rules
+    scenario: str = "planned" # bg3.scenarios.SCENARIOS: the help from outside the numbers assume
 
 # ---------- Planner
 
@@ -276,6 +280,16 @@ class SavedParty(Model):
     notes: list[str] # Takeaways from the comparisons its variants capture
     builds: list[Build]
 
+class Scenario(Model):
+    key: str
+    label: str
+    note: str
+
+class StoryChoice(Model):
+    """ A quest outcome that gives one set of items or another """
+    quest: str
+    paths: dict[str, list[str]] # Outcome: item keys
+
 class PlannerOptions(Model):
     maxPartySize: int
     acts: list[Act]
@@ -288,6 +302,10 @@ class PlannerOptions(Model):
     quickVariants: list[QuickVariant]
     builder: BuilderOptions
     assumptions: list[Assumption]
+    scenarios: list[Scenario]
+    typicalEnemies: dict[str, str] # Act: the enemy used when none is picked
+    styles: list[str]
+    storyChoices: list[StoryChoice]
     scoreWeights: dict[str, float]
     partLabels: dict[str, str]
     roleLabels: dict[str, str]
@@ -346,7 +364,7 @@ class Conflict(Model):
     gains: dict[str, float]
 
 class Evaluation(Model):
-    attackBonus: int
+    attackBonus: dict[str, int] # The enemy's, by act
     members: list[MemberResult]
     conflicts: list[Conflict]
     synergies: dict[str, list[str]] # Act: the synergies the party sets up every fight, counted in ActResult.together
@@ -482,21 +500,28 @@ class ImportResult(Model):
 
 # ---------- Leaderboard
 
-class Scenario(Model):
+class CatalogueRow(Model):
+    """ A build on the Builds page, its numbers under the rules asked for """
     key: str
-    label: str
-    note: str
-
-class LeaderboardOptions(Model):
-    scenarios: list[Scenario]
-    enemyCounts: list[int]
-    variants: list[Keyed]
-    sources: list[str]
-    referenceEnemies: dict[str, str]
-    roundsPerFight: int
-    readOnly: bool
+    name: str
+    source: str # Preset, Build doc, Reddit (approx.), Saved party or Your party
+    variant: str # planned, max_damage, max_ac, best_score (gear found by search) or saved (a party member's what-if)
+    fingerprint: str
+    build: Build
+    classes: dict[str, int]
+    styles: list[str]
+    tagline: str
+    reference: bool # In the reference set
+    changes: str # What a variant changes from its build
+    damage: dict[str, list[float]] # Act: against 1, 2, 3 and 4 enemies
+    area: dict[str, dict[str, str]] # Act: enemies: the area spell used instead of the routine
+    ac: dict[str, int]
+    score: dict[str, float]
+    levels: dict[str, int]
+    advantage_source: dict[str, str] # Act: why it can count on advantage, "" when it can't
 
 class LeaderboardEntry(Model):
+    """ A build in a saved run, with every scenario's damage """
     key: str
     name: str
     source: str
@@ -507,10 +532,7 @@ class LeaderboardEntry(Model):
     damage: dict[str, dict[str, float | None]] # "scenario@enemies": act: damage
     ac: dict[str, float | None]
     score: dict[str, float | None]
-    advantage_source: dict[str, str] = {}
-    area: dict[str, dict[str, str]] | None = None
     levels: dict[str, int]
-    same_as: str | None = None
 
 class Run(Model):
     id: int
