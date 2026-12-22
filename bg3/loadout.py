@@ -9,6 +9,7 @@ from bg3.analysis import item_gain, slot_suggestions, with_slot
 from bg3.build import ACT_KEYS, compile_build, equipment_at
 from bg3.defence import armour_class
 from bg3.items import SLOT_LABELS, catalog
+from bg3.kits import taken_by_others
 from bg3.optimize import MIN_GAIN, ac_objective, optimise
 from bg3.party import party_conflicts
 from bg3.score import score
@@ -25,11 +26,6 @@ def _objective(goal, act, enemy, rounds, enemies, attack_bonus):
         return lambda build: score(build, act, enemy, rounds, attack_bonus).total
     return damage
 
-def worn_by_others(builds, index, act):
-    """ Unique items the rest of the party wears at an act """
-    items = catalog()
-    return {key for ii, other in enumerate(builds) if ii != index for key in equipment_at(other, act).values() if key in items and items[key].unique}
-
 def best_gear(builds, index, acts, goal, enemy, rounds=3, enemies=1, attack_bonus=6, weapons=True, skip_taken=True, enemy_at=None,
               keep_uncounted=True):
     """ (gear by act, changes, kept) for one party member: the gear that does best by the goal in each of the acts, each act building on
@@ -42,7 +38,7 @@ def best_gear(builds, index, acts, goal, enemy, rounds=3, enemies=1, attack_bonu
     gear_by_act, changes, kept = {}, [], []
     for act in [a for a in ACT_KEYS if a in acts]:
         party = [build if ii == index else b for ii, b in enumerate(builds)]
-        exclude = worn_by_others(party, index, act) if skip_taken else set()
+        exclude = taken_by_others(party, index, act) if skip_taken else set()
         before = equipment_at(build, act)
         # For damage, a swap may not cost armour class (no trading armour for clothes with a small bonus), and an item the build
         # already wears is only replaced for a real gain
@@ -68,18 +64,20 @@ def best_gear(builds, index, acts, goal, enemy, rounds=3, enemies=1, attack_bonu
     return gear_by_act, changes, kept
 
 def resolve_conflicts(builds, enemy, rounds=3):
-    """ (party without shared item conflicts, steps). For every unique item two or more characters wear at an act, the one who gains
-        the most damage from it keeps it; each of the others gets the best item for that slot that nobody wears, or an empty slot.
+    """ (party without shared item conflicts, steps). For every unique item two or more characters wear at an act, the one who called it
+        (claims) keeps it, or else the one who gains the most damage from it; each of the others gets the best item for that slot that nobody
+        wears, or an empty slot.
         Acts are settled in order, since later acts inherit the gear. steps: [{act, item, keeper, member, slot, slotKey, replacement,
         replacementKey, cost, alternatives: [{key, item, gain}]}], cost being the damage per round the swap gives up """
     items = catalog()
+    enemy_at = enemy if callable(enemy) else lambda act, build: enemy # The same enemy always, or a function of the act and build
     party = [deepcopy(b) for b in builds]
     steps, vacated = [], [] # vacated: (member index, slot, item, keeper) slots a swap left empty, filled once a later act has something
 
     def options_for(build, act, slot, contested):
         own = set(equipment_at(build, act).values())
-        taken = {key for other in party for key in equipment_at(other, act).values()}
-        return [(item, g) for item, g, _ in slot_suggestions(build, act, slot, enemy, rounds, items, party=party, top=40)
+        taken = {key for other in party for key in [*equipment_at(other, act).values(), *other.claims]}
+        return [(item, g) for item, g, _ in slot_suggestions(build, act, slot, enemy_at(act, build), rounds, items, party=party, top=40)
                 if item.key != contested and item.key not in own and not (item.unique and item.key in taken)]
 
     def swap(act, ii, slot, contested, keeper, gain):
@@ -98,7 +96,7 @@ def resolve_conflicts(builds, enemy, rounds=3):
         for entry in list(vacated):
             ii, slot, contested, keeper = entry
             if not equipment_at(party[ii], act).get(slot) and options_for(party[ii], act, slot, contested):
-                swap(act, ii, slot, contested, keeper, item_gain(with_slot(party[ii], act, slot, ""), act, slot, contested, enemy, rounds, items))
+                swap(act, ii, slot, contested, keeper, item_gain(with_slot(party[ii], act, slot, ""), act, slot, contested, enemy_at(act, party[ii]), rounds, items))
                 vacated.remove(entry)
         for _ in range(40): # Each pass settles one item; the bound only guards against a loop
             shared = [c for c in party_conflicts(party, items, acts=[act]) if c.kind == "shared"]
@@ -109,8 +107,10 @@ def resolve_conflicts(builds, enemy, rounds=3):
             for ii, build in enumerate(party):
                 slot = next((s for s, k in equipment_at(build, act).items() if k == conflict.item), None)
                 if slot:
-                    holders[ii] = (slot, item_gain(build, act, slot, conflict.item, enemy, rounds, items))
-            keeper = max(holders, key=lambda ii: holders[ii][1])
+                    holders[ii] = (slot, item_gain(build, act, slot, conflict.item, enemy_at(act, build), rounds, items))
+            # Whoever called the item keeps it, even when their gear here doesn't have it yet
+            called = next((ii for ii, build in enumerate(party) if conflict.item in build.claims), None)
+            keeper = max(holders, key=lambda ii: holders[ii][1]) if called is None else called
             for ii, (slot, gain) in holders.items():
                 if ii != keeper and not swap(act, ii, slot, conflict.item, keeper, gain):
                     vacated.append((ii, slot, conflict.item, keeper))

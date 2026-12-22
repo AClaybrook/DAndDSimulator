@@ -17,10 +17,12 @@ ROGUE = Bg3Build("Rogue", "rogue_dual_wield", **custom("Rogue", DEXTERITY, {"dex
 def test_resonance_stone_doubles_psychic_damage():
     assert synergy.default_active([BLADE, ARCHER], 2) == ["resonance_stone"]
     assert "resonance_stone" not in synergy.available([BLADE], 1)
-    [(_, plain, boosted)] = synergy.party_damage([BLADE], 2, ENEMY, 4, ["resonance_stone"])
+    [(_, _, without)] = synergy.party_damage([BLADE], 2, ENEMY, 4, [])
+    [(_, own, boosted)] = synergy.party_damage([BLADE], 2, ENEMY, 4, ["resonance_stone"])
     characters, enemy = synergy.apply([BLADE], 2, ENEMY, ["resonance_stone"])
     assert "psychic" in enemy.vulnerabilities and "psychic" not in ENEMY.vulnerabilities
-    assert boosted > 1.5 * plain and boosted == pytest.approx(expected_damage_per_round(characters[0], enemy, 4))
+    assert own == boosted > 1.5 * without # It carries the stone itself, so this isn't the party's doing
+    assert boosted == pytest.approx(expected_damage_per_round(characters[0], enemy, 4))
 
 def test_darkness_and_paralysed():
     available = synergy.available([BLADE, ARCHER], 3)

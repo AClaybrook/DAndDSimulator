@@ -1,27 +1,32 @@
 import { ActionIcon, Alert, AppShell, Burger, Code, Container, Drawer, Group, Kbd, Modal, NavLink, Stack, Table, Tabs, Text, Tooltip, useComputedColorScheme, useMantineColorScheme } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
 import { useShortcuts } from './hotkeys'
-import { IconChartHistogram, IconKeyboard, IconMap, IconMoon, IconSun, IconSwords, IconTrophy } from '@tabler/icons-react'
+import { IconChartHistogram, IconKeyboard, IconMap, IconMoon, IconSun, IconTrophy, IconUsers } from '@tabler/icons-react'
 import { useEffect, useRef, useState } from 'react'
 import { SessionMenu } from './components/SessionMenu'
-import { LeaderboardPage } from './pages/leaderboard/LeaderboardPage'
+import { BuildsPage } from './pages/builds/BuildsPage'
 import { MapPage } from './pages/map/MapPage'
-import { PlannerPage } from './pages/planner/PlannerPage'
+import { PartyPage } from './pages/party/PartyPage'
 import { SimulatorPage } from './pages/simulator/SimulatorPage'
+import { useParty } from './party'
 
 const SHORTCUTS: [string, string][] = [
-  ['1 – 4', 'Party planner, Leaderboard, Item map, Simulator'], ['t', 'Light or dark theme'], ['r', 'Simulator: simulate again'], ['?', 'This list'],
+  ['1 – 4', 'Builds, Party, Item map, Simulator'], ['t', 'Light or dark theme'], ['r', 'Simulator: simulate again'], ['?', 'This list'],
 ]
 
 const PAGES = [
-  { key: 'planner', label: 'Party planner', icon: IconSwords, page: PlannerPage },
-  { key: 'leaderboard', label: 'Leaderboard', icon: IconTrophy, page: LeaderboardPage },
+  { key: 'builds', label: 'Builds', icon: IconTrophy, page: BuildsPage },
+  { key: 'party', label: 'Party', icon: IconUsers, page: PartyPage },
   { key: 'map', label: 'Item map', icon: IconMap, page: MapPage },
   { key: 'simulator', label: 'Simulator', icon: IconChartHistogram, page: SimulatorPage },
 ]
 
-// Pages live in the URL hash (#/simulator), so a reload or a shared link opens the same page
-const currentPage = () => window.location.hash.replace('#/', '').split('?')[0] || 'planner'
+// Pages live in the URL hash (#/simulator), so a reload or a shared link opens the same page. Links to the old names still work
+const OLD: Record<string, string> = { planner: 'party', leaderboard: 'builds' }
+const currentPage = () => {
+  const key = window.location.hash.replace('#/', '').split('?')[0]
+  return OLD[key] ?? (key || (useParty.getState().party.length ? 'party' : 'builds'))
+}
 
 export default function App() {
   const [menu, { toggle, close }] = useDisclosure()
@@ -42,7 +47,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
   const active = PAGES.find((p) => p.key === page) ?? PAGES[0]
-  // Each page's URL settings (leaderboard filters, map act) come back when you return to it
+  // Each page's URL settings (build filters, map region) come back when you return to it
   const queries = useRef<Record<string, string>>({})
   const go = (key: string | null) => {
     if (key) {
@@ -67,7 +72,7 @@ export default function App() {
             <Burger opened={menu} onClick={toggle} hiddenFrom="sm" size="sm" />
             <div className="logo">d20</div>
             <Text fw={700} size="md" visibleFrom="xs">Damage Lab</Text>
-            <Text size="xs" c="dimmed" visibleFrom="lg">D&amp;D 5e and Baldur's Gate 3</Text>
+            <Text size="xs" c="dimmed" visibleFrom="lg">Baldur's Gate 3 and D&amp;D 5e</Text>
           </Group>
           <Tabs value={active.key} onChange={go} variant="pills" radius="md" visibleFrom="sm" classNames={{ list: 'nav-tabs' }}>
             <Tabs.List>

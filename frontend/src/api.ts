@@ -3,7 +3,7 @@
 import type * as T from './api-types'
 
 export type {
-  ActResult, Advice, Conflict, DistributionChart, Evaluation, Expected, Headline, ItemOption, LeaderboardEntry, LeaderboardOptions, LinesChart, MapData,
+  ActResult, Advice, CatalogueRow, Conflict, DistributionChart, Evaluation, Expected, Headline, ItemOption, LeaderboardEntry, LinesChart, MapData,
   MapPoint, MemberResult, Deconflict, DeconflictStep, PartyAnalysis, PartyGear, PlannerOptions, Run, SimulationResult, SweepChart, Table, VariantRow,
 } from './api-types'
 
@@ -64,35 +64,38 @@ export const api = {
     (await request('/simulator/export', { ...simulation(characters, enemy, s), kind })).text(),
 }
 
-// ---------- BG3: party planner, leaderboard, item maps
+// ---------- BG3: builds, party, item maps
+
+// The fight every BG3 number is about (party.ts): the enemy (null: each act's typical one), its attack bonus (null: its own), how many
+// there are, and whether the party's synergies count
+export interface Fight { enemy: Enemy | null; attackBonus: number | null; enemies: number; together: boolean }
 
 const strip = (party: Build[]) => party.map(({ uid: _uid, ...b }) => b)
+const foe = (f: Fight) => ({ enemy: f.enemy, attack_bonus: f.attackBonus })
 
 export const bg3 = {
-  plannerOptions: () => call<T.PlannerOptions>('/planner/options'),
-  evaluate: (party: Build[], enemy: Enemy | null, rounds: number, attackBonus: number | null) =>
-    call<T.Evaluation>('/planner/evaluate', { party: strip(party), enemy, rounds_per_fight: rounds, attack_bonus: attackBonus }),
-  variants: (build: Build, enemy: Enemy | null, rounds: number, enemies: number, attackBonus: number, party: Build[] = [], synergies = false) =>
-    call<T.VariantRow[]>('/planner/variants', { build: strip([build])[0], enemy, rounds_per_fight: rounds, enemies, attack_bonus: attackBonus, party: strip(party), synergies }),
-  frontier: (build: Build, act: string, enemy: Enemy | null, rounds: number, enemies: number, party: Build[], selected: number, skipTaken: boolean, synergies: boolean) =>
-    call<T.Frontier>('/planner/frontier', { build: strip([build])[0], act, enemy, rounds_per_fight: rounds, enemies, party: strip(party), selected, skip_taken: skipTaken, synergies }),
+  options: () => call<T.PlannerOptions>('/planner/options'),
+  // The build catalogue (or its gear found by search), or a party's builds and what-ifs, under one set of rules
+  catalogue: (rules: { honour: boolean; scenario: string }, fight: Fight, which: { party?: Build[]; examples?: boolean; searched?: boolean }) =>
+    call<T.CatalogueRow[]>('/builds', { ...rules, ...foe(fight), party: strip(which.party ?? []), examples: which.examples ?? false, searched: which.searched ?? false }),
+  evaluate: (party: Build[], fight: Fight) => call<T.Evaluation>('/planner/evaluate', { party: strip(party), ...foe(fight) }),
+  variants: (build: Build, party: Build[], fight: Fight) =>
+    call<T.VariantRow[]>('/planner/variants', { build: strip([build])[0], party: strip(party), ...foe(fight), enemies: fight.enemies, synergies: fight.together }),
+  frontier: (party: Build[], selected: number, act: string, skipTaken: boolean, fight: Fight) =>
+    call<T.Frontier>('/planner/frontier', { build: strip([party[selected]])[0], act, party: strip(party), selected, skip_taken: skipTaken, ...foe(fight), enemies: fight.enemies, synergies: fight.together }),
   useVariant: (build: Build, index: number) => call<Build>('/planner/use-variant', { build: strip([build])[0], index }),
   kit: (party: Build[], selected: number, kit: string, act: string, skipTaken: boolean, onlyEmpty: boolean) =>
     call<T.KitResult>('/planner/kit', { party: strip(party), selected, kit, act, skip_taken: skipTaken, only_empty: onlyEmpty }),
   // The best gear a member can wear at the acts, from everything found by then (goal: damage, ac or score)
-  bestGear: (party: Build[], selected: number, acts: string[], goal: string, enemy: Enemy | null, rounds: number, enemies: number, attackBonus: number | null,
-    weapons: boolean, skipTaken: boolean, synergies = false, keepUncounted = true) =>
-    call<T.BestGear>('/planner/best-gear', { party: strip(party), selected, acts, goal, enemy, rounds_per_fight: rounds, enemies, attack_bonus: attackBonus, weapons, skip_taken: skipTaken,
-      synergies, keep_uncounted: keepUncounted }),
+  bestGear: (party: Build[], selected: number, acts: string[], goal: string, weapons: boolean, skipTaken: boolean, keepUncounted: boolean, fight: Fight) =>
+    call<T.BestGear>('/planner/best-gear', { party: strip(party), selected, acts, goal, weapons, skip_taken: skipTaken, keep_uncounted: keepUncounted,
+      ...foe(fight), enemies: fight.enemies, synergies: fight.together }),
   // Settles the items several members wear: who keeps each one, and what the others wear instead
-  deconflict: (party: Build[], enemy: Enemy | null, rounds: number) => call<T.Deconflict>('/planner/deconflict', { party: strip(party), enemy, rounds_per_fight: rounds }),
-  example: (name: string) => call<Build>(`/planner/example?name=${encodeURIComponent(name)}`),
-  party: (party: Build[], act: string, active: string[] | null, enemy: Enemy | null, rounds: number, hitPoints: number) =>
-    call<T.PartyAnalysis>('/planner/party', { party: strip(party), act, active, enemy, rounds_per_fight: rounds, hit_points: hitPoints }),
-  advice: (build: Build, party: Build[], act: string, slot: string, enemy: Enemy | null, rounds: number, synergies = false) =>
-    call<T.Advice>('/planner/advice', { build: strip([build])[0], party: strip(party), act, slot, enemy, rounds_per_fight: rounds, synergies }),
-  leaderboardOptions: () => call<T.LeaderboardOptions>('/leaderboard/options'),
-  leaderboard: (party: Build[]) => call<T.LeaderboardEntry[]>('/leaderboard/entries', { party: strip(party) }),
+  deconflict: (party: Build[], fight: Fight) => call<T.Deconflict>('/planner/deconflict', { party: strip(party), ...foe(fight) }),
+  party: (party: Build[], act: string, active: string[] | null, hitPoints: number, fight: Fight) =>
+    call<T.PartyAnalysis>('/planner/party', { party: strip(party), act, active, hit_points: hitPoints, ...foe(fight) }),
+  advice: (build: Build, party: Build[], act: string, slot: string, fight: Fight) =>
+    call<T.Advice>('/planner/advice', { build: strip([build])[0], party: strip(party), act, slot, ...foe(fight), synergies: fight.together }),
   runs: () => call<T.Run[]>('/leaderboard/runs'),
   run: (id: number) => call<T.LeaderboardEntry[]>(`/leaderboard/runs/${id}`),
   saveRun: (party: Build[], label: string, withVariants: boolean) =>

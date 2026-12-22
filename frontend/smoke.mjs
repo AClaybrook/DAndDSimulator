@@ -22,41 +22,73 @@ async function step(name, action) {
 }
 const visible = (locator) => locator.first().waitFor({ state: 'visible', timeout: 30000 })
 
-await step('Party planner: example party and its damage', async () => {
-  await page.goto(`${base}/#/planner`)
-  await visible(page.getByText("Lae'zel", { exact: false }))
+const damage = (name) => page.getByLabel(name, { exact: true }).locator('.numeric').first()
+
+await step('Builds: add picks to the party', async () => {
+  await page.goto(`${base}/#/builds`)
+  for (const name of ['The Godblade', 'Arcane Deadeye', 'Fire Sorcerer (Scorching Ray)']) {
+    await page.getByLabel(name, { exact: true }).getByRole('button', { name: 'Add' }).click()
+  }
+  await visible(page.getByText('In your party'))
+  await visible(page.getByText(/\d+ clashes/))
+})
+await step('Builds: styles, no clashes and details', async () => {
+  await page.getByText('Two-handed', { exact: true }).first().click()
+  if (!page.url().includes('style=Two-handed')) throw new Error(`filters not in the URL: ${page.url()}`)
+  await page.getByLabel('No clashes with my party').check({ force: true })
+  await page.getByText(/^\d+ clash(es)?$/).first().waitFor({ state: 'hidden', timeout: 15000 })
+  await page.getByRole('button', { name: 'Clear' }).click()
+  await page.getByLabel('Hexwing Phantom', { exact: true }).click()
+  await visible(page.getByText('Gear by act'))
+  await page.keyboard.press('Escape')
+})
+let shown = ''
+await step('Builds: Honour Mode changes the damage', async () => {
+  const card = damage('The Godblade')
+  shown = await card.innerText()
+  await page.getByText('Tactician', { exact: true }).click()
+  await page.waitForFunction((was) => document.querySelector('[aria-label="The Godblade"] .numeric').textContent !== was, shown, { timeout: 15000 })
+  await page.getByText('Honour', { exact: true }).click()
+  await page.waitForFunction((was) => document.querySelector('[aria-label="The Godblade"] .numeric').textContent === was, shown, { timeout: 15000 })
+})
+await step('Builds: every build in a table', async () => {
+  await page.getByText('All builds', { exact: true }).click()
+  await visible(page.getByRole('button', { name: 'Download CSV' }))
+})
+await step('Party: the same damage as on the Builds page', async () => {
+  await page.keyboard.press('2')
   await visible(page.getByRole('tab', { name: 'Gear' }))
+  await visible(page.getByLabel('The Godblade', { exact: true }).getByText(shown, { exact: true }))
 })
-await step('Planner: buffs grid changes the damage', async () => {
-  const before = await page.locator('.numeric').first().innerText()
-  await page.getByRole('tab', { name: 'Buffs', exact: true }).click()
-  await page.getByRole('checkbox', { name: 'Haste, Act 1' }).check()
-  await page.waitForFunction((was) => document.querySelector('.numeric')?.textContent !== was, before, { timeout: 15000 })
-  await page.getByRole('checkbox', { name: 'Haste, Act 1' }).uncheck()
-  await page.getByRole('tab', { name: 'Gear', exact: true }).click()
-})
-await step('Planner: settle shared items, then best in slot gear', async () => {
-  await page.getByRole('tab', { name: /Conflicts/ }).click()
-  await page.getByRole('button', { name: 'Settle shared items' }).click()
-  await visible(page.getByText('Proposed swaps'))
+await step('Party: give the hair to someone and settle the rest', async () => {
+  await page.getByRole('tab', { name: /Loot/ }).click()
+  const hair = page.getByRole('row', { name: /Auntie Ethel's Hair/ })
+  await hair.getByRole('button', { name: 'The Godblade' }).click()
+  await visible(hair.getByText('Settled'))
+  await page.getByRole('button', { name: 'Settle the rest' }).click()
+  await visible(page.getByText('Suggested swaps'))
   await page.getByRole('button', { name: 'Apply all' }).click()
-  await visible(page.getByText('No equipment conflicts.'))
-  await page.getByRole('tab', { name: 'Damage', exact: true }).click()
+  await page.getByText(/^Wanted by/).first().waitFor({ state: 'hidden', timeout: 15000 })
+})
+await step('Party: best gear, undone again', async () => {
+  await page.getByLabel('Arcane Deadeye', { exact: true }).click()
+  await page.getByText('Fill it for me').click()
   await page.getByRole('button', { name: 'Fill', exact: true }).click()
-  await visible(page.getByText(/Most damage gear at Act 3/))
   await page.getByRole('button', { name: 'Undo' }).click()
 })
-await step('Planner: a variant and the ways to play chart', async () => {
-  await page.getByRole('tab', { name: 'Variants', exact: true }).click()
+await step('Party: a buff, a what-if and the team', async () => {
+  await page.getByRole('tab', { name: 'Buffs', exact: true }).click()
+  await page.getByRole('checkbox', { name: 'Haste, Act 1' }).click()
+  await page.getByRole('checkbox', { name: 'Haste, Act 1' }).click()
+  await page.getByRole('tab', { name: 'What-ifs', exact: true }).click()
   await page.getByRole('button', { name: 'Bless', exact: true }).click()
-  await visible(page.getByText('Ways to play'))
-  await page.getByRole('button', { name: 'Delete variant' }).click()
-  await page.getByText('Ways to play').waitFor({ state: 'hidden', timeout: 15000 })
-  await page.getByRole('tab', { name: 'Gear', exact: true }).click()
+  await page.getByRole('button', { name: 'Delete what-if' }).last().click()
+  await page.getByRole('tab', { name: 'Team', exact: true }).click()
+  await visible(page.getByText(/Usually down in|Still up after/))
 })
-await step('Planner: send the party to the simulator', async () => {
-  await page.getByRole('button', { name: 'To simulator' }).click()
-  await page.getByRole('menuitem', { name: /Whole party at/ }).first().click()
+await step('Party: send it to the simulator', async () => {
+  await page.getByRole('button', { name: 'More' }).click()
+  await page.getByRole('menuitem', { name: 'Whole party at Act 3' }).click()
   await page.waitForURL(/#\/simulator/)
 })
 await step('Simulator: results and a table tab', async () => {
@@ -73,15 +105,9 @@ await step('Simulator: edit a character beside the results', async () => {
   await page.getByRole('button', { name: 'Characters' }).click()
   await visible(page.getByRole('button', { name: 'Add' }))
 })
-await step('Leaderboard: rankings, filters kept in the URL', async () => {
-  await page.keyboard.press('2')
-  await visible(page.getByRole('button', { name: 'Download CSV' }))
-  await page.getByText('3 (AoE)', { exact: true }).click()
-  if (!page.url().includes('enemies=3')) throw new Error(`filters not in the URL: ${page.url()}`)
-})
-await step('Item map: Act 1 and Act 2', async () => {
+await step('Item map: on the act the other pages use', async () => {
   await page.keyboard.press('3')
-  await visible(page.getByText('Wilderness', { exact: true }))
+  await visible(page.getByText('Rivington', { exact: true }))
   await page.getByText('Act 2', { exact: true }).click()
   await visible(page.getByText('Shadow-Cursed Lands', { exact: true }))
 })

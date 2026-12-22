@@ -1,0 +1,33 @@
+{
+ "_note": "The reference set on the Builds page: one good pick per idea, not every variation. tagline: what it is and why to play it, in one line. themed: picked for the character concept as much as the damage. Everything else stays under All builds",
+ "builds": {
+  "1. The Godblade": {"tagline": "Shadow Blade, Booming Blade and smites: strong in every act, and very hard to hit"},
+  "2. Nuclear Pure Hexblade Warlock": {"tagline": "Shadow Blade on one class: the Godblade's damage with none of the multiclassing"},
+  "20. Shadow Blade Eldritch Knight": {"tagline": "Shadow Blade on a Fighter: more attacks and a simple turn, but slow until Act 2"},
+  "3. Hexwing Phantom": {"tagline": "A Charisma duelist with a finesse glaive: reach, Sneak Attack and Hexblade's Curse", "themed": true},
+  "26. Pure Two-Handed GWM Hexblade": {"tagline": "A Charisma greatsword on one class, and the strongest Act 1 in the set"},
+  "11. Ultimate Dark Knight": {"tagline": "Paladin, Hexblade and Shadow Magic swinging Balduran's Giantslayer", "themed": true},
+  "Fire Marshal (Oathbreaker 7 / Fiend 5)": {"tagline": "An Oathbreaker with a Fiend patron and the Everburn Blade", "themed": true},
+  "Battle Master: Halberd of Vigilance (GWM, Savage Attacker, no reaction feats)": {"tagline": "A plain Fighter with a big halberd. No setup, and it peaks early"},
+  "Karlach (Berserker)": {"tagline": "Reckless greataxe barbarian: easy to play and strong from level 5"},
+  "Half-Orc Crit Smiter": {"tagline": "Giantslayer crits that turn into smites, on Cloud Giant Strength (Act 3)"},
+  "23. Eldritch Blast Sorlock": {"tagline": "Quickened Eldritch Blasts from range, with Charisma on every beam"},
+  "Agonising Blaster": {"tagline": "The Act 3 blaster: 24 Charisma, Action Surge and Quickened Eldritch Blasts"},
+  "18. The 11/1 Fire Sorlock": {"tagline": "Fireball and Scorching Ray with Draconic fire, good against groups", "themed": true},
+  "Fire Sorcerer (Scorching Ray)": {"tagline": "A Draconic fire sorcerer around Scorching Ray and Elemental Adept (Act 3)", "themed": true},
+  "4. Deathreaper": {"tagline": "Touch of Death and necrotic cantrips, with room to hold enemies for the party", "themed": true},
+  "14. Death Cleric Necromancer": {"tagline": "A necromancer with Death Domain cantrips. The undead aren't in its damage", "themed": true},
+  "24. Circle of the Stars / Light Cleric RadOrb Tank": {"tagline": "Radiating Orbs make enemies miss while Spirit Guardians does the work"},
+  "Circle of Stars Druid (Patch 8)": {"tagline": "The simple Druid: Starry Form's archer plus full spellcasting", "themed": true},
+  "15. Perfect Celestial Monk": {"tagline": "A Stars Druid and Open Hand monk who glows in melee", "themed": true},
+  "22. Tavern Brawler Open Hand Monk": {"tagline": "Punches things a lot. Needs almost no gear, so it clashes with nobody"},
+  "Throwzerker (Giant, Tavern Brawler)": {"tagline": "Throws the same weapon over and over from level 4"},
+  "16. Karlach, God of Thunder": {"tagline": "Thrown lightning and thunder from a Path of Giants barbarian", "themed": true},
+  "5. Arcane Deadeye": {"tagline": "An Arcane Archer who controls the fight from the back"},
+  "21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer": {"tagline": "Opens from stealth for a big first round", "themed": true},
+  "17. Skald Dual-Wielding Bard": {"tagline": "A two-weapon war singer who also covers the talking and the locks", "themed": true},
+  "19. The 10/2 Smite Swords Bard — SSB": {"tagline": "Control spells, flourishes and smites on one character"},
+  "13. Jedi Consular": {"tagline": "An Eldritch Knight who learned the Bladesong", "themed": true},
+  "29. Camp Cleric Party Buffer": {"tagline": "Stays in camp and hands out long rest buffs. Costs the party no items"}
+ }
+}

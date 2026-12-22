@@ -1,5 +1,6 @@
 """ Analytic (exact) computations, used to validate the numerical simulation and to explain where damage comes from """
 from dataclasses import asdict, replace
+from functools import lru_cache
 import numpy as np
 import pandas as pd
 
@@ -47,6 +48,10 @@ def dice_sum_pmf(num_die, die_size, reroll_on=0, advantage=False, disadvantage=F
 def expected_dice(num_die, die_size, reroll_on=0, advantage=False, disadvantage=False, per_die=False):
     """ Expected total of a set of dice, optionally rolling the whole set twice and keeping the higher/lower total,
         or with per_die, keeping the higher/lower of two rolls for each die """
+    return _expected_dice(tuple(num_die), tuple(die_size), reroll_on, bool(advantage), bool(disadvantage), bool(per_die))
+
+@lru_cache(maxsize=50_000)
+def _expected_dice(num_die, die_size, reroll_on, advantage, disadvantage, per_die):
     if per_die:
         pmf = dice_sum_pmf(num_die, die_size, reroll_on, advantage, disadvantage)
     else:
@@ -60,6 +65,12 @@ def hit_and_crit_chance(num_die=(), die_size=(), modifier=0, difficulty_class=15
         return 1.0, 1.0
     if always_hit:
         return 1.0, 0.0
+    return _hit_and_crit_chance(tuple(num_die), tuple(die_size), modifier, difficulty_class, crit_on, bool(advantage), bool(disadvantage),
+                                advantage_chance, reroll_on, bool(saving_throw), bool(hits_crit))
+
+@lru_cache(maxsize=50_000)
+def _hit_and_crit_chance(num_die, die_size, modifier, difficulty_class, crit_on, advantage, disadvantage, advantage_chance, reroll_on, saving_throw,
+                         hits_crit):
     d20 = adv_dis_pmf(die_pmf(20, reroll_on), advantage, disadvantage)
     if advantage_chance and not advantage:
         # Advantage on a share of the rolls (it cancels disadvantage on those)
@@ -133,13 +144,13 @@ def expected_by_attack(character, enemy, rounds_per_fight=None):
     def profile(a, d, first_round):
         """ Expected damage without once per turn damage, and for each once per turn pool the attack can carry:
             {pool id: (chance to trigger it, its expected damage when it does)} """
-        a = asdict(a)
+        a = dict(vars(a)) # Shallow copies, asdict is slow and the contexts are only read
         if first_round and d.first_round_advantage:
             a["advantage"] = True
         auto_crit = first_round and d.first_round_auto_crit
         p_hit, p_crit = hit_and_crit_chance(**a)
         p_crit = p_hit if auto_crit else p_crit
-        context = asdict(d)
+        context = vars(d)
         once = {}
         for pool in d.once_pools:
             p = p_crit if pool["crit_only"] else p_hit
@@ -153,7 +164,7 @@ def expected_by_attack(character, enemy, rounds_per_fight=None):
 
     later_rounds = [profile(a, d, False) for a, d in zip(attack_contexts, damage_contexts)]
     pool_uses = {pool["id"]: pool["uses"] for d in damage_contexts for pool in d.once_pools}
-    limited = bool(rounds_per_fight) and has_fight_limits([asdict(d) for d in damage_contexts])
+    limited = bool(rounds_per_fight) and has_fight_limits([vars(d) for d in damage_contexts])
     first_round = [profile(a, d, True) for a, d in zip(attack_contexts, damage_contexts)] if limited else later_rounds
     num_rounds = rounds_per_fight if limited else 1
     pool_ids = sorted(pool_uses)
@@ -250,11 +261,16 @@ def enemies_hit(attack, enemies):
         return 0
     return min(max(attack.targets, 1), enemies)
 
+def expected_damage_by_enemies(character, enemy, rounds_per_fight=None, counts=(1, 2, 3, 4)):
+    """ {enemies: expected_damage_vs_enemies} for several group sizes, working the attacks out once """
+    expected = expected_by_attack(character, enemy, rounds_per_fight)
+    # Attacks that need a kill first (Elixir of Bloodlust's action) never happen against a single enemy: its death ends the fight
+    return {n: float(sum(e * enemies_hit(a, n) for a, e in zip(character.attacks, expected) if n > 1 or "on_kill" not in a.tags)) for n in counts}
+
 def expected_damage_vs_enemies(character, enemy, rounds_per_fight=None, enemies=1):
     """ Expected damage per round summed over a group of identical enemies. Single target attacks count once (the damage doesn't spill over
         to a second enemy), area spells and auras once per enemy they reach. With one enemy this is expected_damage_per_round """
-    expected = expected_by_attack(character, enemy, rounds_per_fight)
-    return float(sum(e * enemies_hit(a, enemies) for a, e in zip(character.attacks, expected)))
+    return expected_damage_by_enemies(character, enemy, rounds_per_fight, (enemies,))[enemies]
 
 POWER_ATTACK_FEATS = {"GWM": ("Great Weapon Master", lambda a: a.type == "weapon (melee)" and a.heavy),
                       "sharpshooter": ("Sharpshooter", lambda a: a.type == "weapon (ranged)")}

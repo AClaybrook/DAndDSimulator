@@ -378,7 +378,8 @@ def test_best_gear_keeps_armour_and_planned_items_unless_the_gain_is_real():
             after = replace(build, equipment={**build.equipment, act: {**build.equipment.get(act, {}), **slots}})
             assert armour_class(after, act)[0] >= armour_class(build, act)[0]
         assert all(c["gain"] > 0 for c in changes)
-        before = expected_damage_per_round(compile_build(build, "3"), Enemy(), 3)
+        from computations.analytic import expected_damage_vs_enemies
+        before = expected_damage_vs_enemies(compile_build(build, "3"), Enemy(), 3, 1) # One enemy: no Bloodlust actions
         assert all(c["gain"] >= MIN_GAIN * before * 0.9 for c in changes if c["before"] and c["act"] == "3")
     wizard = Bg3Build.from_dict(doc["14. Death Cleric Necromancer"])
     profs = weapon_proficiencies(Bg3Character.from_dict(wizard.character), 12)
@@ -404,12 +405,16 @@ def test_estimates_party_synergies_and_items_the_damage_cannot_judge():
     assert quiet < normal < busy
     assert not [a for a in compile_build(replace(polearm, assumptions={"polearm_reactions": 0, "sentinel_reactions": 0}), "3").attacks if a.action == "reaction"]
 
-    # The Godblade carries the Resonance Stone and deals psychic damage: more with the party's synergies from Act 2, the same in Act 1
+    # The Godblade carries the Resonance Stone and deals psychic damage: that counts from Act 2 in its own damage, and a party member
+    # with psychic damage but no stone only gets it with the party's synergies
     party = [Bg3Build.from_dict(doc[n]) for n in ("1. The Godblade", "5. Arcane Deadeye")]
     result = planner.evaluate([b.to_dict() for b in party])
     acts = result["members"][0]["acts"]
     assert "Resonance Stone" in result["synergies"]["3"] and "Resonance Stone" not in result["synergies"]["1"]
-    assert acts["3"]["together"][0] > 1.3 * acts["3"]["damage"][0] and acts["1"]["together"] == acts["1"]["damage"]
+    bare = planner.evaluate([replace(party[0], carried=[]).to_dict()])["members"][0]["acts"]
+    assert acts["3"]["damage"][0] > 1.3 * bare["3"]["damage"][0] and acts["1"]["damage"] == bare["1"]["damage"]
+    partner = planner.evaluate([party[0].to_dict(), replace(party[0], name="Partner", carried=[]).to_dict()])["members"][1]["acts"]
+    assert partner["3"]["together"][0] == pytest.approx(acts["3"]["damage"][0], rel=0.1) and partner["3"]["damage"] == bare["3"]["damage"]
     assert {o["key"] for o in planner.options()["assumptions"]} == {"bloodlust_kills", "polearm_reactions", "sentinel_reactions", "advantage_share", "precast_buffs"}
 
     items = catalog()
@@ -545,7 +550,7 @@ def test_medium_armour_gloves_end_mage_armour_and_bladesong():
 
 def test_frontier_is_non_dominated_and_starts_from_the_planned_gear():
     from bg3.frontier import solve
-    from bg3.leaderboard import reference_enemy
+    from bg3.scenarios import reference_enemy
     from bg3.parties import saved_parties
     godblade = saved_parties()[0]["builds"][0]
     result = solve(godblade, "3", reference_enemy(3), 3)
@@ -556,12 +561,12 @@ def test_frontier_is_non_dominated_and_starts_from_the_planned_gear():
     # Items that only pay off together are tried as a pair
     assert any({("amulet", "bg3:broodmother_s_revenge"), ("ring_1", "bg3:ring_of_regeneration")} <= set(p["changes"]) for p in result["points"])
 
-def test_party_variants_are_leaderboard_rows():
-    from api.leaderboard import _party_entries
+def test_party_variants_are_rows_on_the_builds_page():
+    from api.leaderboard import rows
     build = Bg3Build("Blade", "fighter_gwm", variants=[{"name": "Bless", "buffs": ["bless"]}])
-    rows = _party_entries([build])
-    saved = [r for r in rows if r["variant"] == "saved"]
-    assert [r["name"] for r in saved] == ["Blade: Bless"] and saved[0]["base"] == rows[0]["fingerprint"]
+    planned, bless = rows([build.to_dict()], scenario="planned", examples=False)
+    assert (planned["name"], bless["name"], bless["variant"]) == ("Blade", "Blade: Bless", "saved")
+    assert bless["damage"]["1"][0] > planned["damage"]["1"][0] and bless["key"] != planned["key"]
 
 def test_advantage_share_and_rapture():
     from bg3.parties import saved_parties
@@ -588,7 +593,7 @@ def test_variant_buffs_wait_for_their_act():
 
 def test_fight_buffs_in_round_one_cost_their_action():
     from bg3.parties import saved_parties
-    from bg3.leaderboard import reference_enemy
+    from bg3.scenarios import reference_enemy
     godblade = saved_parties()[0]["builds"][0]
     before = compile_build(godblade, "3")
     late = compile_build(replace(godblade, assumptions={**godblade.assumptions, "precast_buffs": 0}), "3")
@@ -605,3 +610,15 @@ def test_coatings_one_at_a_time_and_toxins_save():
     toxin = [a for a in character.attacks if "coating" in a.tags]
     assert len(toxin) == 1 and toxin[0].save_dc == 19 and toxin[0].damage == "1d10"
     assert not any("1d4 fire" in a.extra_damage_list for a in character.attacks) # The later coating replaced the dip
+
+
+def test_bloodlust_needs_a_group():
+    from computations.analytic import expected_damage_vs_enemies
+    build = Bg3Build("F", "fighter_gwm", buffs={"3": ["elixir:elixir_of_bloodlust"]})
+    character = compile_build(build, "3")
+    assert any("on_kill" in a.tags for a in character.attacks)
+    plain = compile_build(Bg3Build("F", "fighter_gwm"), "3")
+    enemy = Enemy(armor_class=18)
+    # One enemy: only Great Weapon Master's kill bonus attack still differs a little
+    assert expected_damage_vs_enemies(character, enemy, 3, 1) == pytest.approx(expected_damage_vs_enemies(plain, enemy, 3, 1), rel=0.01)
+    assert expected_damage_vs_enemies(character, enemy, 3, 2) > expected_damage_vs_enemies(plain, enemy, 3, 2)

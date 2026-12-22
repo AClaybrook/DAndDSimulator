@@ -1,6 +1,7 @@
 // Building blocks every page uses, so pages look alike: a header with actions, headline numbers, titled cards
-import { Group, Paper, Stack, Text, Title, Tooltip } from '@mantine/core'
-import type { ReactNode } from 'react'
+import { Group, Paper, Stack, Text, Title, Tooltip, UnstyledButton } from '@mantine/core'
+import { IconChevronDown, IconChevronRight } from '@tabler/icons-react'
+import { useState, type ReactNode } from 'react'
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
   return (
@@ -40,5 +41,22 @@ export function Section({ title, actions, children, padding = 'md' }: { title?: 
         {children}
       </Stack>
     </Paper>
+  )
+}
+
+// A detail one level down: a heading that opens on demand. The content is only built (and its data only fetched) once opened
+export function Disclosure({ title, hint, children, defaultOpen = false }: { title: string; hint?: string; children: ReactNode; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen)
+  return (
+    <div className="disclosure">
+      <UnstyledButton onClick={() => setOpen((o) => !o)} aria-expanded={open} w="100%" py={8}>
+        <Group gap={6} wrap="nowrap">
+          {open ? <IconChevronDown size={16} /> : <IconChevronRight size={16} />}
+          <Text size="sm" fw={600}>{title}</Text>
+          {hint && <Text size="xs" c="dimmed" truncate>{hint}</Text>}
+        </Group>
+      </UnstyledButton>
+      {open && <div style={{ paddingBottom: 12 }}>{children}</div>}
+    </div>
   )
 }

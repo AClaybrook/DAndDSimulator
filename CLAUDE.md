@@ -13,7 +13,9 @@
 ## Layout
 
 - `computations/` damage engine (analytic, exact distributions, simulation), `game_data/` D&D data, `bg3/` Baldur's Gate 3 builds, items, map,
-  leaderboard and the local database (`local_data/bg3.sqlite`, personal data, gitignore it before making the repository public).
+  catalogue (the Builds page), leaderboard runs and the local database (`local_data/bg3.sqlite`, personal data, gitignore it before making the repository public).
+- One set of fight rules (act, Honour Mode, buffs, enemy) is shared by the Builds, Party and map pages (`frontend/src/party.ts`), and
+  `bg3.catalogue.numbers` works out every damage, AC and score they show. Never compute one of these numbers a second way.
 - `api/` FastAPI backend over the engine, `frontend/` React + TypeScript + Vite app (Mantine, TanStack Table and Query, Plotly.js).
 
 ## Checks

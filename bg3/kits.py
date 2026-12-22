@@ -19,12 +19,12 @@ def kits():
         return {k["key"]: k for k in json.load(f)["kits"]}
 
 def taken_by_others(party, member_index, act):
-    """ Unique items the other party members have at an act """
+    """ Unique items the other party members wear at an act or have called (claims) """
     items = catalog()
     taken = set()
     for ii, build in enumerate(party):
         if ii != member_index:
-            taken |= {k for k in equipment_at(build, act).values() if k in items and items[k].unique}
+            taken |= {k for k in [*equipment_at(build, act).values(), *build.claims] if k in items and items[k].unique}
     return taken
 
 def kit_gear(kit_key, taken=(), current=None):

@@ -1,15 +1,13 @@
-import { ActionIcon, Badge, Button, Group, SegmentedControl, Stack, Switch, Table, Text, Tooltip } from '@mantine/core'
+import { ActionIcon, Badge, Button, Group, Stack, Switch, Table, Text, Tooltip } from '@mantine/core'
 import { IconCheck, IconPlaylistAdd } from '@tabler/icons-react'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { bg3, type Build } from '../../api'
 import type { FrontierPoint } from '../../api-types'
-import { Section } from '../../components/Layout'
 import { Plot } from '../../components/Plot'
 import { chartLayout } from '../../format'
-import { ACTS, useParty } from '../../party'
+import { useFight, useParty } from '../../party'
 import { colorAt, useColors } from '../../theme'
-import { useSharedEnemy } from './usePlanner'
 
 const SLOT_LABEL: Record<string, string> = { armour: 'Armour', gloves: 'Gloves', helmet: 'Helmet', cloak: 'Cloak', boots: 'Boots', ring_1: 'Ring', ring_2: 'Ring', amulet: 'Amulet', elixir: 'Elixir', coating: 'Coating' }
 const describe = (p: FrontierPoint) => p.changes.length ? p.changes.map((c) => `${SLOT_LABEL[c.slot] ?? c.slot}: ${c.name}`).join(', ') : 'Gear as planned'
@@ -33,18 +31,17 @@ const variantOf = (act: string, p: FrontierPoint) => ({
 })
 
 // Gear solver: every gear and elixir combination it tried, damage against armour class, and the Pareto frontier (nothing else has both
-// more damage and at least the AC). Use a point, or keep the frontier as variants to compare and rank
-export function FrontierTab() {
-  const { party, selected, update, enemies, together } = useParty()
+// more damage and at least the AC). Use a point, or keep the frontier as what-ifs to compare and rank
+export function GearFrontier() {
+  const { party, selected, act, update, enemies } = useParty()
   const build = party[selected]
-  const { enemy, rounds } = useSharedEnemy()
-  const [act, setAct] = useState('3')
+  const fight = useFight()
   const [skipTaken, setSkipTaken] = useState(true)
   const colors = useColors()
   const result = useQuery({
-    queryKey: ['frontier', build, act, enemy, rounds, enemies, skipTaken, together && party],
-    queryFn: () => bg3.frontier(build, act, enemy, rounds, enemies, party, selected, skipTaken, together),
-    enabled: Boolean(build && enemy), placeholderData: (p) => p, staleTime: Infinity,
+    queryKey: ['frontier', build, act, fight, skipTaken, (skipTaken || fight.together) && party],
+    queryFn: () => bg3.frontier(party, selected, act, skipTaken, fight),
+    enabled: Boolean(build), placeholderData: (p) => p, staleTime: Infinity,
   })
   if (!build) return null
   const data = result.data
@@ -55,7 +52,7 @@ export function FrontierTab() {
     data: [
       { type: 'scatter', mode: 'markers', name: 'Tried', x: rest.map((p) => p.ac), y: rest.map((p) => p.damage), text: rest.map(hover),
         hovertemplate: '%{text}<extra></extra>', marker: { size: 6, color: 'rgba(140,140,160,0.35)' } },
-      { type: 'scatter', mode: 'lines+markers', name: 'Frontier', x: frontier.map((p) => p.ac), y: frontier.map((p) => p.damage), text: frontier.map(hover),
+      { type: 'scatter', mode: 'lines+markers', name: 'Best trade-offs', x: frontier.map((p) => p.ac), y: frontier.map((p) => p.damage), text: frontier.map(hover),
         hovertemplate: '%{text}<extra></extra>', line: { color: colorAt(colors, 0), width: 2, shape: 'hv' }, marker: { size: 10, color: colorAt(colors, 0) } },
       { type: 'scatter', mode: 'markers', name: 'As planned', x: [data.current.ac], y: [data.current.damage], text: [hover(data.current)],
         hovertemplate: '%{text}<extra></extra>', marker: { size: 16, symbol: 'star', color: colorAt(colors, 1) } },
@@ -68,16 +65,16 @@ export function FrontierTab() {
 
   return (
     <Stack gap="md">
-      <Section padding="sm" title={<Text fw={600}>Damage vs armour class <Text span size="xs" c="dimmed" fw={400}>· {data ? `${data.points.length} combinations of gear and elixir` : 'searching...'}</Text></Text>}
-        actions={<Group gap="xs">
-          <Tooltip label="Leave out unique items the rest of the party wears"><Switch size="xs" label="Skip teammates' items" checked={skipTaken} onChange={(e) => setSkipTaken(e.currentTarget.checked)} /></Tooltip>
-          <SegmentedControl size="xs" value={act} onChange={setAct} data={ACTS.map((a) => ({ value: a, label: `Act ${a}` }))} />
-        </Group>}>
+      <div>
+        <Group justify="space-between" gap="xs">
+          <Text size="xs" c="dimmed">{data ? `${data.points.length} combinations of gear and elixir for Act ${act}. The line: nothing else has more damage at that armour class` : ''}</Text>
+          <Tooltip label="Leave out the unique items the rest of the party wears or has called"><div><Switch size="xs" label="Skip teammates' items" checked={skipTaken} onChange={(e) => setSkipTaken(e.currentTarget.checked)} /></div></Tooltip>
+        </Group>
         {figure ? <Plot figure={figure} height={300} /> : <Text size="sm" c="dimmed">Searching (a second or two)...</Text>}
-      </Section>
+      </div>
       <Group justify="space-between">
-        <Text size="xs" c="dimmed">The frontier: no other combination has more damage at the same or higher AC. Weapons stay as planned</Text>
-        <Button size="xs" variant="light" leftSection={<IconPlaylistAdd size={14} />} disabled={!frontier.length} onClick={() => keep(frontier)}>Keep all as variants</Button>
+        <Text size="xs" c="dimmed">Weapons stay as planned</Text>
+        <Button size="xs" variant="light" leftSection={<IconPlaylistAdd size={14} />} disabled={!frontier.length} onClick={() => keep(frontier)}>Keep all as what-ifs</Button>
       </Group>
       <Table.ScrollContainer minWidth={560}>
         <Table fz="xs" className="numeric" highlightOnHover striped>
@@ -98,7 +95,7 @@ export function FrontierTab() {
                   <Table.Td>
                     <Group gap={2} wrap="nowrap">
                       <Tooltip label={`Wear this at Act ${act}`}><ActionIcon size="sm" variant="subtle" aria-label="Use" disabled={!p.changes.length} onClick={() => use(p)}><IconCheck size={14} /></ActionIcon></Tooltip>
-                      <Tooltip label="Keep as a variant (Variants tab, and the leaderboard's saved variants)"><ActionIcon size="sm" variant="subtle" aria-label="Keep as variant" disabled={!p.changes.length} onClick={() => keep([p])}><IconPlaylistAdd size={14} /></ActionIcon></Tooltip>
+                      <Tooltip label="Keep as a what-if"><ActionIcon size="sm" variant="subtle" aria-label="Keep as what-if" disabled={!p.changes.length} onClick={() => keep([p])}><IconPlaylistAdd size={14} /></ActionIcon></Tooltip>
                     </Group>
                   </Table.Td>
                 </Table.Tr>

@@ -2,6 +2,27 @@
 
 ## 3.0.0 (in progress)
 
+- **New layout: Builds, Party, Item map, Simulator.** The leaderboard is now the Builds page (28 picks as cards, or every build as a chart
+  and table) and the planner is the Party page (Damage, Loot, Team next to the selected character's Gear, Build, Buffs, What-ifs).
+- **One set of rules everywhere.** Act, Tactician or Honour Mode, enemies, buffs and the enemy are set once and shared by every page. Before,
+  the planner and the leaderboard used different enemies and buffs, so a build had two damages. Old saved parties are converted.
+- **Honour Mode** is a switch for the whole party (it was hidden on each character) and the default.
+- **Playing with friends:** say who plays each character, give an item (or Auntie Ethel's Hair) to someone, and the rest get suggestions
+  without it. Builds show what they'd fight your party over.
+- **Resonance Stone and Reverberation** count in a build's own damage when it carries them, so Shadow Blade builds lead from Act 2.
+- **Bloodlust's extra action** no longer counts against a single enemy in the Team tab and the Simulator either.
+- **Elemental Adept:** spells of its element (the Draconic ancestry's, fire by default) ignore resistance to it.
+- **Levelled spells are upcast** to the average of the slots they use (Scorching Ray from a level 4 slot: 5 rays). **Haste's extra action**
+  casts the cantrip for a caster whose action goes to a levelled spell (it added nothing before). **Potent Robe** only adds to cantrips.
+  **Hat of Fire Acuity:** its Arcane Acuity counted as about +5 to spell attacks (a toggle). A Fire Sorcerer joins the second saved party.
+- **Bloodlust needs a group:** its extra action (a kill first) counts against 2+ enemies only, everywhere damage is given by enemy count.
+  Best case adds the Drakethroat Glaive's elemental weapon and takes the better of the build's own elixir and Bloodlust per enemy count.
+- **Dolor Amarus:** its +7 on a critical hit is for weapon and unarmed attacks only, not spells.
+- **Leaderboard: Best case scenario.** A whole fight with everything: Bless, Haste, Rapture, advantage, the target held with every attack
+  made from within 3 m, and Perilous Stakes (vulnerable to all damage).
+- **Crit fishing:** a Paladin toggle saves Divine Smites for critical hits. **Spell Sniper** lowers spell attacks' crit range by 1 (BG3).
+  Cantrip builds get **Action Surge** casts, and a Sorcerer cantrip build turns its level 1-2 and pact slots into sorcery points for
+  more Quickened casts. A second saved party: Half-Orc Crit Smiter, Agonising Blaster, Throwzerker (Act 3).
 - **Pre-combat buffs:** the Buffs tab groups buffs by when they go up: before each fight (Haste, Bless, Hex...), weapon coatings, until a
   long rest, elixirs, during the fight. A "Before the fight" switch (every number for the build) puts fight buffs up before it starts, or
   in round 1 at the cost of that turn's action (Haste the build casts itself) or bonus action (Hex, coatings).

@@ -104,7 +104,8 @@ CANTRIPS = ["Eldritch Blast", "Fire Bolt", "Ray of Frost", "Sacred Flame", "Toll
             "Bursting Sinew"]
 # Options that need the build to set something up, all on by default
 TOGGLES = {
-    "rage": "Rage every fight", "reckless": "Reckless Attack (advantage)", "smite": "Smite with spell slots", "vow": "Oath buff (Vow of Enmity, "
+    "rage": "Rage every fight", "reckless": "Reckless Attack (advantage)", "smite": "Smite with spell slots",
+    "smite_crits": "Save Divine Smites for critical hits (crit fishing: the dice double, but non-crit hits get none)", "vow": "Oath buff (Vow of Enmity, "
     "Sacred Weapon or Righteous Clarity)", "curse": "Hexblade's Curse on the target", "surprise": "Enemies are surprised (Assassin)",
     "manifestation": "Manifestation of Body (Open Hand)", "damaged_target": "Target is already damaged (Colossus Slayer)",
     "starry_form": "Starry Form: Archer (Circle of Stars)", "symbiotic": "Symbiotic Entity (Circle of Spores)",
@@ -124,9 +125,9 @@ TOGGLES = {
     "advantage": "Attack with advantage (Shadow Blade in darkness or dim light, hiding, Dirty Tricks, Faerie Fire, Darkness with Devil's Sight)",
 }
 # Toggles that are off unless ticked: advantage depends on the fight, so it isn't assumed
-TOGGLE_DEFAULTS = {"advantage": False, "horde_breaker": False, "honour_mode": False, "spiritual_weapon": False, "offhand_crossbow": False, "spirit_guardians": False, "illithid": False}
+TOGGLE_DEFAULTS = {"smite_crits": False, "advantage": False, "horde_breaker": False, "honour_mode": False, "spiritual_weapon": False, "offhand_crossbow": False, "spirit_guardians": False, "illithid": False}
 # The class (and subclass) each toggle is for, so the builder only offers the ones that matter
-TOGGLE_FOR = {"rage": ("barbarian", ""), "reckless": ("barbarian", ""), "smite": ("paladin", ""), "vow": ("paladin", ""),
+TOGGLE_FOR = {"rage": ("barbarian", ""), "reckless": ("barbarian", ""), "smite": ("paladin", ""), "smite_crits": ("paladin", ""), "vow": ("paladin", ""),
               "curse": ("warlock", "The Hexblade"), "surprise": ("rogue", "Assassin"), "manifestation": ("monk", "Way of the Open Hand"),
               "damaged_target": ("ranger", "Hunter"), "starry_form": ("druid", "Circle of Stars"), "symbiotic": ("druid", "Circle of Spores"),
               "storm_close": ("sorcerer", "Storm Sorcery"),
@@ -152,7 +153,8 @@ class Bg3Character:
     routine: str = "two_handed"
     cantrip: str = "Eldritch Blast"
     spell: str = "" # A levelled damage spell cast with every slot high enough, before the cantrip (cantrip routine)
-    toggles: dict = field(default_factory=dict) # TOGGLES (all on by default), and "ancestry" for Draconic Bloodline (default fire)
+    toggles: dict = field(default_factory=dict) # TOGGLES (all on by default), "ancestry" for Draconic Bloodline and "adept_element" for
+                                               # Elemental Adept (both default fire)
     level_order: list[str] = field(default_factory=list) # The class taken at each level when it isn't "first class first", i.e. a 1 level dip first
     boons: dict[str, int] = field(default_factory=dict) # Permanent ability bonuses from the story: Auntie Ethel's Hair (+1), Mirror of Loss (+2)
     # Character level: [[class, subclass, levels]] the character is respecced to at that level, when the levelling order doesn't give it
@@ -248,7 +250,7 @@ def compile_character(character, level=MAX_LEVEL, main_finesse=None):
     for feat in feats:
         if feat in FEAT_FLAGS:
             setattr(c, FEAT_FLAGS[feat], True)
-        elif feat not in ("Dual Wielder", "Polearm Master", "Athlete", "Sentinel"):
+        elif feat not in ("Dual Wielder", "Polearm Master", "Athlete", "Sentinel", "Elemental Adept", "Spell Sniper"):
             notes.append(f"{feat}: not modelled")
     c.savage_attacker_per_die = c.savage_attacker # BG3 Savage Attacker keeps the higher of each die
     styles = [s for s in character.fighting_styles if FIGHTING_STYLES.get(s)]
@@ -264,6 +266,21 @@ def compile_character(character, level=MAX_LEVEL, main_finesse=None):
         c.attack_reroll_on = 1 # Halfling Luck
 
     attacks = _attacks(character, c, levels, subs, feats, notes, main_finesse)
+    if character.routine == "cantrip" and levels.get("fighter", 0) >= 2:
+        # Action Surge: the cantrip again (the levelled spell's slots are counted with the action's casts)
+        casts = [a for a in attacks if a.type == "spell" and a.action == "action" and not a.uses_per_fight]
+        attacks += [a.variant("Action Surge", uses_per_fight=per_fight(per_short_rest=1), action="extra", fallback_for="") for a in casts]
+    if "Elemental Adept" in feats:
+        # Spells of the chosen element (the Draconic ancestry's, fire by default) ignore resistance to it
+        element = character.toggles.get("adept_element") or character.toggles.get("ancestry") or "fire"
+        for a in attacks:
+            if a.type == "spell":
+                a.ignore_resistance = [*a.ignore_resistance, element]
+    if "Spell Sniper" in feats:
+        # BG3's Spell Sniper: spell attack rolls are critical hits on one lower
+        for a in attacks:
+            if a.type == "spell" and not a.saving_throw:
+                a.crit_on = min(a.crit_on, c.crit_on) - 1
     if character.routine == "cantrip" and character.toggle("offhand_crossbow"):
         # A caster with two hand crossbows: the action goes to spells, the bonus action to an off-hand shot
         attacks.append(weapon_attack("Hand Crossbow", ability_stat="dexterity", offhand=True))
@@ -423,7 +440,13 @@ def _attacks(character, c, levels, subs, feats, notes, main_finesse=None):
         if not casts:
             notes.append(f"No spell slots of level {spell_level} or higher for {character.spell} yet")
             return cantrip
-        levelled = spell_attacks(character.spell, ability_stat=stat, slot_level=spell_level, ruleset="bg3")
+        # Cast with every slot of its level or higher: upcast to the average of those slots (more rays, dice or targets)
+        used = [lv for lv, n in enumerate(slots, start=1) if lv >= spell_level for _ in range(n)]
+        used += [pact_level] * (pact * (SHORT_RESTS_PER_LONG_REST + 1)) if pact_level >= spell_level else []
+        cast_level = max(spell_level, round(sum(used) / len(used))) if used and spells()[character.spell].get("recharge") != "long_rest" else spell_level
+        levelled = spell_attacks(character.spell, ability_stat=stat, slot_level=cast_level, ruleset="bg3")
+        for a in levelled: # Named as the spell, so fallbacks and items find it
+            a.name, a.label = a.name.replace(f" (Level {cast_level})", ""), ""
         for a in levelled:
             a.uses_per_fight = casts
         for a in cantrip:
@@ -748,6 +771,13 @@ def _class_features(character, c, levels, subs, notes, main_finesse=None):
             mean = sum(min(1 + level, 5) for level in day) / len(day)
             dice, rest = int(mean), round((mean - int(mean)) * 4.5)
             _once_per_turn(c, "Divine Smite", [f"{dice}d8", *([str(rest)] if rest else [])], round(len(day) / FIGHTS_PER_LONG_REST, 2), "radiant")
+            if character.toggle("smite_crits"):
+                # Only on a critical hit, where the smite's dice double
+                if c.once_per_turn_damage_type == "radiant" and c.once_per_turn_uses_per_fight:
+                    c.once_per_turn_crit_only = True
+                for pool in c.once_per_turn_extra:
+                    if pool.get("name") == "Divine Smite":
+                        pool["crit_only"] = True
     if paladin >= 11 and weapon:
         # Improved Divine Smite: 1d8 radiant on every melee weapon hit, typed so it takes radiant resistance or vulnerability
         for a in c.attacks:
@@ -805,7 +835,14 @@ def _class_features(character, c, levels, subs, notes, main_finesse=None):
             if a.type == "spell" and a.damage_type == ancestry:
                 a.bonus_damage_die_mod_list = [*a.bonus_damage_die_mod_list, str(max(c.charisma_ability_modifier, 0))]
     if sorcerer >= 3 and character.routine == "cantrip":
-        _quickened(c, per_fight(per_long_rest=sorcerer // 3))
+        points = sorcerer
+        if not character.spell:
+            # Font of Magic: a cantrip build with no levelled damage spell turns its level 1 and 2 slots (the higher ones go to Haste and
+            # the like) and its Warlock pact slots, back each short rest, into sorcery points: a slot's level in points
+            slots = spell_slots(caster_level(levels, subs))
+            pact, pact_level = warlock_pact_slots(levels.get("warlock", 0))
+            points += sum((lv + 1) * n for lv, n in enumerate(slots[:2])) + pact * pact_level * (SHORT_RESTS_PER_LONG_REST + 1)
+        _quickened(c, per_fight(per_long_rest=points // 3))
     elif sorcerer >= 3:
         _quickened_blade(c, per_fight(per_long_rest=sorcerer // 3))
     c.empowered_evocation = wizard >= 10 and subs.get("wizard") == "Evocation School"

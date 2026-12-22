@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
 
-from bg3.build import ACT_KEYS, buffs_at, equipment_at
+from bg3.build import ACT_KEYS, HAIR, buffs_at, equipment_at
 from bg3.character import Bg3Character, is_proficient, weapon_proficiencies
 from bg3.checkpoints import act_level
 from bg3.items import SLOT_LABELS, catalog
@@ -73,7 +73,8 @@ def build_conflicts(build, act, items=None):
     return conflicts
 
 def party_conflicts(builds, items=None, acts=None):
-    """ Every conflict in a party, per act: unique items wanted by several characters, plus each character's own gear problems """
+    """ Every conflict in a party, per act: unique items wanted by several characters or called by another one (claims), plus each
+        character's own gear problems """
     items = items or catalog()
     conflicts = []
     for act in acts or ACT_KEYS:
@@ -87,11 +88,21 @@ def party_conflicts(builds, items=None, acts=None):
         conflicts += story_conflicts(builds, act, items)
         # Auntie Ethel's Hair (a permanent +1 to one ability) is given once a playthrough, to one character
         haired = [b.name for b in builds if b.character and any(b.character.get("boons", {}).values())]
-        if len(haired) > 1:
-            conflicts.append(Conflict(str(act), "story", "", haired, "Auntie Ethel's Hair is one per playthrough, but "
+        owner = next((b.name for b in builds if HAIR in b.claims), None)
+        others = [name for name in haired if name != owner]
+        if owner and others:
+            conflicts.append(Conflict(str(act), "story", HAIR, [owner, *others],
+                                      f"Auntie Ethel's Hair is {owner}'s, but {', '.join(others)} count{'s' if len(others) == 1 else ''} its +1"))
+        elif len(haired) > 1:
+            conflicts.append(Conflict(str(act), "story", HAIR, haired, "Auntie Ethel's Hair is one per playthrough, but "
                                       f"{', '.join(haired)} each count its +1. Set Hag's Hair to none on all but one (Build tab)"))
         for key, members in users.items():
-            if len(members) > 1:
+            owner = next((b.name for b in builds if key in b.claims), None)
+            others = [name for name in members if name != owner]
+            if owner and others:
+                conflicts.append(Conflict(str(act), "shared", key, [owner, *others],
+                                          f"{items[key].name} is {owner}'s, but {', '.join(others)} wear{'s' if len(others) == 1 else ''} it"))
+            elif len(members) > 1:
                 conflicts.append(Conflict(str(act), "shared", key, members, f"{items[key].name} is wanted by {', '.join(members)}"))
     return conflicts
 
