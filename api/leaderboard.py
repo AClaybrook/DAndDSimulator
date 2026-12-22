@@ -15,8 +15,8 @@ from computations.models import Enemy
 
 OWN = "Your party"
 
-def _row(name, source, build, enemy, variant="planned", planned=None, changes=""):
-    values = {act: numbers(build, act, enemy) for act in ACT_KEYS}
+def _row(name, source, build, fight, variant="planned", planned=None, changes=""):
+    values = {act: numbers(build, act, **fight) for act in ACT_KEYS}
     info = reference().get(name, {})
     return {"key": key({"name": name, "source": source, "variant": variant}), "name": name, "source": source, "variant": variant,
             "fingerprint": fingerprint(build), "build": replace(build, name=name, scenario="planned", honour=False).to_dict(),
@@ -37,22 +37,22 @@ def _searched():
             out.append((e["name"], e["source"], e["variant"], catalogue_builds()[e["name"]][1], Bg3Build.from_dict(found)))
     return out
 
-def rows(party_dicts=(), honour=False, scenario="reliable", enemy_dict=None, examples=True, searched=False):
+def rows(party_dicts=(), honour=False, scenario="reliable", enemy_dict=None, attack_bonus=None, examples=True, searched=False):
     """ Catalogue rows under one set of rules (Honour Mode, a scenario, the act's typical enemy or a picked one): the examples (searched:
         their searched gear instead) and the party's members with their what-ifs. Damage is against 1 to 4 enemies """
-    enemy = Enemy.from_dict(enemy_dict) if enemy_dict else None
+    fight = {"enemy": Enemy.from_dict(enemy_dict) if enemy_dict else None, "attack_bonus": attack_bonus}
     def ruled(build):
         return replace(build, honour=honour, scenario=scenario)
     out = []
     if searched:
-        out += [_row(name, source, ruled(build), enemy, kind, planned) for name, source, kind, planned, build in _searched()]
+        out += [_row(name, source, ruled(build), fight, kind, planned) for name, source, kind, planned, build in _searched()]
     elif examples:
-        out += [_row(name, source, ruled(build), enemy) for name, (source, build) in catalogue_builds().items()]
+        out += [_row(name, source, ruled(build), fight) for name, (source, build) in catalogue_builds().items()]
     for build in [Bg3Build.from_dict(b) for b in party_dicts]:
-        out.append(_row(build.name, OWN, ruled(build), enemy))
+        out.append(_row(build.name, OWN, ruled(build), fight))
         # The member's own what-ifs, each ranked as a build of its own
         for ii, variant in enumerate(build.variants):
-            row = _row(f"{build.name}: {variant.get('name') or 'variant'}", OWN, ruled(variant_build(build, variant)), enemy, "saved",
+            row = _row(f"{build.name}: {variant.get('name') or 'variant'}", OWN, ruled(variant_build(build, variant)), fight, "saved",
                        changes=describe_variant(variant))
             out.append({**row, "key": f"{row['key']}|{ii}"})
     return out

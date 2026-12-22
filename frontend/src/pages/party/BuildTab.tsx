@@ -3,10 +3,10 @@ import { IconPlus, IconX } from '@tabler/icons-react'
 import type { Build, BuilderCharacter as Character, MemberResult, PlannerOptions } from '../../api'
 import { Section } from '../../components/Layout'
 import { STATS, statLabel } from '../../fields'
-import { ACTS, useParty } from '../../party'
+import { ACTS, HAIR, useParty } from '../../party'
 
 export function BuildTab({ options, result }: { options: PlannerOptions; result: MemberResult | undefined }) {
-  const { party, selected, update } = useParty()
+  const { party, selected, update, give } = useParty()
   const build = party[selected]
   if (!build) return null
   const set = (change: Partial<Build>) => update(selected, (b) => ({ ...b, ...change }))
@@ -19,6 +19,7 @@ export function BuildTab({ options, result }: { options: PlannerOptions; result:
   return (
     <Stack gap="md">
       <Group grow align="flex-end">
+        <TextInput size="xs" label="Played by" placeholder="Your friend's name" value={build.player} onChange={(e) => set({ player: e.currentTarget.value })} />
         <TextInput size="xs" label="Name" value={build.name} onChange={(e) => {
           const name = e.currentTarget.value
           update(selected, (x) => ({ ...x, name, character: x.character ? { ...x.character, name } : null }))
@@ -58,9 +59,9 @@ export function BuildTab({ options, result }: { options: PlannerOptions; result:
                 onChange={(v) => v && setChar({ bonus: { ...Object.fromEntries(Object.entries(character.bonus).filter(([k, n]) => n !== 2 && k !== v)), [v]: 2 } })} />
               <Select size="xs" label="+1" data={STATS.map((s) => ({ value: s, label: statLabel(s) }))} value={Object.keys(character.bonus).find((k) => character.bonus[k] === 1) ?? null}
                 onChange={(v) => v && setChar({ bonus: { ...Object.fromEntries(Object.entries(character.bonus).filter(([k, n]) => n !== 1 && k !== v)), [v]: 1 } })} />
-              <Tooltip label="Auntie Ethel's Hair (Act 1): a permanent +1 to one ability, up to 20">
+              <Tooltip label="Auntie Ethel's Hair (Act 1): a permanent +1 to one ability, up to 20. Only one of the party can have it, so picking it here gives it to this character">
                 <Select size="xs" label="Hag's Hair +1" placeholder="None" clearable data={STATS.map((s) => ({ value: s, label: statLabel(s) }))}
-                  value={Object.keys(character.boons ?? {})[0] ?? null} onChange={(v) => setChar({ boons: v ? { [v]: 1 } : {} })} />
+                  value={Object.keys(character.boons ?? {})[0] ?? null} onChange={(v) => { if (!v) give(HAIR, null); else { give(HAIR, selected); setChar({ boons: { [v]: 1 } }) } }} />
               </Tooltip>
             </Group>
             <SimpleGrid cols={6} spacing={6}>

@@ -204,6 +204,8 @@ class ItemOption(Model):
     label: str
     value: str
     title: str
+    name: str
+    unique: bool # One of a kind: only one character can have it
     act: int | None = None
 
 class Act(Model):
@@ -285,11 +287,6 @@ class Scenario(Model):
     label: str
     note: str
 
-class StoryChoice(Model):
-    """ A quest outcome that gives one set of items or another """
-    quest: str
-    paths: dict[str, list[str]] # Outcome: item keys
-
 class PlannerOptions(Model):
     maxPartySize: int
     acts: list[Act]
@@ -303,9 +300,8 @@ class PlannerOptions(Model):
     builder: BuilderOptions
     assumptions: list[Assumption]
     scenarios: list[Scenario]
-    typicalEnemies: dict[str, str] # Act: the enemy used when none is picked
+    typicalEnemies: dict[str, dict] # Act: the enemy used when none is picked
     styles: list[str]
-    storyChoices: list[StoryChoice]
     scoreWeights: dict[str, float]
     partLabels: dict[str, str]
     roleLabels: dict[str, str]

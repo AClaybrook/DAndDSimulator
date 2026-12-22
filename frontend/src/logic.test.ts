@@ -1,15 +1,17 @@
 // Unit tests of the front end's own logic (no browser): chart building, label placement, formatting, gear carried between acts
 import { describe, expect, it } from 'vitest'
-import type { Build, DistributionChart, LinesChart, SweepChart } from './api'
-import { classLine, formatValue, spread, toCsv } from './format'
+import type { Build, Conflict, DistributionChart, ItemOption, LinesChart, SweepChart } from './api'
+import { buildName, classLine, formatValue, spread, toCsv } from './format'
 import { placeLabels } from './pages/map/labels'
 import { drawChart } from './pages/simulator/charts'
-import { equipmentAt } from './party'
+import { lootRows } from './pages/party/loot'
+import { HAIR, clashes, equipmentAt, hasHair, useParty } from './party'
 import { uniqueName } from './store'
 import { SERIES, colorAt, themed, withAlpha } from './theme'
 
 const build = (changes: Partial<Build>): Build => ({
-  name: 'Tav', preset: 'fighter_gwm', equipment: {}, buffs: {}, conditions: [], levels: {}, character: null, carried: [], roles: [], variants: [], advantage: false, assumptions: {}, ...changes,
+  name: 'Tav', preset: 'fighter_gwm', equipment: {}, buffs: {}, conditions: [], levels: {}, character: null, carried: [], roles: [], variants: [], advantage: false, assumptions: {},
+  player: '', claims: [], honour: false, scenario: 'planned', ...changes,
 })
 
 describe('gear', () => {
@@ -21,7 +23,51 @@ describe('gear', () => {
   })
 })
 
+const custom = (changes: Partial<Build>, scores: Record<string, number>, hair = {}) => build({ ...changes, character: { name: 'Tav', race: 'Human', scores, bonus: {}, classes: [['fighter', 'Champion', 12]],
+  feats: [], fighting_styles: [], routine: 'two_handed', cantrip: '', spell: '', toggles: { honour_mode: true }, level_order: [], boons: hair, respec: {} } })
+const items = new Map([['sword', { value: 'sword', name: 'Sword', unique: true }], ['band', { value: 'band', name: 'Band', unique: false }]] as unknown as [string, ItemOption][])
+
+describe('sharing with friends', () => {
+  it('finds the one of a kind items and the hair a build would fight the party over', () => {
+    const wants = custom({ equipment: { '1': { melee_main: 'sword', ring_1: 'band' } } }, { strength: 17 }, { strength: 1 })
+    const wearer = build({ name: 'Ana', equipment: { '2': { melee_main: 'sword', ring_1: 'band' } } })
+    expect(clashes(wants, [wearer], items)).toEqual([{ key: 'sword', name: 'Sword', acts: ['2', '3'], who: ['Ana'] }])
+    const called = build({ name: 'Bo', claims: ['sword', HAIR] })
+    expect(clashes(wants, [called], items).map((c) => [c.key, c.acts])).toEqual([['sword', ['1', '2', '3']], [HAIR, ['1', '2', '3']]])
+    expect(clashes(build({}), [wearer, called], items)).toEqual([])
+  })
+  it('gives the hair to one character, on the ability where it raises the modifier', () => {
+    useParty.setState({ party: [], honour: true, scenario: 'reliable' })
+    const { add, give } = useParty.getState()
+    add(custom({ name: '1. Ana' }, { strength: 17, constitution: 18 }))
+    add(custom({ name: 'Bo' }, { dexterity: 16 }, { dexterity: 1 }))
+    give(HAIR, 0)
+    const [ana, bo] = useParty.getState().party
+    expect([ana.name, ana.character?.boons, ana.claims]).toEqual(['Ana', { strength: 1 }, [HAIR]])
+    expect(hasHair(bo)).toBe(false)
+    expect(lootRows([ana, bo], [], items, '3').at(-1)).toMatchObject({ key: HAIR, owner: 0, settled: true })
+  })
+  it('keeps the shared rules, the player and what they called when a build is swapped in', () => {
+    useParty.setState({ party: [], honour: true, scenario: 'reliable' })
+    const { add, update, swap, setRules } = useParty.getState()
+    add(custom({ name: 'Ana', honour: false }, {}))
+    update(0, (b) => ({ ...b, player: 'Sam', claims: ['sword'] }))
+    swap(0, build({ name: '4. Other' }))
+    setRules({ honour: false })
+    expect(useParty.getState().party[0]).toMatchObject({ name: 'Other', player: 'Sam', claims: ['sword'], honour: false, scenario: 'reliable' })
+  })
+  it('lists a shared item once, with who wants it, and who called it', () => {
+    const party = [build({ name: 'Ana', claims: ['sword'] }), build({ name: 'Bo' })]
+    const shared = (act: string, gain: number): Conflict => ({ kind: 'shared', item: 'sword', act, members: ['Ana', 'Bo'], gains: { Bo: gain }, message: '' }) as Conflict
+    const [row] = lootRows(party, [shared('2', 3), shared('3', 9)], items, '3')
+    expect(row).toMatchObject({ name: 'Sword', acts: ['2', '3'], owner: 0, settled: false, wants: [{ index: 0 }, { index: 1, gain: 9 }] })
+  })
+})
+
 describe('formatting', () => {
+  it("drops the build doc's numbering from names", () => {
+    expect([buildName('23. Eldritch Blast Sorlock'), buildName('5/4/3 Gloom Stalker')]).toEqual(['Eldritch Blast Sorlock', '5/4/3 Gloom Stalker'])
+  })
   it('spreads labels at least a gap apart, keeping their order', () => {
     expect(spread([82, 80, 45, 30], 6)).toEqual([86, 80, 45, 30])
     expect(spread([10, 10, 10], 5)).toEqual([10, 15, 20])

@@ -11,11 +11,11 @@ from bg3.checkpoints import ACTS, act_level
 from bg3.defence import armour_class, attack_bonus_for, hit_chance
 from bg3.items import SLOT_LABELS, SLOTS, catalog, condition_id
 from bg3.kits import QUICK_VARIANTS, apply_kit, kits, taken_by_others, variant_build, variant_builds
-from bg3.party import MAX_PARTY_SIZE, party_conflicts, story_choices
+from bg3.party import MAX_PARTY_SIZE, party_conflicts
 from bg3.parties import saved_parties
 from bg3.presets import DEFAULT_PARTY, PRESETS
 from bg3.roles import CORE_ROLES, ROLE_LABELS, party_roles
-from bg3.scenarios import REFERENCE_ATTACK, REFERENCE_ENEMIES, SCENARIO_NOTES, SCENARIOS, reference_enemy, rounds_for, scenario_enemy
+from bg3.scenarios import REFERENCE_ATTACK, SCENARIO_NOTES, SCENARIOS, reference_enemy, rounds_for, scenario_enemy
 from bg3.score import WEIGHTS
 from dataclasses import asdict
 
@@ -69,7 +69,7 @@ def item_options(slot, act, include_unknown=True):
     """ Items that fit a slot and are found by an act, named items first """
     items = [i for i in catalog().values() if i.fits(slot) and ((i.act is None and include_unknown) or (i.act or 9) <= int(act))]
     items.sort(key=lambda i: (not i.unique, i.act or 9, i.name))
-    return [{"label": item_label(i), "value": i.key, "title": item_summary(i)} for i in items]
+    return [{"label": item_label(i), "value": i.key, "title": item_summary(i), "name": i.name, "unique": i.unique} for i in items]
 
 # Slots that share an item list, the browser fills each dropdown from its group, filtered by act
 # The off hand takes melee weapons and shields, so its list is both groups
@@ -146,9 +146,8 @@ def options():
                     "defaultCharacter": Bg3Character().to_dict()},
         "assumptions": [{"key": k, "label": label, "default": default, "help": text} for k, (label, default, text) in ASSUMPTIONS.items()],
         "scenarios": [{"key": k, "label": label, "note": SCENARIO_NOTES[k]} for k, label in SCENARIOS.items()],
-        "typicalEnemies": {act: e["name"] for act, e in REFERENCE_ENEMIES.items()},
+        "typicalEnemies": {act: reference_enemy(act).to_dict() for act in ACT_KEYS},
         "styles": STYLES,
-        "storyChoices": [{"quest": c["quest"], "paths": c["paths"]} for c in story_choices()],
         "scoreWeights": WEIGHTS,
         "partLabels": PART_LABELS,
         "roleLabels": ROLE_LABELS,
@@ -203,17 +202,17 @@ def saving_throws(character, enemy):
     own = [line["dc"] for line in lines.values() if not line["fixed"]]
     return list(lines.values()), max(own) if own else None
 
-def _party_enemies(builds, enemies, synergies=True, scenario=True):
-    """ {act: (the enemy with the synergies the party sets up every fight, their names)}: a Resonance Stone doubles psychic damage,
-        Reverberation lowers saves. The plain enemy when synergies is off. scenario: also as the party's scenario leaves it (held, vulnerable) """
+def _foe(build, act, enemies, party=()):
+    """ The enemy at an act as the build leaves it on its own, or as the whole party does (a Resonance Stone doubles psychic damage,
+        Reverberation lowers saves), under the build's scenario (held, vulnerable) """
+    from bg3.synergy import party_enemy # pylint: disable=import-outside-toplevel
+    return scenario_enemy(party_enemy(party or [build], act, enemies[act])[0], build.scenario, build.honour)
+
+def _together(builds, enemies):
+    """ {act: (the enemy with the synergies the party sets up every fight, their names)} """
     from bg3 import synergy # pylint: disable=import-outside-toplevel
-    out = {}
-    for act in ACT_KEYS:
-        boosted, active = synergy.party_enemy(builds, act, enemies[act]) if synergies else (enemies[act], [])
-        if scenario and builds:
-            boosted = scenario_enemy(boosted, builds[0].scenario, builds[0].honour)
-        out[act] = (boosted, [synergy.SYNERGIES[k].name for k in active])
-    return out
+    found = {act: synergy.party_enemy(builds, act, enemies[act]) for act in ACT_KEYS}
+    return {act: (enemy, [synergy.SYNERGIES[k].name for k in active]) for act, (enemy, active) in found.items()}
 
 def _member(build, enemies, typical, rounds, bonus, flagged, together):
     acts = {}
@@ -224,12 +223,12 @@ def _member(build, enemies, typical, rounds, bonus, flagged, together):
         _, ac_parts = armour_class(build, act)
         gear = equipment_at(build, act)
         before = equipment_at(build, ACT_KEYS[ACT_KEYS.index(act) - 1]) if act != "1" else {}
-        saves, spell_dc = saving_throws(compile_build(build, act), scenario_enemy(enemies[act], build.scenario, build.honour))
+        saves, spell_dc = saving_throws(compile_build(build, act), _foe(build, act, enemies))
         acts[act] = {
             "spellDc": spell_dc, "saves": saves,
             "level": act_level(act, build.levels),
             "damage": own["damage"],
-            "together": numbers(build, act, boosted, rounds, bonus[act])["damage"] if names else own["damage"],
+            "together": numbers(build, act, boosted, rounds, bonus[act], ready=True)["damage"] if names else own["damage"],
             "ac": own["ac"], "acParts": [{"source": s, "value": v} for s, v in ac_parts], "hitChance": round(hit_chance(own["ac"], bonus[act]), 3),
             "score": own["score"].total, "scoreParts": own["score"].parts, "scoreNotes": own["score"].notes,
             "inherited": {slot: items[key].name for slot, key in before.items() if key in items and slot not in build.equipment.get(act, {})},
@@ -242,7 +241,6 @@ def evaluate(party_dicts, enemy_dict=None, rounds=3, attack_bonus=None):
         like the Builds page's """
     builds = [Bg3Build.from_dict(b) for b in party_dicts]
     enemies, bonus = _enemies(enemy_dict), _attack_bonus(enemy_dict, attack_bonus)
-    fight = _party_enemies(builds, enemies, synergies=False)
     conflicts = party_conflicts(builds)
     flagged = {}
     for c in conflicts:
@@ -250,10 +248,10 @@ def evaluate(party_dicts, enemy_dict=None, rounds=3, attack_bonus=None):
             flagged.setdefault(name, set()).update((c.act, k) for k in (c.items or [c.item]))
     out = []
     for c in conflicts:
-        gains = shared_item_gains(builds, c, fight[c.act][0], _rounds(builds, rounds)) if c.kind == "shared" else {}
+        gains = shared_item_gains(builds, c, lambda b, act=c.act: _foe(b, act, enemies), _rounds(builds, rounds)) if c.kind == "shared" else {}
         out.append({"act": c.act, "kind": c.kind, "message": c.message, "members": c.members, "item": c.item,
                     "gains": {k: round(v, 2) for k, v in gains.items()}})
-    together = _party_enemies(builds, enemies, scenario=False) # numbers applies the scenario itself
+    together = _together(builds, enemies)
     return {"attackBonus": bonus, "members": [_member(b, enemies, not enemy_dict, rounds, bonus, flagged.get(b.name, set()), together) for b in builds],
             "conflicts": out, "synergies": {act: names for act, (_, names) in together.items()}}
 
@@ -262,12 +260,13 @@ def variants(build_dict, enemy_dict=None, rounds=3, enemies=1, attack_bonus=None
         by act. synergies: damage against the enemy as the party (party_dicts) leaves it """
     build = Bg3Build.from_dict(build_dict)
     foes, bonus = _enemies(enemy_dict), _attack_bonus(enemy_dict, attack_bonus)
-    at = _party_enemies([Bg3Build.from_dict(b) for b in party_dicts], foes, synergies and bool(party_dicts), scenario=False)
+    party = [Bg3Build.from_dict(b) for b in party_dicts] if synergies else []
+    at = _together(party, foes) if party else {}
     rows = []
     for name, description, built in variant_builds(build):
         plain = {a: numbers(built, a, foes[a] if enemy_dict else None, rounds, bonus[a]) for a in ACT_KEYS}
-        by_enemies = [numbers(built, a, at[a][0], rounds, bonus[a])["damage"] if at[a][1] else plain[a]["damage"] for a in ACT_KEYS]
-        dcs = [saving_throws(compile_build(built, a), scenario_enemy(foes[a], built.scenario, built.honour))[1] for a in ACT_KEYS]
+        by_enemies = [numbers(built, a, at[a][0], rounds, bonus[a], ready=True)["damage"] if at else plain[a]["damage"] for a in ACT_KEYS]
+        dcs = [saving_throws(compile_build(built, a), _foe(built, a, foes, party))[1] for a in ACT_KEYS]
         rows.append({"name": name, "description": description, "damage": [values[min(max(int(enemies), 1), len(ENEMY_COUNTS)) - 1] for values in by_enemies],
                      "byEnemies": by_enemies, "spellDc": dcs, "ac": [plain[a]["ac"] for a in ACT_KEYS], "score": [plain[a]["score"].total for a in ACT_KEYS]})
     return rows
@@ -279,9 +278,9 @@ def frontier(build_dict, act="3", enemy_dict=None, rounds=3, enemies=1, party_di
     build = Bg3Build.from_dict(build_dict)
     party = [Bg3Build.from_dict(b) for b in party_dicts]
     act = str(act)
-    at = _party_enemies(party or [build], _enemies(enemy_dict), synergies and bool(party))
+    foe = _foe(build, act, _enemies(enemy_dict), party if synergies else ())
     exclude = taken_by_others(party, selected, act) if skip_taken and party else ()
-    result = solve(build, act, at[act][0], _rounds([build], rounds), max(int(enemies), 1), exclude)
+    result = solve(build, act, foe, _rounds([build], rounds), max(int(enemies), 1), exclude)
     items = catalog()
     on = {id(p) for p in result["frontier"]}
     def name(key):
@@ -313,10 +312,10 @@ def best_gear_for(party_dicts, selected, acts, goal="damage", enemy_dict=None, r
     builds = [Bg3Build.from_dict(b) for b in party_dicts]
     foes, bonus = _enemies(enemy_dict), _attack_bonus(enemy_dict, attack_bonus)
     goal = goal if goal in GOALS else "damage"
-    at = _party_enemies(builds, foes, synergies)
+    party = builds if synergies else ()
     wanted = [a for a in ACT_KEYS if a in acts]
     gear, changes, kept = best_gear(builds, selected, wanted, goal, None, _rounds(builds, rounds), enemies, bonus[(wanted or ["3"])[-1]], weapons, skip_taken,
-                                    enemy_at=lambda act: at[act][0], keep_uncounted=keep_uncounted)
+                                    enemy_at=lambda act: _foe(builds[selected], act, foes, party), keep_uncounted=keep_uncounted)
     build = builds[selected]
     for act, slots in gear.items():
         build.equipment[act] = {**build.equipment.get(act, {}), **slots}
@@ -327,8 +326,8 @@ def deconflict(party_dicts, enemy_dict=None, rounds=3):
         (story choices, wrong slots, concentration) are left for the player """
     from bg3.loadout import resolve_conflicts # pylint: disable=import-outside-toplevel
     builds = [Bg3Build.from_dict(b) for b in party_dicts]
-    at = _party_enemies(builds, _enemies(enemy_dict), synergies=False)
-    party, steps = resolve_conflicts(builds, lambda act: at[act][0], _rounds(builds, rounds))
+    enemies = _enemies(enemy_dict)
+    party, steps = resolve_conflicts(builds, lambda act, build: _foe(build, act, enemies), _rounds(builds, rounds))
     return {"party": [b.to_dict() for b in party], "steps": steps, "remaining": len(party_conflicts(party))}
 
 def example(name):
@@ -356,7 +355,7 @@ def advice(build_dict, party_dicts, act="1", slot="melee_main", enemy_dict=None,
     """ What each worn item adds at an act, and the best items for a slot """
     build = Bg3Build.from_dict(build_dict)
     builds = [Bg3Build.from_dict(b) for b in party_dicts]
-    enemy = _party_enemies(builds or [build], _enemies(enemy_dict), synergies)[str(act)][0]
+    enemy = _foe(build, str(act), _enemies(enemy_dict), builds if synergies else ())
     rounds = _rounds([build], rounds)
     return {
         "values": [{"slot": SLOT_LABELS[s], "item": i.name, "summary": item_summary(i), "gain": round(g, 2)} for s, i, g in item_values(build, act, enemy, rounds)],
@@ -366,11 +365,14 @@ def advice(build_dict, party_dicts, act="1", slot="melee_main", enemy_dict=None,
 
 def to_simulator(party_dicts, act=None, selected=None):
     """ Simulator characters from the party: every member at an act, or one member at every act """
+    from bg3.synergy import single_target # pylint: disable=import-outside-toplevel
     builds = [Bg3Build.from_dict(b) for b in party_dicts]
     if selected is not None:
         characters = [compile_build(builds[selected], a) for a in ACT_KEYS]
     else:
         characters = [compile_build(b, act or "1") for b in builds]
+    for c in characters:
+        c.attacks = single_target(c.attacks) # The Simulator has one enemy
     return [c.to_dict() for c in characters]
 
 def import_doc(source):

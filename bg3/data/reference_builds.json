@@ -1,8 +1,9 @@
 {
  "_note": "The reference set on the Builds page: one good pick per idea, not every variation. tagline: what it is and why to play it, in one line. themed: picked for the character concept as much as the damage. Everything else stays under All builds",
  "builds": {
-  "1. The Godblade": {"tagline": "Shadow Blade with Booming Blade and smites. The most damage and the best armour class in the set"},
-  "2. Nuclear Pure Hexblade Warlock": {"tagline": "Shadow Blade on one class: most of the Godblade's damage with none of the multiclassing"},
+  "1. The Godblade": {"tagline": "Shadow Blade, Booming Blade and smites: strong in every act, and very hard to hit"},
+  "2. Nuclear Pure Hexblade Warlock": {"tagline": "Shadow Blade on one class: the Godblade's damage with none of the multiclassing"},
+  "20. Shadow Blade Eldritch Knight": {"tagline": "Shadow Blade on a Fighter: more attacks and a simple turn, but slow until Act 2"},
   "3. Hexwing Phantom": {"tagline": "A Charisma duelist with a finesse glaive: reach, Sneak Attack and Hexblade's Curse", "themed": true},
   "26. Pure Two-Handed GWM Hexblade": {"tagline": "A Charisma greatsword on one class, and the strongest Act 1 in the set"},
   "11. Ultimate Dark Knight": {"tagline": "Paladin, Hexblade and Shadow Magic swinging Balduran's Giantslayer", "themed": true},

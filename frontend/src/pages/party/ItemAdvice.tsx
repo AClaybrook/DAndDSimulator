@@ -1,4 +1,4 @@
-import { Group, Select, Stack, Text } from '@mantine/core'
+import { Select, Stack, Text } from '@mantine/core'
 import { useQuery } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useState } from 'react'
@@ -6,13 +6,12 @@ import { bg3, type Advice, type PlannerOptions } from '../../api'
 import { SortTable } from '../../components/DataTable'
 import { Section } from '../../components/Layout'
 import { Plot } from '../../components/Plot'
-import { chartLayout } from '../../format'
+import { chartLayout, signed } from '../../format'
 import { colorAt, useColors } from '../../theme'
-import { ACTS, useParty } from '../../party'
-import { useSharedEnemy } from './usePlanner'
+import { useFight, useParty } from '../../party'
 
 type Suggestion = Advice['suggestions'][number]
-const gain = (g: number) => `${g >= 0 ? '+' : ''}${g.toFixed(2)}`
+const gain = (g: number) => signed(g, 2)
 
 const suggestionColumns: ColumnDef<Suggestion, unknown>[] = [
   { id: 'Item', header: 'Item', accessorFn: (r) => r.item, cell: ({ row }) => <span title={row.original.summary}>{row.original.item}</span> },
@@ -22,16 +21,15 @@ const suggestionColumns: ColumnDef<Suggestion, unknown>[] = [
 ]
 
 // What each worn item adds, and the best items for a slot, at an act
-export function AdviceTab({ options }: { options: PlannerOptions }) {
-  const { party, selected, together } = useParty()
-  const { enemy, rounds } = useSharedEnemy()
-  const [act, setAct] = useState('1')
+export function ItemAdvice({ options }: { options: PlannerOptions }) {
+  const { party, selected, act } = useParty()
+  const fight = useFight()
   const [slot, setSlot] = useState('melee_main')
   const build = party[selected]
   const advice = useQuery({
-    queryKey: ['advice', build, party, act, slot, enemy, rounds, together],
-    queryFn: () => bg3.advice(build, party, act, slot, enemy, rounds, together),
-    enabled: Boolean(build && enemy), placeholderData: (p) => p,
+    queryKey: ['advice', build, party, act, slot, fight],
+    queryFn: () => bg3.advice(build, party, act, slot, fight),
+    enabled: Boolean(build), placeholderData: (p) => p,
   })
   const colors = useColors()
   if (!build) return null
@@ -45,15 +43,12 @@ export function AdviceTab({ options }: { options: PlannerOptions }) {
   }
   return (
     <Stack gap="md">
-      <Group gap="xs">
-        <Select size="xs" label="At" w={110} value={act} onChange={(v) => v && setAct(v)} allowDeselect={false} data={ACTS.map((a) => ({ value: a, label: `Act ${a}` }))} />
-        <Select size="xs" label="Best items for" w={200} value={slot} onChange={(v) => v && setSlot(v)} allowDeselect={false}
-          data={options.slots.filter((s) => s.key !== 'ring_2').map((s) => ({ value: s.key, label: s.label }))} />
-      </Group>
-      <Section title="What each worn item adds" padding="sm">
+      <Section title={`What each item adds in Act ${act}`} padding="sm">
         {worn.length ? <Plot figure={figure} height={worn.length * 30 + 60} /> : <Text size="sm" c="dimmed">No gear at this act.</Text>}
       </Section>
-      <Section title="Best items for the slot" padding="sm">
+      <Section title="Best items for" padding="sm" actions={
+        <Select size="xs" w={170} value={slot} onChange={(v) => v && setSlot(v)} allowDeselect={false} aria-label="Slot"
+          data={options.slots.filter((s) => s.key !== 'ring_2').map((s) => ({ value: s.key, label: s.label }))} />}>
         <SortTable data={advice.data?.suggestions ?? []} columns={suggestionColumns} initialSorting={[{ id: 'Adds', desc: true }]} filterable={false} title="Item suggestions" />
       </Section>
     </Stack>

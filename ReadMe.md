@@ -3,6 +3,8 @@
 Live here: https://d-and-d-damage-simulator-745953dd5908.herokuapp.com/
 
 ##  For the D and D Theory Craftors of the World
+![The Builds page: build cards with damage, armour class and clashes with your party](docs/images/builds.png)
+![The Party page: each character's damage by act, and who gets which item](docs/images/party.png)
 ![The Simulator page: characters with their expected damage, the leading build, the damage distribution plot](docs/images/simulator.png)
 
 * Simulates many thousand turns of combat to find distributions of damage for a given character
@@ -22,7 +24,7 @@ Live here: https://d-and-d-damage-simulator-745953dd5908.herokuapp.com/
 * Download or git clone the repo from: https://github.com/AClaybrook/DAndDSimulator
 * Install [uv](https://docs.astral.sh/uv/getting-started/installation/) (it installs the right Python version for you)
 * `uv sync` to create the virtual environment and install the dependencies
-* The app (React front end over a FastAPI backend: Party planner, Leaderboard, Item map (Acts 1 and 2) and Simulator):
+* The app (React front end over a FastAPI backend: Builds, Party, Item map and Simulator):
     * Once: `cd frontend && npm install && npm run build` (needs Node 22)
     * `uv run python -m api`, then open http://localhost:8000
     * For front end work: `uv run python -m api` and, in `frontend/`, `npm run dev` (http://localhost:5173, reloads as you edit)
@@ -35,7 +37,12 @@ Live here: https://d-and-d-damage-simulator-745953dd5908.herokuapp.com/
 See [CHANGELOG.md](CHANGELOG.md) for what changed in 2.0.
 
 ## Using the App
-0. **Party planner**: up to four characters, each a class preset or a custom character (race, point buy, classes in order, subclasses, feats, fighting styles), with gear and buffs for each act checkpoint (End of Act 1 at level 5, Act 2 at 8, Act 3 at 12, editable per character). An empty gear cell keeps the item from the act before. The planner shows the exact expected damage per round of every character at every act, lists equipment conflicts (a unique item wanted by more than one character in the same act, a unique item in two slots, a two-handed weapon with an off hand, items found in a later act) and highlights the conflicting cells. "To simulator" adds the party at an act, or one character at every act, as Simulator characters.
+**Baldur's Gate 3** (Builds, Party, Item map): one bar at the top sets the act, Tactician or Honour Mode, the number of enemies, the buffs and the enemy, and every page uses it, so a build has the same damage everywhere.
+* **Builds**: a set of picks, one per idea, with damage, armour class and how early each comes online. Filter by style (Two-handed, Shadow Blade, Sorlock, Themed...), or show all builds as a chart and table. Once you have a party, each build shows which items it would fight your friends over, and "No clashes with my party" hides those.
+* **Party**: up to four characters, with who plays them. *Damage* across the acts, *Loot* (who gets each item only one of you can have, Auntie Ethel's Hair included, and what the others wear instead) and *Team* (synergies, roles, how fast a boss goes down). The selected character's gear, build, buffs and what-ifs are next to it.
+* **Item map**: where to find the gear in all three acts, with your party's marked.
+
+**Simulator**, for any D&D 5e or BG3 attack:
 1. **Simulator characters**: add class presets, which level up like the real class, or blank characters, then click one to edit it. Each shows its exact expected damage per round against the current enemy, updated as you edit.
 2. **Enemy**: load a monster or a CR baseline, or edit armor class, hit points, saves and resistances.
 3. **Results**: pick what you want to know (each graph type says what it answers); results follow every edit, and "Simulate again" reruns. Every table downloads as CSV, and "Raw data" downloads every simulated value.
@@ -52,9 +59,9 @@ Sessions: everything is kept in your browser. The save icon at the top right exp
 
 # Technical Notes/Features:
 
-Kits and variants: in the planner, "Quick gear" fills a curated item kit's slots (docs/act1_item_kits.md) and "Variants" compares the selected character with a kit, buffs or advantage, without changing its own gear.
+Gear: "Fill it for me" on the Party page's Gear tab finds the best gear at an act or fills a curated kit (docs/act1_item_kits.md). "What-ifs" compares the character with a kit, buffs or another way to play, without changing it.
 
-Item map (top bar, or `#/map`), Acts 1 and 2: where to find the notable Act 1 gear and key pickups, on the game's minimap images with in-game coordinates, filters by rarity and a search. Item locations from bg3.wiki; map images © Larian Studios via bg3.wiki.
+Item locations are from bg3.wiki; map images © Larian Studios via bg3.wiki.
 
 ## Project Layout
 * `computations/`: the generic simulator
@@ -70,10 +77,12 @@ Item map (top bar, or `#/map`), Acts 1 and 2: where to find the notable Act 1 ge
     * `buffs.py`: buffs during fights (Bless, Haste, Hex, Divine Favour)
     * `build.py`: a build (class preset + gear, buffs and conditions per act) and compiling it at an act
     * `party.py`: equipment conflicts in a party
+    * `catalogue.py`, `data/reference_builds.json`: the builds on the Builds page, the reference picks, and the one place their numbers come from
+    * `scenarios.py`: the buffs a build is assumed to have (Typical party, Opening round...), and the typical enemy of each act
     * `scrape_wiki.py`, `scrape_sheet.py`, `build_items.py`: export the Patch 8 item pages from bg3.wiki and the community checklist sheet, and build `data/items.json` (hand checked fixes in `data/effect_overrides.json`)
     * `presets.py`: example builds with gear per act
     * `character.py`, `abilities.py`: the character builder (race, point buy, classes, subclasses, feats) compiled to a Character from the Patch 8 rules in `data/rules.json`
-* `api/`: FastAPI backend over the engine (plots, sweeps, variants and validation for the simulator; planner, leaderboard and map endpoints)
+* `api/`: FastAPI backend over the engine (plots, sweeps, variants and validation for the simulator; builds, party and map endpoints)
 * `frontend/`: React + TypeScript + Vite app (Mantine, TanStack Table and Query, Plotly.js)
 * `tests/`, `benchmarks/`
 

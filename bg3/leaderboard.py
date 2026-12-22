@@ -9,8 +9,8 @@
       - scenarios give everyone the same outside help: none, advantage, Bless, Bless and advantage. A build's own buffs are removed except
         spells it casts on itself (SELF_BUFFS). "Reliable" is what a party can count on every fight: Bless, the build's own planned buffs, and
         advantage only for builds with a dependable source (hiding, Shadow Blade in dim light, Reckless Attack, Trip Attack...).
-        "Max nova" is the best case first round: Bless, Haste, Phalar Aluve's Sing, advantage, the target held (melee hits crit) and every
-        limited resource spent in that round. "As planned" keeps the build exactly as written
+        "Opening round, all out" is the best case first round: Bless, Haste, Phalar Aluve's Sing, advantage, the target held (melee hits crit) and every
+        limited resource spent in that round. "Own buffs only" keeps the build exactly as written
       - gear: as planned, or the variants bg3.optimize finds (max damage, max AC, best overall score)
     A build's fingerprint is a hash of its spec (classes, feats, gear, buffs, toggles; not its name), so a changed build shows up as
     changed, and the same fingerprint with different numbers means the damage model changed """
@@ -27,7 +27,7 @@ from bg3.defence import armour_class
 from bg3.items import catalog
 from bg3.optimize import VARIANTS, ac_objective, variant
 from bg3.scenarios import (ENEMY_COUNTS, REFERENCE_ATTACK, REFERENCE_ENEMIES, ROUNDS_PER_FIGHT, SCENARIO_NOTES, SCENARIOS, best_by_count,
-                           damage_by_count, reference_enemy, reliable_advantage)
+                           damage_by_count, ready_enemy, reliable_advantage)
 from bg3.score import score
 
 DOC = Path(__file__).parent.parent / "docs" / "leaderboard.md"
@@ -116,7 +116,7 @@ def entry(name, build, source=None, variant_kind="planned", planned=None):
     for act in ACT_KEYS:
         try:
             ac[act] = armour_class(build, act)[0]
-            overall_score[act] = score(build, act, reference_enemy(act), ROUNDS_PER_FIGHT, REFERENCE_ATTACK[act]).total
+            overall_score[act] = score(build, act, ready_enemy(build, act), ROUNDS_PER_FIGHT, REFERENCE_ATTACK[act]).total
         except Exception: # pylint: disable=broad-exception-caught
             ac[act], overall_score[act] = None, None
     return {"name": name, "source": source or source_of(name), "variant": variant_kind, "fingerprint": fingerprint(build),
@@ -126,14 +126,13 @@ def entry(name, build, source=None, variant_kind="planned", planned=None):
 
 def objective(kind, act):
     """ What a gear variant maximises at an act """
-    enemy = reference_enemy(act)
     def reliable(b):
         return damage(b, "reliable", act)
     if kind == "max_damage":
         return reliable
     if kind == "max_ac":
         return ac_objective(act, reliable)
-    return lambda b: score(b, act, enemy, ROUNDS_PER_FIGHT, REFERENCE_ATTACK[act]).total
+    return lambda b: score(b, act, ready_enemy(b, act), ROUNDS_PER_FIGHT, REFERENCE_ATTACK[act]).total
 
 def variants_of(build):
     """ {variant kind: build} for the planned gear and each gear variant """
@@ -229,8 +228,8 @@ def write_doc(entries):
         title = f"{SCENARIOS[scenario]}" + (f", {n} enemies in reach" if n > 1 else "")
         lines += _rank_table(planned, view(scenario, n), title, SCENARIO_NOTES[scenario] + ("." if n == 1 else
                              ". Area spells and auras hit up to their size, weapon attacks one enemy."))
-    lines += ["## Gear variants", "", "Each build with gear found by search for every act (weapons stay as planned): max damage (Reliable buffs, "
-              "1 enemy), max armour class, and the best overall score (docs/scoring.md). Damage is Reliable buffs against 1 enemy.", "",
+    lines += ["## Gear variants", "", "Each build with gear found by search for every act (weapons stay as planned): max damage (Typical party, "
+              "1 enemy), max armour class, and the best overall score (docs/scoring.md). Damage is Typical party against 1 enemy.", "",
               "| Build | Gear | Damage 1 / 2 / 3 | AC 1 / 2 / 3 | Score 1 / 2 / 3 | Items that change |", "|---|---|---|---|---|---|"]
     for e in sorted(entries, key=lambda e: (e["name"], list(VARIANTS).index(e["variant"]))):
         dmg = " / ".join(f"{e['damage'][view('reliable')][a]:.1f}" if e["damage"][view("reliable")][a] is not None else "?" for a in ACT_KEYS)

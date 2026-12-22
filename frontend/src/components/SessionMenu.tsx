@@ -15,7 +15,7 @@ const withoutUid = <T extends { uid?: string }>(items: T[]) => items.map(({ uid:
 
 function exportSession() {
   const { characters, enemy, settings } = useSimulator.getState()
-  const { party, enemies, attackBonus, collected } = useParty.getState()
+  const { party, act, honour, scenario, enemies, enemy: foe, attackBonus, collected } = useParty.getState()
   const session = {
     version: 3,
     saved_at: new Date().toISOString().slice(0, 19),
@@ -23,7 +23,7 @@ function exportSession() {
     enemy,
     settings: Object.fromEntries(SETTINGS.map(([key, file]) => [file, settings[key]])),
     bg3_party: withoutUid(party),
-    bg3_settings: { enemies, attack_bonus: attackBonus, collected },
+    bg3_settings: { act, honour, scenario, enemies, enemy: foe, attack_bonus: attackBonus, collected },
   }
   download(`damage_lab_${session.saved_at.slice(0, 10)}.json`, JSON.stringify(session, null, 1), 'application/json')
 }
@@ -44,8 +44,11 @@ function importSession(data: unknown): string {
   if (session.enemy) loaded.push(`the enemy (${(session.enemy as Enemy).name})`)
   if (Array.isArray(session.bg3_party)) {
     const party = useParty.getState()
+    const extra = (session.bg3_settings ?? {}) as { act?: string; honour?: boolean; scenario?: string; enemies?: number; enemy?: Enemy | null; attack_bonus?: number | null; collected?: string[] }
+    party.setRules({ ...(extra.honour !== undefined ? { honour: extra.honour } : {}), ...(extra.scenario ? { scenario: extra.scenario } : {}) })
     party.setParty(session.bg3_party as Build[])
-    const extra = (session.bg3_settings ?? {}) as { enemies?: number; attack_bonus?: number | null; collected?: string[] }
+    if (extra.act) party.setAct(extra.act)
+    if (extra.enemy !== undefined) party.setEnemy(extra.enemy)
     if (extra.enemies) party.setEnemies(extra.enemies)
     if (extra.attack_bonus !== undefined) party.setAttackBonus(extra.attack_bonus)
     if (extra.collected) useParty.setState({ collected: extra.collected })

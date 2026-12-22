@@ -9,7 +9,7 @@ from pathlib import Path
 
 from bg3.defence import armour_class, attack_bonus_for
 from bg3.leaderboard import all_builds, fingerprint, source_of
-from bg3.scenarios import REFERENCE_ATTACK, ROUNDS_PER_FIGHT, best_by_count, reference_enemy
+from bg3.scenarios import REFERENCE_ATTACK, ROUNDS_PER_FIGHT, best_by_count, ready_enemy
 from bg3.score import score
 
 # How a build fights, in the order the filters show them
@@ -74,16 +74,17 @@ def catalogue_builds():
 
 _NUMBERS = {}
 
-def numbers(build, act, enemy=None, rounds=ROUNDS_PER_FIGHT, attack_bonus=None):
+def numbers(build, act, enemy=None, rounds=ROUNDS_PER_FIGHT, attack_bonus=None, ready=False):
     """ The build's numbers at an act under its own scenario and Honour Mode setting: {"damage": against 1 to 4 enemies, "area": {enemies:
-        the area spell used instead}, "ac", "score" (bg3.score.Score)}. enemy None: the act's typical enemy. Remembered by fingerprint, so
+        the area spell used instead}, "ac", "score" (bg3.score.Score)}. enemy None: the act's typical enemy. The
+        build's own every-fight synergies count (scenarios.ready_enemy), unless the enemy already has a whole party's (ready). Remembered by fingerprint, so
         an edit to one character only works that one out again """
     act = str(act)
-    key = (fingerprint(build), build.scenario, build.honour, act, rounds, attack_bonus, repr(enemy))
+    key = (fingerprint(build), build.scenario, build.honour, act, rounds, attack_bonus, ready, repr(enemy))
     if key not in _NUMBERS:
         if len(_NUMBERS) > 20000:
             _NUMBERS.clear()
-        foe = enemy or reference_enemy(act)
+        foe = enemy if ready else ready_enemy(build, act, enemy)
         bonus = attack_bonus if attack_bonus is not None else attack_bonus_for(enemy) if enemy else REFERENCE_ATTACK[act]
         by_count, area = best_by_count(build, build.scenario, act, foe, rounds)
         _NUMBERS[key] = {"damage": [round(v, 2) for v in by_count.values()], "area": area, "ac": armour_class(build, act)[0],

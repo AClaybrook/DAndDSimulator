@@ -3,7 +3,7 @@
 Working notes for the Baldur's Gate 3 direction. The CHANGELOG has the user facing summary of each release.
 
 ## Active
-- [ ] UI, next: URL state for the planner's tabs and the simulator's graph, a smaller Plotly bundle (a partial build with scatter, bar and image traces instead of the full 4.5 MB one), an editor for the extra once per turn pools in the simulator (they show in the character but can't be edited yet), a smoke step that edits gear
+- [ ] UI, next: URL state for the Party page's tabs and the simulator's graph, a smaller Plotly bundle (a partial build with scatter, bar and image traces instead of the full 4.5 MB one), an editor for the extra once per turn pools in the simulator (they show in the character but can't be edited yet), a smoke step that edits gear
 - [ ] Engine, next: finish reviewing Act 3 item effects so fewer items are only partly counted, Divine Smite on every hit (BG3 has no once per turn limit; pools are once per turn), the exact distribution with two or more limited once per turn pools treats their uses as independent, damage reduction in the expected value (the simulation and the exact distribution count it, the per attack numbers don't)
 - [ ] Gear search, next: best in slot only knows modelled effects (items whose effect is a note, like most on-hit conditions, never win), so finish the Act 3 effect review; a party-wide fill that shares contested items by total damage; Toll the Dead's 1d12 against damaged targets; more summons only if wanted (Spiritual Weapon is the one modelled)
 - [ ] Before making the repository public: add local_data/ to .gitignore and `git rm --cached local_data/bg3.sqlite` (personal leaderboard runs and party builds)
@@ -40,7 +40,7 @@ Working notes for the Baldur's Gate 3 direction. The CHANGELOG has the user faci
 - [ ] Arcane Acuity, Arcane Synergy, Radiating Orb, Reverberation and the 1d8 burst at 5 Lightning Charges (stacking effects that build up over a fight)
 - [ ] More story choices in bg3/data/story_choices.json (Act 3 companion endings, Grove raid), each checked against its bg3.wiki quest page
 - [ ] Finish the hand review of parsed Act 3 item effects (first pass done: crit-only damage, Sneak Attack bonuses, Tenacity, creature type conditions)
-- [ ] Smaller first load: the BG3 item lists (0.22MB) could load when the planner is first opened
+- [ ] Smaller first load: the BG3 item lists (0.22MB) could load when a BG3 page is first opened
 
 ## Done
 - 2026-11-10: Illithid powers toggle (Psionic Overload, Favourable Beginnings, Luck of the Far Realms); audit of the Godblade, Hexwing Phantom, Deathreaper and Arcane Deadeye: Hag's Hair boon, Arcane Synergy, GWM with versatile weapons in two hands, Gontr Mael toggle, psychic Gathered Swarm, saving throw bonuses no longer read as ability bonuses. Still open from the audit: Mirror of Loss (Act 3 only, needs boons by act), Bladesong Climax, Arcane Acuity and the Band of the Mystic Scoundrel control loop, Scarlet Remittance stacks (Rhapsody), The Dead Shot's doubled proficiency, Hunger of Hadar, an exact chain for Gontr Mael's Guiding Bolt, illithid powers that cost an action (Mind Blast, Concentrated Blast)

@@ -169,6 +169,7 @@ export interface CatalogueRequest {
   honour: boolean
   scenario: string
   enemy?: Record<string, unknown> | null
+  attack_bonus?: number | null
   examples: boolean
   searched: boolean
 }
@@ -382,6 +383,8 @@ export interface ItemOption {
   label: string
   value: string
   title: string
+  name: string
+  unique: boolean
   act?: number | null
 }
 
@@ -576,9 +579,8 @@ export interface PlannerOptions {
   builder: BuilderOptions
   assumptions: Assumption[]
   scenarios: Scenario[]
-  typicalEnemies: Record<string, string>
+  typicalEnemies: Record<string, Record<string, unknown>>
   styles: string[]
-  storyChoices: StoryChoice[]
   scoreWeights: Record<string, number>
   partLabels: Record<string, string>
   roleLabels: Record<string, string>
@@ -711,12 +713,6 @@ export interface Slot {
   key: string
   label: string
   group: string
-}
-
-/** A quest outcome that gives one set of items or another */
-export interface StoryChoice {
-  quest: string
-  paths: Record<string, string[]>
 }
 
 export interface Suggestion {

@@ -1,34 +1,32 @@
-import { ActionIcon, Button, Checkbox, Group, MultiSelect, SegmentedControl, Select, Stack, Table, Text, TextInput, Tooltip } from '@mantine/core'
+import { ActionIcon, Button, Checkbox, Group, MultiSelect, Select, Stack, Table, Text, TextInput, Tooltip } from '@mantine/core'
 import { IconCheck, IconPlus, IconTrash } from '@tabler/icons-react'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { bg3, type PlannerOptions } from '../../api'
-import { Section } from '../../components/Layout'
+import { Disclosure, Section } from '../../components/Layout'
 import { Plot } from '../../components/Plot'
-import { chartLayout } from '../../format'
-import { ACTS, useParty } from '../../party'
+import { chartLayout, signed } from '../../format'
+import { ACTS, useFight, useParty } from '../../party'
 import { colorAt, useColors } from '../../theme'
-import { useSharedEnemy } from './usePlanner'
 
 const MAX_LINES = 8 // One colour slot per line
 
 // What ifs: another way to play the character (a different cantrip or spell), a kit, buffs or advantage on top of its own gear, compared
 // side by side. They never change the character until "Use"
-export function VariantsTab({ options, attackBonus }: { options: PlannerOptions; attackBonus: number }) {
-  const { party, selected, update, replace, enemies, together } = useParty()
+export function WhatIfsTab({ options }: { options: PlannerOptions }) {
+  const { party, selected, act, update, replace, enemies } = useParty()
   const build = party[selected]
-  const { enemy, rounds } = useSharedEnemy()
+  const fight = useFight()
   const [name, setName] = useState('')
   const [kit, setKit] = useState<string | null>(null)
   const [buffs, setBuffs] = useState<string[]>([])
   const [advantage, setAdvantage] = useState(false)
-  const [act, setAct] = useState('3')
   const [mode, setMode] = useState<{ routine: string | null; cantrip: string | null; spell: string | null; guardians: boolean }>({ routine: null, cantrip: null, spell: null, guardians: false })
   const colors = useColors()
   const rows = useQuery({
-    queryKey: ['variants', build, enemy, rounds, enemies, attackBonus, together && party],
-    queryFn: () => bg3.variants(build, enemy, rounds, enemies, attackBonus, party, together),
-    enabled: Boolean(build && enemy), placeholderData: (p) => p,
+    queryKey: ['variants', build, fight, fight.together && party],
+    queryFn: () => bg3.variants(build, party, fight),
+    enabled: Boolean(build), placeholderData: (p) => p,
   })
   if (!build) return null
   const addVariant = (variant: Record<string, unknown>) => update(selected, (b) => ({ ...b, variants: [...b.variants, variant] }))
@@ -62,25 +60,24 @@ export function VariantsTab({ options, attackBonus }: { options: PlannerOptions;
   return (
     <Stack gap="md">
       {drawn.length > 1 && (
-        <Section padding="sm" title={<Text fw={600}>Ways to play <Text span size="xs" c="dimmed" fw={400}>· gain over the build as planned, by enemies in reach</Text></Text>}
-          actions={<SegmentedControl size="xs" value={act} onChange={setAct} data={ACTS.map((a) => ({ value: a, label: `Act ${a}` }))} />}>
+        <Section padding="sm" title={<Text fw={600}>What changes <Text span size="xs" c="dimmed" fw={400}>· damage over the build as planned in Act {act}</Text></Text>}>
           <Plot figure={figure} height={260} />
         </Section>
       )}
-      <Section title="Add a variant" padding="sm">
+      <Section title="What if..." padding="sm">
         <Group gap={6}>
-          <Text size="xs" c="dimmed">Quick:</Text>
-          {options.quickVariants.map((v) => (
+                    {options.quickVariants.map((v) => (
             <Button key={v.key} size="compact-xs" variant="light" onClick={() => addVariant({ ...v })}>{v.name}</Button>
           ))}
         </Group>
+        <Disclosure title="Build your own" hint="kit, buffs, spells or routine"><Stack gap="sm">
         <Group gap="xs" align="flex-end" wrap="wrap">
           <TextInput size="xs" label="Name" placeholder="optional" w={140} value={name} onChange={(e) => setName(e.currentTarget.value)} />
           <Select size="xs" label="Kit" placeholder="No kit" clearable w={200} value={kit} onChange={setKit} data={options.kits.map((k) => ({ value: k.key, label: k.name }))} />
           <MultiSelect size="xs" label="Buffs" placeholder="None" w={220} value={buffs} onChange={setBuffs} searchable data={options.buffs.map((b) => ({ value: b.key, label: b.name }))} />
           <Checkbox size="xs" label="Advantage" checked={advantage} onChange={(e) => setAdvantage(e.currentTarget.checked)} mb={6} />
           <Button size="xs" leftSection={<IconPlus size={14} />} disabled={!kit && !buffs.length && !advantage} onClick={() => {
-            addVariant({ name: name || options.kits.find((k) => k.key === kit)?.name || 'Variant', kit, buffs, toggles: advantage ? { advantage: true } : {} })
+            addVariant({ name: name || options.kits.find((k) => k.key === kit)?.name || 'What-if', kit, buffs, toggles: advantage ? { advantage: true } : {} })
             setName(''); setKit(null); setBuffs([]); setAdvantage(false)
           }}>Add</Button>
         </Group>
@@ -97,16 +94,17 @@ export function VariantsTab({ options, attackBonus }: { options: PlannerOptions;
             <Button size="xs" variant="light" leftSection={<IconPlus size={14} />} disabled={!mode.routine && !mode.cantrip && !mode.spell && !mode.guardians} onClick={addMode}>Add mode</Button>
           </Group>
         )}
+        </Stack></Disclosure>
       </Section>
       <Table.ScrollContainer minWidth={600}>
         <Table fz="xs" className="numeric" highlightOnHover striped>
           <Table.Thead>
             <Table.Tr>
-              <Table.Th>Variant{enemies > 1 ? ` · vs ${enemies} enemies` : ''}</Table.Th>
+              <Table.Th>{enemies > 1 ? `Against ${enemies} enemies` : ''}</Table.Th>
               {ACTS.map((a) => <Table.Th key={a}>Act {a}</Table.Th>)}
               <Table.Th>Spell DC</Table.Th>
-              <Table.Th>AC by act</Table.Th>
-              <Table.Th>Score by act</Table.Th>
+              <Table.Th>AC</Table.Th>
+              <Table.Th>All-round</Table.Th>
               <Table.Th />
             </Table.Tr>
           </Table.Thead>
@@ -116,7 +114,7 @@ export function VariantsTab({ options, attackBonus }: { options: PlannerOptions;
                 <Table.Td><Text size="xs" fw={i === 0 ? 600 : 400}>{r.name}</Text><Text size="10px" c="dimmed">{r.description}</Text></Table.Td>
                 {r.damage.map((d, a) => {
                   const delta = base && i > 0 ? d - base.damage[a] : 0
-                  return <Table.Td key={a}>{d.toFixed(1)}{i > 0 && <Text span size="10px" c={delta > 0.05 ? 'teal' : delta < -0.05 ? 'red' : 'dimmed'}> {delta >= 0 ? '+' : ''}{delta.toFixed(1)}</Text>}</Table.Td>
+                  return <Table.Td key={a}>{d.toFixed(1)}{i > 0 && <Text span size="10px" c={delta > 0.05 ? 'teal' : delta < -0.05 ? 'red' : 'dimmed'}> {signed(delta)}</Text>}</Table.Td>
                 })}
                 <Table.Td>{r.spellDc.some((d) => d != null) ? r.spellDc.map((d) => d ?? '–').join(' / ') : '–'}</Table.Td>
                 <Table.Td>{r.ac.join(' / ')}</Table.Td>
@@ -124,8 +122,8 @@ export function VariantsTab({ options, attackBonus }: { options: PlannerOptions;
                 <Table.Td>
                   {i > 0 && (
                     <Group gap={2} wrap="nowrap">
-                      <Tooltip label="Play the character this way"><ActionIcon size="sm" variant="subtle" aria-label="Use variant" onClick={() => use(i - 1)}><IconCheck size={14} /></ActionIcon></Tooltip>
-                      <Tooltip label="Delete"><ActionIcon size="sm" variant="subtle" color="red" aria-label="Delete variant" onClick={() => remove(i - 1)}><IconTrash size={14} /></ActionIcon></Tooltip>
+                      <Tooltip label="Play the character this way"><ActionIcon size="sm" variant="subtle" aria-label="Use what-if" onClick={() => use(i - 1)}><IconCheck size={14} /></ActionIcon></Tooltip>
+                      <Tooltip label="Delete"><ActionIcon size="sm" variant="subtle" color="red" aria-label="Delete what-if" onClick={() => remove(i - 1)}><IconTrash size={14} /></ActionIcon></Tooltip>
                     </Group>
                   )}
                 </Table.Td>

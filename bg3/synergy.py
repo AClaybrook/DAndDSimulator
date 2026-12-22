@@ -67,20 +67,22 @@ def casts_hold_person(build, act):
         return any(build.preset.startswith(c) for c in HOLD_PERSON)
     return any(levels.get(c, 0) >= 3 for c in HOLD_PERSON) or (levels.get("paladin", 0) >= 3 and subs.get("paladin") == "Oath of Vengeance")
 
-def available(builds, act):
+def available(builds, act, situational=True):
     """ {synergy key: [members who set it up]} for the synergies this party can use at an act. The Resonance Stone is one item for the party,
-        so it is offered from Act 2 even if no build lists it """
+        so it is offered from Act 2 even if no build lists it. situational False: only the ones that are on by default """
     act = str(act)
     found = {}
     carriers = [b.name for b in builds if any("resonance stone" in c.lower() for c in b.carried)]
     if int(act) >= SYNERGIES["resonance_stone"].min_act:
         found["resonance_stone"] = carriers
-    casters = [b.name for b in builds if casts_darkness(b, act)]
-    if casters and any(sees_in_darkness(b, act) for b in builds):
-        found["darkness"] = casters
     reverb = [b.name for b in builds if set(equipment_at(b, act).values()) & REVERBERATION_ITEMS]
     if reverb:
         found["reverberation"] = reverb
+    if not situational:
+        return found
+    casters = [b.name for b in builds if casts_darkness(b, act)]
+    if casters and any(sees_in_darkness(b, act) for b in builds):
+        found["darkness"] = casters
     stackers = [b.name for b in builds if reverberation_per_round(compile_build(b, act), set(equipment_at(b, act).values())) > 1]
     if stackers:
         found["prone_reverb"] = stackers
@@ -91,13 +93,12 @@ def available(builds, act):
 
 def default_active(builds, act):
     """ Synergies on by default: the ones the party sets up every fight (a Resonance Stone only when a build carries it) """
-    return [k for k, members in available(builds, act).items() if SYNERGIES[k].default and members]
+    return [k for k, members in available(builds, act, situational=False).items() if members]
 
 def party_enemy(builds, act, enemy, active=None):
     """ The enemy as the party's synergies leave it (double psychic damage, lower saves). active: the default ones when None """
     act = str(act)
-    usable = available(builds, act)
-    active = [k for k in (default_active(builds, act) if active is None else active) if k in usable]
+    active = default_active(builds, act) if active is None else [k for k in active if k in available(builds, act)]
     enemy = deepcopy(enemy)
     if "resonance_stone" in active and "psychic" not in [v.lower() for v in enemy.vulnerabilities]:
         enemy.vulnerabilities = [*enemy.vulnerabilities, "psychic"]
@@ -112,12 +113,17 @@ def party_enemy(builds, act, enemy, active=None):
             setattr(enemy, f"{stat}_save", -100) # Automatically fails
     return enemy, active
 
+def single_target(attacks):
+    """ The attacks made against one enemy: the ones that need a kill first (Elixir of Bloodlust's action) never come, its death ends the fight """
+    return [a for a in attacks if "on_kill" not in a.tags]
+
 def apply(builds, act, enemy, active):
     """ The party's characters and the enemy with the active synergies applied """
     act = str(act)
     characters = [compile_build(b, act) for b in builds]
     enemy, active = party_enemy(builds, act, enemy, active)
     for build, character in zip(builds, characters):
+        character.attacks = single_target(character.attacks)
         sighted = "darkness" in active and sees_in_darkness(build, act)
         for attack in character.attacks:
             if attack.saving_throw:
@@ -157,10 +163,11 @@ def outcomes(builds, act, enemy, active):
     return [(lands, characters, boosted), (1 - lands, free, unheld)]
 
 def party_damage(builds, act, enemy, rounds_per_fight, active):
-    """ [(name, damage per round without synergies, with the active ones)] """
+    """ [(name, damage per round with what the member sets up itself, with everything active)] """
     plain, _ = apply(builds, act, enemy, [])
+    own = [party_enemy([b], act, enemy, [k for k in default_active([b], act) if k in active])[0] for b in builds]
     cases = outcomes(builds, act, enemy, active)
-    return [(b.name, expected_damage_per_round(p, enemy, rounds_per_fight),
+    return [(b.name, expected_damage_per_round(p, own[ii], rounds_per_fight),
              sum(share * expected_damage_per_round(characters[ii], foe, rounds_per_fight) for share, characters, foe in cases))
             for ii, (b, p) in enumerate(zip(builds, plain))]
 

@@ -57,7 +57,7 @@ def slot_suggestions(build, act, slot, enemy, rounds_per_fight=None, items=None,
     return [(i, gain, (users.get(i.key, []) if i.unique else []) + rivals(i.key)) for i, gain in ranked[:top]]
 
 def shared_item_gains(builds, conflict, enemy, rounds_per_fight=None, items=None):
-    """ For a shared item conflict: {character: damage gained from the item} at the conflict's act """
+    """ For a shared item conflict: {character: damage gained from the item} at the conflict's act. enemy: the same for everyone, or a function of the build """
     by_name = {b.name: b for b in builds}
     gains = {}
     for name in conflict.members:
@@ -65,5 +65,5 @@ def shared_item_gains(builds, conflict, enemy, rounds_per_fight=None, items=None
         slot = next((s for s, k in equipment_at(build, conflict.act).items() if k == conflict.item), None)
         if slot is None: # Called the item without wearing it
             continue
-        gains[name] = item_gain(build, conflict.act, slot, conflict.item, enemy, rounds_per_fight, items)
+        gains[name] = item_gain(build, conflict.act, slot, conflict.item, enemy(build) if callable(enemy) else enemy, rounds_per_fight, items)
     return gains

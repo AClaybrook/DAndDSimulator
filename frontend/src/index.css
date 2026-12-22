@@ -83,7 +83,7 @@ body {
   background: var(--mantine-color-gray-2);
 }
 
-/* Build names in the leaderboard: as much as fits, less on a phone so the numbers stay in view */
+/* Build names in the build table: as much as fits, less on a phone so the numbers stay in view */
 .build-name {
   max-width: 300px;
 }
@@ -92,4 +92,60 @@ body {
   .build-name {
     max-width: 132px;
   }
+}
+
+/* Cards on the Builds page: the whole card opens the build */
+.build-card {
+  cursor: pointer;
+  height: 100%;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.build-card:hover,
+.build-card:focus-visible {
+  border-color: var(--mantine-color-violet-5) !important;
+  transform: translateY(-1px);
+}
+
+/* Three small bars, one per act: the share of the best build's damage */
+.act-bar {
+  align-items: flex-end;
+  background: var(--mantine-color-dark-6);
+  border-radius: 3px;
+  display: flex;
+  height: 38px;
+  width: 14px;
+}
+
+.act-bar-fill {
+  background: var(--mantine-color-dark-3);
+  border-radius: 3px;
+  width: 100%;
+}
+
+.act-bar-fill.current {
+  background: var(--mantine-color-violet-5);
+}
+
+[data-mantine-color-scheme='light'] .act-bar {
+  background: var(--mantine-color-gray-1);
+}
+
+[data-mantine-color-scheme='light'] .act-bar-fill:not(.current) {
+  background: var(--mantine-color-gray-4);
+}
+
+.dot {
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+}
+
+.disclosure + .disclosure {
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

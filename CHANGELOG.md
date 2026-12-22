@@ -2,6 +2,15 @@
 
 ## 3.0.0 (in progress)
 
+- **New layout: Builds, Party, Item map, Simulator.** The leaderboard is now the Builds page (28 picks as cards, or every build as a chart
+  and table) and the planner is the Party page (Damage, Loot, Team next to the selected character's Gear, Build, Buffs, What-ifs).
+- **One set of rules everywhere.** Act, Tactician or Honour Mode, enemies, buffs and the enemy are set once and shared by every page. Before,
+  the planner and the leaderboard used different enemies and buffs, so a build had two damages. Old saved parties are converted.
+- **Honour Mode** is a switch for the whole party (it was hidden on each character) and the default.
+- **Playing with friends:** say who plays each character, give an item (or Auntie Ethel's Hair) to someone, and the rest get suggestions
+  without it. Builds show what they'd fight your party over.
+- **Resonance Stone and Reverberation** count in a build's own damage when it carries them, so Shadow Blade builds lead from Act 2.
+- **Bloodlust's extra action** no longer counts against a single enemy in the Team tab and the Simulator either.
 - **Elemental Adept:** spells of its element (the Draconic ancestry's, fire by default) ignore resistance to it.
 - **Levelled spells are upcast** to the average of the slots they use (Scorching Ray from a level 4 slot: 5 rays). **Haste's extra action**
   casts the cantrip for a caster whose action goes to a levelled spell (it added nothing before). **Potent Robe** only adds to cantrips.

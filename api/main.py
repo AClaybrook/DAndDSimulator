@@ -133,6 +133,7 @@ class CatalogueRequest(PartyRequest):
     honour: bool = False
     scenario: str = "reliable"
     enemy: dict | None = None # None: each act's typical enemy
+    attack_bonus: int | None = None # None: the enemy's own
     examples: bool = True
     searched: bool = False # The examples with gear found by search instead of their own
 
@@ -140,7 +141,7 @@ class CatalogueRequest(PartyRequest):
 def builds(request: CatalogueRequest):
     if request.scenario not in SCENARIOS:
         raise HTTPException(422, f"No scenario called {request.scenario}")
-    return leaderboard.rows(request.builds(), request.honour, request.scenario, request.enemy, request.examples, request.searched)
+    return leaderboard.rows(request.builds(), request.honour, request.scenario, request.enemy, request.attack_bonus, request.examples, request.searched)
 
 @app.get("/api/leaderboard/runs", response_model=list[schemas.Run])
 def leaderboard_runs():

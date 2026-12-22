@@ -405,12 +405,16 @@ def test_estimates_party_synergies_and_items_the_damage_cannot_judge():
     assert quiet < normal < busy
     assert not [a for a in compile_build(replace(polearm, assumptions={"polearm_reactions": 0, "sentinel_reactions": 0}), "3").attacks if a.action == "reaction"]
 
-    # The Godblade carries the Resonance Stone and deals psychic damage: more with the party's synergies from Act 2, the same in Act 1
+    # The Godblade carries the Resonance Stone and deals psychic damage: that counts from Act 2 in its own damage, and a party member
+    # with psychic damage but no stone only gets it with the party's synergies
     party = [Bg3Build.from_dict(doc[n]) for n in ("1. The Godblade", "5. Arcane Deadeye")]
     result = planner.evaluate([b.to_dict() for b in party])
     acts = result["members"][0]["acts"]
     assert "Resonance Stone" in result["synergies"]["3"] and "Resonance Stone" not in result["synergies"]["1"]
-    assert acts["3"]["together"][0] > 1.3 * acts["3"]["damage"][0] and acts["1"]["together"] == acts["1"]["damage"]
+    bare = planner.evaluate([replace(party[0], carried=[]).to_dict()])["members"][0]["acts"]
+    assert acts["3"]["damage"][0] > 1.3 * bare["3"]["damage"][0] and acts["1"]["damage"] == bare["1"]["damage"]
+    partner = planner.evaluate([party[0].to_dict(), replace(party[0], name="Partner", carried=[]).to_dict()])["members"][1]["acts"]
+    assert partner["3"]["together"][0] == pytest.approx(acts["3"]["damage"][0], rel=0.1) and partner["3"]["damage"] == bare["3"]["damage"]
     assert {o["key"] for o in planner.options()["assumptions"]} == {"bloodlust_kills", "polearm_reactions", "sentinel_reactions", "advantage_share", "precast_buffs"}
 
     items = catalog()

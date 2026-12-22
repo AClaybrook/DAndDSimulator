@@ -20,9 +20,25 @@ export function spread(values: number[], minGap: number): number[] {
   return out
 }
 
+export const capital = (s: string) => `${s[0].toUpperCase()}${s.slice(1)}`
+
+// Builds imported from the build doc carry its numbering ('23. Eldritch Blast Sorlock')
+export const buildName = (name: string) => name.replace(/^\d+\.\s+/, '')
+
+// A name short enough for a chart or a chip: 'Light Cleric: Spirit Guardians + ...' -> 'Light Cleric'
+export function shortName(name: string, most = 22) {
+  const s = buildName(name).split(' (')[0].split(':')[0]
+  return s.length > most ? `${s.slice(0, most - 1)}…` : s
+}
+
+// Who a party member is to the players: the player when there is one
+export const memberLabel = (b: Build) => b.player || shortName(b.name)
+
+export const signed = (v: number, digits = 1) => `${v >= 0 ? '+' : ''}${v.toFixed(digits)}`
+
 export function classLine(build: Build, options: PlannerOptions) {
   const classes = (build.character as { classes?: [string, string, number][] } | null)?.classes
-  if (classes?.length) return classes.map(([c, sub, n]) => `${c[0].toUpperCase()}${c.slice(1)} ${n}${sub ? ` (${sub})` : ''}`).join(' / ')
+  if (classes?.length) return classes.map(([c, sub, n]) => `${capital(c)} ${n}${sub ? ` (${sub})` : ''}`).join(' / ')
   return options.presets.find((p) => p.key === build.preset)?.label ?? build.preset
 }
 

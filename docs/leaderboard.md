@@ -10,354 +10,354 @@ No outside help. Self cast Hex and Divine Favour stay, Reckless Attack still giv
 
 | # | Build | Source | Act 1 | Act 2 | Act 3 | Overall |
 |---|---|---|---|---|---|---|
-| 1 | 2. Nuclear Pure Hexblade Warlock | Build doc | 50.2 (#3) | 59.5 (#6) | 126.2 (#1) | 91 |
-| 2 | Throwing Berserker GWM (Berserker 12) | Reddit (approx.) | 59.2 (#1) | 65.2 (#2) | 81.6 (#12) | 87 |
-| 3 | 32. Metamagic Godblade | Build doc | 32.7 (#17) | 67.3 (#1) | 106.2 (#3) | 80 |
-| 4 | Karlach (Berserker) | Preset | 53.2 (#2) | 63.3 (#3) | 69.4 (#20) | 80 |
-| 5 | 3. Hexwing Phantom | Build doc | 48.4 (#7) | 52.1 (#13) | 95.4 (#7) | 78 |
-| 6 | 16. Karlach, God of Thunder | Build doc | 48.9 (#5) | 55.1 (#11) | 81.8 (#11) | 76 |
-| 7 | 1. The Godblade | Build doc | 32.7 (#16) | 60.7 (#4) | 104.2 (#4) | 76 |
-| 8 | Throwzerker (Giant, Tavern Brawler) | Preset | 48.9 (#4) | 60.6 (#5) | 68.1 (#21) | 76 |
-| 9 | Path of Giants Barbarian (Patch 8) | Preset | 48.6 (#6) | 59.4 (#7) | 64.5 (#26) | 74 |
-| 10 | Lae'zel (Champion, GWM) | Preset | 39.4 (#13) | 56.9 (#9) | 80.6 (#13) | 72 |
-| 11 | 5. Arcane Deadeye | Build doc | 43.4 (#8) | 41.2 (#26) | 93.3 (#8) | 69 |
-| 12 | Padlock: Shadow Blade + shield | Preset | 31.4 (#18) | 56.7 (#10) | 86.9 (#9) | 69 |
-| 13 | 11. Ultimate Dark Knight | Build doc | 29.2 (#25) | 44.6 (#22) | 114.0 (#2) | 69 |
-| 14 | 22. Tavern Brawler Open Hand Monk | Build doc | 42.1 (#10) | 58.8 (#8) | 55.6 (#35) | 67 |
-| 15 | Drunken Master Monk (Patch 8) | Preset | 42.1 (#9) | 52.0 (#14) | 53.1 (#40) | 63 |
-| 16 | Paladin (Smite) | Preset | 38.3 (#15) | 47.8 (#18) | 65.8 (#23) | 63 |
-| 17 | Drunken Master Thief (Drunken Master 8 / Thief 4) | Reddit (approx.) | 42.1 (#11) | 52.0 (#15) | 49.3 (#41) | 62 |
-| 18 | Padlock: Halberd of Vigilance (GWF, Polearm Master) | Preset | 18.6 (#52) | 52.6 (#12) | 97.7 (#6) | 62 |
-| 19 | 25. Action Surge Bladesinger Smiter | Build doc | 24.7 (#39) | 50.8 (#16) | 82.0 (#10) | 61 |
-| 20 | 20. Shadow Blade Eldritch Knight | Build doc | 23.8 (#40) | 32.6 (#38) | 104.1 (#5) | 57 |
-| 21 | Battle Master: Halberd of Vigilance (Polearm Master, GWM, Sentinel) | Preset | 25.8 (#35) | 50.0 (#17) | 67.2 (#22) | 57 |
-| 22 | Battle Master: Halberd of Vigilance (GWM, Savage Attacker, no reaction feats) | Preset | 29.3 (#24) | 46.1 (#20) | 65.0 (#24) | 57 |
-| 23 | Fire Marshal (Oathbreaker 7 / Fiend 5) | Reddit (approx.) | 38.8 (#14) | 38.3 (#28) | 57.9 (#32) | 56 |
-| 24 | Padlock: Greatsword (GWF, GWM) | Preset | 21.0 (#48) | 44.8 (#21) | 79.9 (#14) | 55 |
-| 25 | Sorcadin: Shadow Blade + shield | Preset | 26.0 (#32) | 44.3 (#23) | 62.1 (#28) | 53 |
-| 26 | Sorcadin: Halberd of Vigilance (GWF, Polearm Master) | Preset | 26.8 (#31) | 41.8 (#25) | 65.0 (#25) | 53 |
-| 27 | The Waterdeep Brat (EK 11 / Hexblade 1) | Reddit (approx.) | 18.3 (#53) | 47.2 (#19) | 72.4 (#17) | 53 |
-| 28 | Arcane Archer Fighter (Patch 8) | Preset | 28.8 (#27) | 41.9 (#24) | 55.8 (#33) | 52 |
-| 29 | 26. Pure Two-Handed GWM Hexblade | Build doc | 40.9 (#12) | 32.9 (#36) | 40.8 (#47) | 50 |
-| 30 | Padlock: Glaive (GWF, Polearm Master) | Preset | 18.6 (#51) | 40.6 (#27) | 71.8 (#19) | 50 |
-| 31 | Sorcadin: Greatsword (GWF, GWM) | Preset | 30.9 (#21) | 34.4 (#33) | 53.8 (#37) | 49 |
-| 32 | Radiant Protector (Crown Paladin 12) | Reddit (approx.) | 31.4 (#19) | 29.8 (#44) | 58.7 (#30) | 48 |
-| 33 | 9. Hexblade Sorlock | Build doc | 21.7 (#45) | 30.9 (#41) | 76.3 (#15) | 48 |
-| 34 | Bhaalist Hexblade Battle Master (BM 11 / Hexblade 1) | Reddit (approx.) | 17.8 (#54) | 38.1 (#29) | 64.0 (#27) | 46 |
-| 35 | 27. Improved Divine Smite Hex-Crown Paladin | Build doc | 21.8 (#44) | 35.2 (#32) | 55.8 (#34) | 44 |
-| 36 | Gloom Stalker (Archer) | Preset | 28.6 (#28) | 36.8 (#30) | 38.2 (#52) | 44 |
-| 37 | Booming Smite Assassin (Oathbreaker 5 / Assassin 3 / Sorcerer 4) | Reddit (approx.) | 21.5 (#47) | 36.1 (#31) | 54.0 (#36) | 44 |
-| 38 | Swashbuckler Rogue (Patch 8) | Preset | 30.6 (#22) | 31.1 (#40) | 43.7 (#44) | 44 |
-| 39 | Sorcadin: Glaive (GWF, Polearm Master) | Preset | 26.8 (#30) | 30.6 (#42) | 47.0 (#43) | 43 |
-| 40 | Astarion (Assassin, dual wield) | Preset | 26.9 (#29) | 34.1 (#34) | 40.3 (#48) | 43 |
-| 41 | 13. Jedi Consular | Build doc | 30.1 (#23) | 33.2 (#35) | 33.7 (#58) | 42 |
-| 42 | 7. Patch 8 Hexadin / Lockadin | Build doc | 17.8 (#55) | 32.8 (#37) | 58.1 (#31) | 42 |
-| 43 | Hexblade Warlock (Patch 8) | Preset | 24.8 (#38) | 29.7 (#45) | 47.3 (#42) | 41 |
-| 44 | Shadow Blade Fiend Warlock (Warlock 9 / BM 3) | Reddit (approx.) | 31.1 (#20) | 26.9 (#50) | 38.9 (#51) | 41 |
-| 45 | 18. The 11/1 Fire Sorlock | Build doc | 12.1 (#65) | 28.8 (#47) | 72.0 (#18) | 40 |
-| 46 | Battle Master: Glaive (Polearm Master, GWM, Sentinel) | Preset | 25.8 (#34) | 30.4 (#43) | 39.3 (#50) | 40 |
-| 47 | Monk (Open Hand) | Preset | 29.2 (#26) | 24.5 (#55) | 38.0 (#54) | 39 |
-| 48 | 15. Perfect Celestial Monk | Build doc | 10.6 (#71) | 25.5 (#53) | 75.0 (#16) | 38 |
-| 49 | 4. Deathreaper | Build doc | 19.5 (#49) | 26.2 (#51) | 53.2 (#38) | 38 |
-| 50 | Tempest Monk (Open Hand 6 / Tempest Cleric 6) | Reddit (approx.) | 21.7 (#46) | 32.4 (#39) | 32.0 (#61) | 37 |
-| 51 | Thief Monoclass (Thief 12) | Reddit (approx.) | 25.1 (#37) | 24.6 (#54) | 36.4 (#57) | 36 |
-| 52 | Filthy Harold Hunter (Hunter 11 / War Cleric 1) | Reddit (approx.) | 25.8 (#33) | 26.9 (#49) | 27.4 (#68) | 35 |
-| 53 | 8. Shadow Sorcadin | Build doc | 22.3 (#42) | 25.9 (#52) | 36.7 (#56) | 35 |
-| 54 | 21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer | Build doc | 15.5 (#60) | 29.4 (#46) | 41.0 (#46) | 34 |
-| 55 | Swarmkeeper Ranger (Patch 8) | Preset | 22.8 (#41) | 27.1 (#48) | 29.0 (#66) | 34 |
-| 56 | Fighter 9 / Swashbuckler 3: Glaive (Polearm Master, GWM) | Preset | 25.8 (#36) | 22.0 (#59) | 26.2 (#70) | 32 |
-| 57 | 28. Darkness Dirty Trickster | Build doc | 22.1 (#43) | 16.6 (#68) | 42.7 (#45) | 32 |
-| 58 | Death Cleric: Spirit Guardians + Spiritual Weapon | Preset | 17.8 (#56) | 22.7 (#58) | 29.9 (#64) | 29 |
-| 59 | Warlock (Eldritch Blast) | Preset | 19.1 (#50) | 19.1 (#62) | 32.9 (#59) | 29 |
-| 60 | Sorlock (Warlock 2 / Sorcerer) | Preset | 16.4 (#57) | 18.9 (#63) | 38.1 (#53) | 29 |
-| 61 | 23. Eldritch Blast Sorlock | Build doc | 16.4 (#58) | 18.9 (#64) | 37.8 (#55) | 29 |
-| 62 | 19. The 10/2 Smite Swords Bard — SSB | Build doc | 10.2 (#72) | 23.9 (#56) | 40.1 (#49) | 28 |
-| 63 | Light Cleric: Spirit Guardians + Spiritual Weapon | Preset | 15.2 (#61) | 22.7 (#57) | 29.8 (#65) | 28 |
-| 64 | Fighter 6 / Swashbuckler 6: The Dancing Breeze (Dexterity, Polearm Master, Sentinel) | Preset | 9.4 (#73) | 7.5 (#75) | 59.9 (#29) | 25 |
-| 65 | 10. Pure 12 Bladesinging Wizard & 10 Bladesinger / 2 Stars Druid | Build doc | 13.2 (#62) | 21.0 (#60) | 26.0 (#71) | 25 |
-| 66 | 12. Unstoppable Death Monk | Build doc | 12.3 (#64) | 20.3 (#61) | 26.9 (#69) | 24 |
-| 67 | 17. Skald Dual-Wielding Bard | Build doc | 11.4 (#68) | 17.0 (#66) | 32.1 (#60) | 23 |
-| 68 | Fighter 8 / Swashbuckler 4: The Dancing Breeze (Dexterity, Polearm Master) | Preset | 9.4 (#74) | 7.5 (#76) | 53.2 (#39) | 23 |
-| 69 | Circle of Stars Druid (Patch 8) | Preset | 15.7 (#59) | 15.6 (#70) | 20.5 (#73) | 22 |
-| 70 | 6. Tempest Bladesinger | Build doc | 11.7 (#66) | 13.6 (#73) | 31.4 (#62) | 22 |
-| 71 | Evocation Wizard (Fireball, then Fire Bolt) | Preset | 11.2 (#70) | 14.7 (#72) | 30.1 (#63) | 22 |
-| 72 | Gale (Evoker) | Preset | 11.2 (#69) | 14.7 (#71) | 27.7 (#67) | 21 |
-| 73 | Storm Bard (Storm Sorcerer 6 / Swords Bard 6) | Reddit (approx.) | 12.9 (#63) | 16.5 (#69) | 19.6 (#74) | 21 |
-| 74 | Bladesinger Wizard (Patch 8) | Preset | 11.4 (#67) | 16.8 (#67) | 18.2 (#76) | 20 |
-| 75 | 24. Circle of the Stars / Light Cleric RadOrb Tank | Build doc | 9.1 (#75) | 17.2 (#65) | 21.6 (#72) | 19 |
-| 76 | 31. Camp Transmutation Alchemist & Stone Buffer | Build doc | 8.1 (#76) | 7.5 (#77) | 15.0 (#77) | 12 |
-| 77 | 14. Death Cleric Necromancer | Build doc | 5.8 (#78) | 7.8 (#74) | 18.3 (#75) | 12 |
-| 78 | 30. Camp Land Druid Buffer | Build doc | 6.8 (#77) | 5.8 (#78) | 8.1 (#78) | 9 |
-| 79 | 29. Camp Cleric Party Buffer | Build doc | 5.4 (#79) | 5.0 (#79) | 7.4 (#79) | 7 |
+| 1 | 2. Nuclear Pure Hexblade Warlock | Build doc | 50.2 (#3) | 105.9 (#1) | 220.7 (#1) | 95 |
+| 2 | 32. Metamagic Godblade | Build doc | 32.7 (#17) | 104.3 (#3) | 169.8 (#3) | 77 |
+| 3 | 1. The Godblade | Build doc | 32.7 (#16) | 104.9 (#2) | 165.6 (#4) | 76 |
+| 4 | Throwing Berserker GWM (Berserker 12) | Reddit (approx.) | 59.2 (#1) | 65.2 (#4) | 81.6 (#12) | 66 |
+| 5 | 20. Shadow Blade Eldritch Knight | Build doc | 23.8 (#40) | 62.5 (#6) | 201.0 (#2) | 63 |
+| 6 | Karlach (Berserker) | Preset | 53.2 (#2) | 63.3 (#5) | 69.4 (#20) | 60 |
+| 7 | 3. Hexwing Phantom | Build doc | 48.4 (#7) | 52.1 (#14) | 95.4 (#7) | 58 |
+| 8 | 16. Karlach, God of Thunder | Build doc | 48.9 (#5) | 55.1 (#12) | 81.8 (#11) | 57 |
+| 9 | Throwzerker (Giant, Tavern Brawler) | Preset | 48.9 (#4) | 60.6 (#7) | 68.1 (#21) | 57 |
+| 10 | Path of Giants Barbarian (Patch 8) | Preset | 48.6 (#6) | 59.4 (#8) | 64.5 (#26) | 56 |
+| 11 | Lae'zel (Champion, GWM) | Preset | 39.4 (#13) | 56.9 (#10) | 80.6 (#13) | 52 |
+| 12 | 5. Arcane Deadeye | Build doc | 43.4 (#8) | 41.2 (#27) | 93.3 (#8) | 51 |
+| 13 | 22. Tavern Brawler Open Hand Monk | Build doc | 42.1 (#10) | 58.8 (#9) | 55.6 (#35) | 51 |
+| 14 | Padlock: Shadow Blade + shield | Preset | 31.4 (#18) | 56.7 (#11) | 86.9 (#9) | 49 |
+| 15 | Drunken Master Monk (Patch 8) | Preset | 42.1 (#9) | 52.0 (#15) | 53.1 (#40) | 48 |
+| 16 | 11. Ultimate Dark Knight | Build doc | 29.2 (#25) | 44.6 (#23) | 114.0 (#5) | 48 |
+| 17 | Drunken Master Thief (Drunken Master 8 / Thief 4) | Reddit (approx.) | 42.1 (#11) | 52.0 (#16) | 49.3 (#41) | 48 |
+| 18 | Paladin (Smite) | Preset | 38.3 (#15) | 47.8 (#19) | 65.8 (#23) | 47 |
+| 19 | Fire Marshal (Oathbreaker 7 / Fiend 5) | Reddit (approx.) | 38.8 (#14) | 38.3 (#29) | 57.9 (#32) | 43 |
+| 20 | 25. Action Surge Bladesinger Smiter | Build doc | 24.7 (#39) | 50.8 (#17) | 82.0 (#10) | 42 |
+| 21 | Padlock: Halberd of Vigilance (GWF, Polearm Master) | Preset | 18.6 (#52) | 52.6 (#13) | 97.7 (#6) | 42 |
+| 22 | Battle Master: Halberd of Vigilance (GWM, Savage Attacker, no reaction feats) | Preset | 29.3 (#24) | 46.1 (#21) | 65.0 (#24) | 41 |
+| 23 | Battle Master: Halberd of Vigilance (Polearm Master, GWM, Sentinel) | Preset | 25.8 (#35) | 50.0 (#18) | 67.2 (#22) | 40 |
+| 24 | 26. Pure Two-Handed GWM Hexblade | Build doc | 40.9 (#12) | 32.9 (#37) | 40.8 (#47) | 40 |
+| 25 | Sorcadin: Halberd of Vigilance (GWF, Polearm Master) | Preset | 26.8 (#31) | 41.8 (#26) | 65.0 (#25) | 38 |
+| 26 | Padlock: Greatsword (GWF, GWM) | Preset | 21.0 (#48) | 44.8 (#22) | 79.9 (#14) | 38 |
+| 27 | Sorcadin: Shadow Blade + shield | Preset | 26.0 (#32) | 44.3 (#24) | 62.1 (#28) | 38 |
+| 28 | Arcane Archer Fighter (Patch 8) | Preset | 28.8 (#27) | 41.9 (#25) | 55.8 (#33) | 38 |
+| 29 | Sorcadin: Greatsword (GWF, GWM) | Preset | 30.9 (#21) | 34.4 (#34) | 53.8 (#37) | 36 |
+| 30 | The Waterdeep Brat (EK 11 / Hexblade 1) | Reddit (approx.) | 18.3 (#53) | 47.2 (#20) | 72.4 (#17) | 36 |
+| 31 | Radiant Protector (Crown Paladin 12) | Reddit (approx.) | 31.4 (#19) | 29.8 (#44) | 58.7 (#30) | 36 |
+| 32 | Padlock: Glaive (GWF, Polearm Master) | Preset | 18.6 (#51) | 40.6 (#28) | 71.8 (#19) | 34 |
+| 33 | Swashbuckler Rogue (Patch 8) | Preset | 30.6 (#22) | 31.1 (#40) | 43.7 (#44) | 34 |
+| 34 | 9. Hexblade Sorlock | Build doc | 21.7 (#45) | 30.9 (#41) | 76.3 (#15) | 33 |
+| 35 | Gloom Stalker (Archer) | Preset | 28.6 (#28) | 36.8 (#31) | 38.2 (#52) | 33 |
+| 36 | 13. Jedi Consular | Build doc | 30.1 (#23) | 33.2 (#36) | 33.7 (#58) | 32 |
+| 37 | Astarion (Assassin, dual wield) | Preset | 26.9 (#29) | 34.1 (#35) | 40.3 (#48) | 32 |
+| 38 | Shadow Blade Fiend Warlock (Warlock 9 / BM 3) | Reddit (approx.) | 31.1 (#20) | 26.9 (#50) | 38.9 (#51) | 32 |
+| 39 | Sorcadin: Glaive (GWF, Polearm Master) | Preset | 26.8 (#30) | 30.6 (#42) | 47.0 (#43) | 32 |
+| 40 | 27. Improved Divine Smite Hex-Crown Paladin | Build doc | 21.8 (#44) | 35.2 (#33) | 55.8 (#34) | 32 |
+| 41 | Bhaalist Hexblade Battle Master (BM 11 / Hexblade 1) | Reddit (approx.) | 17.8 (#54) | 38.1 (#30) | 64.0 (#27) | 32 |
+| 42 | Booming Smite Assassin (Oathbreaker 5 / Assassin 3 / Sorcerer 4) | Reddit (approx.) | 21.5 (#47) | 36.1 (#32) | 54.0 (#36) | 32 |
+| 43 | Hexblade Warlock (Patch 8) | Preset | 24.8 (#38) | 29.7 (#45) | 47.3 (#42) | 30 |
+| 44 | Battle Master: Glaive (Polearm Master, GWM, Sentinel) | Preset | 25.8 (#34) | 30.4 (#43) | 39.3 (#50) | 30 |
+| 45 | Monk (Open Hand) | Preset | 29.2 (#26) | 24.5 (#55) | 38.0 (#54) | 30 |
+| 46 | 7. Patch 8 Hexadin / Lockadin | Build doc | 17.8 (#55) | 32.8 (#38) | 58.1 (#31) | 29 |
+| 47 | Thief Monoclass (Thief 12) | Reddit (approx.) | 25.1 (#37) | 24.6 (#54) | 36.4 (#57) | 27 |
+| 48 | 4. Deathreaper | Build doc | 19.5 (#49) | 26.2 (#51) | 53.2 (#38) | 27 |
+| 49 | Tempest Monk (Open Hand 6 / Tempest Cleric 6) | Reddit (approx.) | 21.7 (#46) | 32.4 (#39) | 32.0 (#61) | 27 |
+| 50 | Filthy Harold Hunter (Hunter 11 / War Cleric 1) | Reddit (approx.) | 25.8 (#33) | 26.9 (#49) | 27.4 (#68) | 27 |
+| 51 | 18. The 11/1 Fire Sorlock | Build doc | 12.1 (#65) | 28.8 (#47) | 72.0 (#18) | 27 |
+| 52 | 8. Shadow Sorcadin | Build doc | 22.3 (#42) | 25.9 (#52) | 36.7 (#56) | 26 |
+| 53 | Swarmkeeper Ranger (Patch 8) | Preset | 22.8 (#41) | 27.1 (#48) | 29.0 (#66) | 26 |
+| 54 | Fighter 9 / Swashbuckler 3: Glaive (Polearm Master, GWM) | Preset | 25.8 (#36) | 22.0 (#59) | 26.2 (#70) | 25 |
+| 55 | 15. Perfect Celestial Monk | Build doc | 10.6 (#71) | 25.5 (#53) | 75.0 (#16) | 25 |
+| 56 | 21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer | Build doc | 15.5 (#60) | 29.4 (#46) | 41.0 (#46) | 24 |
+| 57 | 28. Darkness Dirty Trickster | Build doc | 22.1 (#43) | 16.6 (#68) | 42.7 (#45) | 24 |
+| 58 | Warlock (Eldritch Blast) | Preset | 19.1 (#50) | 19.1 (#62) | 32.9 (#59) | 22 |
+| 59 | Death Cleric: Spirit Guardians + Spiritual Weapon | Preset | 17.8 (#56) | 22.7 (#58) | 29.9 (#64) | 22 |
+| 60 | Sorlock (Warlock 2 / Sorcerer) | Preset | 16.4 (#57) | 18.9 (#63) | 38.1 (#53) | 21 |
+| 61 | 23. Eldritch Blast Sorlock | Build doc | 16.4 (#58) | 18.9 (#64) | 37.8 (#55) | 21 |
+| 62 | Light Cleric: Spirit Guardians + Spiritual Weapon | Preset | 15.2 (#61) | 22.7 (#57) | 29.8 (#65) | 20 |
+| 63 | 19. The 10/2 Smite Swords Bard — SSB | Build doc | 10.2 (#72) | 23.9 (#56) | 40.1 (#49) | 19 |
+| 64 | 10. Pure 12 Bladesinging Wizard & 10 Bladesinger / 2 Stars Druid | Build doc | 13.2 (#62) | 21.0 (#60) | 26.0 (#71) | 18 |
+| 65 | 12. Unstoppable Death Monk | Build doc | 12.3 (#64) | 20.3 (#61) | 26.9 (#69) | 17 |
+| 66 | Circle of Stars Druid (Patch 8) | Preset | 15.7 (#59) | 15.6 (#70) | 20.5 (#73) | 17 |
+| 67 | Fighter 6 / Swashbuckler 6: The Dancing Breeze (Dexterity, Polearm Master, Sentinel) | Preset | 9.4 (#73) | 7.5 (#75) | 59.9 (#29) | 17 |
+| 68 | 17. Skald Dual-Wielding Bard | Build doc | 11.4 (#68) | 17.0 (#66) | 32.1 (#60) | 17 |
+| 69 | Fighter 8 / Swashbuckler 4: The Dancing Breeze (Dexterity, Polearm Master) | Preset | 9.4 (#74) | 7.5 (#76) | 53.2 (#39) | 16 |
+| 70 | 6. Tempest Bladesinger | Build doc | 11.7 (#66) | 13.6 (#73) | 31.4 (#62) | 16 |
+| 71 | Evocation Wizard (Fireball, then Fire Bolt) | Preset | 11.2 (#70) | 14.7 (#72) | 30.1 (#63) | 15 |
+| 72 | Storm Bard (Storm Sorcerer 6 / Swords Bard 6) | Reddit (approx.) | 12.9 (#63) | 16.5 (#69) | 19.6 (#74) | 15 |
+| 73 | Gale (Evoker) | Preset | 11.2 (#69) | 14.7 (#71) | 27.7 (#67) | 15 |
+| 74 | Bladesinger Wizard (Patch 8) | Preset | 11.4 (#67) | 16.8 (#67) | 18.2 (#76) | 14 |
+| 75 | 24. Circle of the Stars / Light Cleric RadOrb Tank | Build doc | 9.1 (#75) | 17.2 (#65) | 21.6 (#72) | 14 |
+| 76 | 31. Camp Transmutation Alchemist & Stone Buffer | Build doc | 8.1 (#76) | 7.5 (#77) | 15.0 (#77) | 9 |
+| 77 | 14. Death Cleric Necromancer | Build doc | 5.8 (#78) | 7.8 (#74) | 18.3 (#75) | 9 |
+| 78 | 30. Camp Land Druid Buffer | Build doc | 6.8 (#77) | 5.8 (#78) | 8.1 (#78) | 7 |
+| 79 | 29. Camp Cleric Party Buffer | Build doc | 5.4 (#79) | 5.0 (#79) | 7.4 (#79) | 6 |
 
-## Reliable buffs
+## Typical party
 
-Bless, the build's own planned buffs, and advantage only with a dependable source of it (hover the Act cells).
+Bless, the build's own planned buffs, and advantage only when it has a dependable source of its own.
 
 | # | Build | Source | Act 1 | Act 2 | Act 3 | Overall |
 |---|---|---|---|---|---|---|
-| 1 | 1. The Godblade | Build doc | 73.7 (#2) | 161.3 (#1) | 221.1 (#2) | 99 |
-| 2 | 32. Metamagic Godblade | Build doc | 73.7 (#3) | 148.4 (#2) | 225.7 (#1) | 97 |
-| 3 | 25. Action Surge Bladesinger Smiter | Build doc | 58.9 (#7) | 109.7 (#3) | 185.0 (#4) | 76 |
-| 4 | 2. Nuclear Pure Hexblade Warlock | Build doc | 64.8 (#4) | 85.4 (#5) | 189.9 (#3) | 74 |
-| 5 | Battle Master: Halberd of Vigilance (GWM, Savage Attacker, no reaction feats) | Preset | 56.8 (#8) | 84.4 (#6) | 119.0 (#8) | 60 |
-| 6 | 26. Pure Two-Handed GWM Hexblade | Build doc | 75.2 (#1) | 63.9 (#13) | 84.2 (#20) | 59 |
-| 7 | Karlach (Berserker) | Preset | 61.9 (#5) | 73.7 (#8) | 80.5 (#25) | 55 |
-| 8 | Battle Master: Halberd of Vigilance (Polearm Master, GWM, Sentinel) | Preset | 38.1 (#25) | 87.0 (#4) | 119.2 (#7) | 52 |
-| 9 | Throwing Berserker GWM (Berserker 12) | Reddit (approx.) | 59.2 (#6) | 65.2 (#12) | 81.6 (#24) | 52 |
-| 10 | Lae'zel (Champion, GWM) | Preset | 50.5 (#11) | 70.1 (#10) | 98.8 (#14) | 51 |
-| 11 | Path of Giants Barbarian (Patch 8) | Preset | 56.2 (#9) | 70.5 (#9) | 78.5 (#28) | 51 |
-| 12 | 3. Hexwing Phantom | Build doc | 50.1 (#12) | 60.8 (#15) | 107.2 (#11) | 51 |
-| 13 | 5. Arcane Deadeye | Build doc | 52.2 (#10) | 50.4 (#27) | 106.5 (#12) | 49 |
-| 14 | Fire Marshal (Oathbreaker 7 / Fiend 5) | Reddit (approx.) | 48.3 (#16) | 50.9 (#26) | 114.7 (#9) | 49 |
-| 15 | 20. Shadow Blade Eldritch Knight | Build doc | 35.3 (#29) | 53.6 (#22) | 147.0 (#5) | 48 |
-| 16 | Padlock: Shadow Blade + shield | Preset | 44.8 (#19) | 60.3 (#17) | 92.7 (#16) | 46 |
-| 17 | 16. Karlach, God of Thunder | Build doc | 48.9 (#15) | 55.1 (#20) | 81.8 (#23) | 45 |
-| 18 | 22. Tavern Brawler Open Hand Monk | Build doc | 47.2 (#17) | 66.2 (#11) | 66.1 (#37) | 44 |
-| 19 | Throwzerker (Giant, Tavern Brawler) | Preset | 48.9 (#14) | 60.6 (#16) | 68.1 (#33) | 44 |
-| 20 | Paladin (Smite) | Preset | 46.3 (#18) | 58.0 (#18) | 78.2 (#29) | 44 |
-| 21 | The Waterdeep Brat (EK 11 / Hexblade 1) | Reddit (approx.) | 25.9 (#48) | 74.2 (#7) | 113.7 (#10) | 44 |
-| 22 | 11. Ultimate Dark Knight | Build doc | 32.2 (#35) | 47.0 (#32) | 125.4 (#6) | 43 |
-| 23 | Gloom Stalker (Archer) | Preset | 49.2 (#13) | 56.9 (#19) | 59.0 (#45) | 42 |
-| 24 | Battle Master: Glaive (Polearm Master, GWM, Sentinel) | Preset | 38.1 (#24) | 62.4 (#14) | 83.5 (#21) | 42 |
-| 25 | Drunken Master Monk (Patch 8) | Preset | 44.4 (#20) | 52.0 (#23) | 56.0 (#49) | 39 |
-| 26 | Drunken Master Thief (Drunken Master 8 / Thief 4) | Reddit (approx.) | 44.4 (#21) | 52.0 (#24) | 55.2 (#50) | 39 |
-| 27 | Padlock: Halberd of Vigilance (GWF, Polearm Master) | Preset | 26.2 (#47) | 54.5 (#21) | 103.0 (#13) | 38 |
-| 28 | Shadow Blade Fiend Warlock (Warlock 9 / BM 3) | Reddit (approx.) | 43.9 (#22) | 42.0 (#37) | 63.9 (#39) | 38 |
-| 29 | Padlock: Greatsword (GWF, GWM) | Preset | 29.7 (#40) | 47.1 (#31) | 95.7 (#15) | 37 |
-| 30 | Arcane Archer Fighter (Patch 8) | Preset | 35.8 (#28) | 49.8 (#29) | 67.2 (#34) | 36 |
-| 31 | Bhaalist Hexblade Battle Master (BM 11 / Hexblade 1) | Reddit (approx.) | 25.4 (#49) | 51.2 (#25) | 85.8 (#19) | 35 |
-| 32 | Monk (Open Hand) | Preset | 41.0 (#23) | 34.2 (#48) | 59.2 (#44) | 34 |
-| 33 | Fighter 9 / Swashbuckler 3: Glaive (Polearm Master, GWM) | Preset | 38.1 (#26) | 36.1 (#44) | 57.9 (#47) | 33 |
-| 34 | Hexblade Warlock (Patch 8) | Preset | 31.4 (#36) | 42.0 (#36) | 66.8 (#35) | 32 |
-| 35 | Swashbuckler Rogue (Patch 8) | Preset | 36.6 (#27) | 38.6 (#41) | 54.5 (#51) | 32 |
-| 36 | Padlock: Glaive (GWF, Polearm Master) | Preset | 26.2 (#46) | 42.6 (#35) | 77.0 (#30) | 32 |
-| 37 | Sorcadin: Shadow Blade + shield | Preset | 27.1 (#44) | 47.5 (#30) | 66.4 (#36) | 32 |
-| 38 | Tempest Monk (Open Hand 6 / Tempest Cleric 6) | Reddit (approx.) | 30.4 (#39) | 50.2 (#28) | 52.2 (#54) | 32 |
-| 39 | Radiant Protector (Crown Paladin 12) | Reddit (approx.) | 32.7 (#32) | 32.8 (#51) | 69.3 (#31) | 32 |
-| 40 | Sorcadin: Halberd of Vigilance (GWF, Polearm Master) | Preset | 27.9 (#43) | 43.5 (#33) | 68.2 (#32) | 31 |
-| 41 | Sorcadin: Greatsword (GWF, GWM) | Preset | 32.2 (#34) | 36.5 (#42) | 65.0 (#38) | 31 |
-| 42 | Thief Monoclass (Thief 12) | Reddit (approx.) | 33.2 (#31) | 36.3 (#43) | 54.4 (#52) | 30 |
-| 43 | 13. Jedi Consular | Build doc | 35.2 (#30) | 39.2 (#40) | 40.3 (#62) | 30 |
-| 44 | 9. Hexblade Sorlock | Build doc | 23.4 (#54) | 33.7 (#50) | 83.2 (#22) | 30 |
-| 45 | Astarion (Assassin, dual wield) | Preset | 31.1 (#37) | 40.5 (#38) | 49.4 (#57) | 29 |
-| 46 | 28. Darkness Dirty Trickster | Build doc | 32.3 (#33) | 26.4 (#61) | 63.3 (#40) | 29 |
-| 47 | Booming Smite Assassin (Oathbreaker 5 / Assassin 3 / Sorcerer 4) | Reddit (approx.) | 24.2 (#52) | 43.2 (#34) | 63.3 (#41) | 29 |
-| 48 | 27. Improved Divine Smite Hex-Crown Paladin | Build doc | 23.4 (#53) | 39.4 (#39) | 61.7 (#42) | 28 |
-| 49 | Sorcadin: Glaive (GWF, Polearm Master) | Preset | 27.9 (#42) | 32.3 (#54) | 49.8 (#56) | 26 |
-| 50 | 23. Eldritch Blast Sorlock | Build doc | 24.3 (#51) | 29.4 (#56) | 58.7 (#46) | 26 |
-| 51 | Filthy Harold Hunter (Hunter 11 / War Cleric 1) | Reddit (approx.) | 31.1 (#38) | 32.5 (#53) | 33.6 (#67) | 25 |
-| 52 | 18. The 11/1 Fire Sorlock | Build doc | 14.1 (#66) | 34.1 (#49) | 79.2 (#27) | 25 |
-| 53 | Sorlock (Warlock 2 / Sorcerer) | Preset | 24.3 (#50) | 29.4 (#55) | 53.4 (#53) | 25 |
-| 54 | 15. Perfect Celestial Monk | Build doc | 11.6 (#74) | 29.3 (#57) | 91.3 (#18) | 25 |
-| 55 | 7. Patch 8 Hexadin / Lockadin | Build doc | 18.8 (#59) | 34.7 (#46) | 60.9 (#43) | 25 |
-| 56 | 21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer | Build doc | 21.8 (#56) | 35.6 (#45) | 50.0 (#55) | 24 |
-| 57 | Swarmkeeper Ranger (Patch 8) | Preset | 28.1 (#41) | 32.7 (#52) | 35.0 (#65) | 24 |
-| 58 | Fighter 8 / Swashbuckler 4: The Dancing Breeze (Dexterity, Polearm Master) | Preset | 17.1 (#63) | 15.4 (#75) | 91.5 (#17) | 24 |
-| 59 | Warlock (Eldritch Blast) | Preset | 26.9 (#45) | 28.2 (#59) | 43.9 (#59) | 24 |
-| 60 | 4. Deathreaper | Build doc | 20.8 (#57) | 28.4 (#58) | 56.2 (#48) | 23 |
-| 61 | Fighter 6 / Swashbuckler 6: The Dancing Breeze (Dexterity, Polearm Master, Sentinel) | Preset | 17.1 (#62) | 15.4 (#74) | 79.8 (#26) | 23 |
-| 62 | 10. Pure 12 Bladesinging Wizard & 10 Bladesinger / 2 Stars Druid | Build doc | 19.5 (#58) | 34.5 (#47) | 45.5 (#58) | 23 |
-| 63 | 8. Shadow Sorcadin | Build doc | 23.3 (#55) | 27.3 (#60) | 38.4 (#63) | 22 |
-| 64 | Death Cleric: Spirit Guardians + Spiritual Weapon | Preset | 18.7 (#60) | 23.9 (#64) | 31.4 (#68) | 18 |
-| 65 | 19. The 10/2 Smite Swords Bard — SSB | Build doc | 11.8 (#73) | 26.4 (#62) | 43.7 (#61) | 17 |
-| 66 | Light Cleric: Spirit Guardians + Spiritual Weapon | Preset | 16.1 (#64) | 23.9 (#63) | 31.3 (#69) | 17 |
-| 67 | 17. Skald Dual-Wielding Bard | Build doc | 13.4 (#70) | 20.1 (#67) | 43.7 (#60) | 17 |
-| 68 | 12. Unstoppable Death Monk | Build doc | 13.5 (#68) | 22.5 (#65) | 35.6 (#64) | 16 |
-| 69 | Circle of Stars Druid (Patch 8) | Preset | 17.9 (#61) | 18.0 (#70) | 24.0 (#72) | 15 |
-| 70 | 6. Tempest Bladesinger | Build doc | 13.7 (#67) | 16.3 (#71) | 33.8 (#66) | 14 |
-| 71 | Storm Bard (Storm Sorcerer 6 / Swords Bard 6) | Reddit (approx.) | 15.1 (#65) | 19.8 (#68) | 23.8 (#73) | 14 |
-| 72 | Bladesinger Wizard (Patch 8) | Preset | 13.4 (#69) | 20.1 (#66) | 22.1 (#75) | 13 |
-| 73 | Evocation Wizard (Fireball, then Fire Bolt) | Preset | 12.3 (#72) | 15.5 (#73) | 30.6 (#70) | 13 |
-| 74 | Gale (Evoker) | Preset | 12.3 (#71) | 15.5 (#72) | 28.1 (#71) | 13 |
-| 75 | 24. Circle of the Stars / Light Cleric RadOrb Tank | Build doc | 10.9 (#75) | 18.6 (#69) | 23.1 (#74) | 12 |
-| 76 | 31. Camp Transmutation Alchemist & Stone Buffer | Build doc | 9.5 (#76) | 8.9 (#76) | 17.9 (#77) | 9 |
-| 77 | 14. Death Cleric Necromancer | Build doc | 5.8 (#78) | 7.8 (#77) | 18.3 (#76) | 7 |
-| 78 | 30. Camp Land Druid Buffer | Build doc | 7.9 (#77) | 7.0 (#78) | 9.8 (#78) | 6 |
-| 79 | 29. Camp Cleric Party Buffer | Build doc | 5.4 (#79) | 5.0 (#79) | 7.4 (#79) | 5 |
+| 1 | 1. The Godblade | Build doc | 73.7 (#2) | 289.2 (#1) | 381.5 (#2) | 99 |
+| 2 | 32. Metamagic Godblade | Build doc | 73.7 (#3) | 254.9 (#2) | 389.1 (#1) | 95 |
+| 3 | 2. Nuclear Pure Hexblade Warlock | Build doc | 64.8 (#4) | 152.0 (#3) | 332.2 (#3) | 75 |
+| 4 | 25. Action Surge Bladesinger Smiter | Build doc | 58.9 (#7) | 109.7 (#4) | 185.0 (#5) | 55 |
+| 5 | 20. Shadow Blade Eldritch Knight | Build doc | 35.3 (#29) | 102.8 (#5) | 283.6 (#4) | 52 |
+| 6 | 26. Pure Two-Handed GWM Hexblade | Build doc | 75.2 (#1) | 63.9 (#14) | 84.2 (#20) | 48 |
+| 7 | Battle Master: Halberd of Vigilance (GWM, Savage Attacker, no reaction feats) | Preset | 56.8 (#8) | 84.4 (#7) | 119.0 (#8) | 45 |
+| 8 | Karlach (Berserker) | Preset | 61.9 (#5) | 73.7 (#9) | 80.5 (#25) | 43 |
+| 9 | Throwing Berserker GWM (Berserker 12) | Reddit (approx.) | 59.2 (#6) | 65.2 (#13) | 81.6 (#24) | 41 |
+| 10 | Path of Giants Barbarian (Patch 8) | Preset | 56.2 (#9) | 70.5 (#10) | 78.5 (#28) | 40 |
+| 11 | Lae'zel (Champion, GWM) | Preset | 50.5 (#11) | 70.1 (#11) | 98.8 (#14) | 39 |
+| 12 | 3. Hexwing Phantom | Build doc | 50.1 (#12) | 60.8 (#16) | 107.2 (#11) | 38 |
+| 13 | 5. Arcane Deadeye | Build doc | 52.2 (#10) | 50.4 (#27) | 106.5 (#12) | 38 |
+| 14 | Battle Master: Halberd of Vigilance (Polearm Master, GWM, Sentinel) | Preset | 38.1 (#25) | 87.0 (#6) | 119.2 (#7) | 37 |
+| 15 | Fire Marshal (Oathbreaker 7 / Fiend 5) | Reddit (approx.) | 48.3 (#16) | 50.9 (#26) | 114.7 (#9) | 37 |
+| 16 | 16. Karlach, God of Thunder | Build doc | 48.9 (#15) | 55.1 (#21) | 81.8 (#23) | 35 |
+| 17 | Padlock: Shadow Blade + shield | Preset | 44.8 (#19) | 60.3 (#18) | 92.7 (#16) | 35 |
+| 18 | Throwzerker (Giant, Tavern Brawler) | Preset | 48.9 (#14) | 60.6 (#17) | 68.1 (#33) | 35 |
+| 19 | 22. Tavern Brawler Open Hand Monk | Build doc | 47.2 (#17) | 66.2 (#12) | 66.1 (#37) | 34 |
+| 20 | Paladin (Smite) | Preset | 46.3 (#18) | 58.0 (#19) | 78.2 (#29) | 34 |
+| 21 | Gloom Stalker (Archer) | Preset | 49.2 (#13) | 56.9 (#20) | 59.0 (#45) | 33 |
+| 22 | Battle Master: Glaive (Polearm Master, GWM, Sentinel) | Preset | 38.1 (#24) | 62.4 (#15) | 83.5 (#21) | 31 |
+| 23 | Drunken Master Monk (Patch 8) | Preset | 44.4 (#20) | 52.0 (#23) | 56.0 (#49) | 30 |
+| 24 | 11. Ultimate Dark Knight | Build doc | 32.2 (#35) | 47.0 (#32) | 125.4 (#6) | 30 |
+| 25 | Drunken Master Thief (Drunken Master 8 / Thief 4) | Reddit (approx.) | 44.4 (#21) | 52.0 (#24) | 55.2 (#50) | 30 |
+| 26 | The Waterdeep Brat (EK 11 / Hexblade 1) | Reddit (approx.) | 25.9 (#48) | 74.2 (#8) | 113.7 (#10) | 30 |
+| 27 | Shadow Blade Fiend Warlock (Warlock 9 / BM 3) | Reddit (approx.) | 43.9 (#22) | 42.0 (#37) | 63.9 (#39) | 30 |
+| 28 | Arcane Archer Fighter (Patch 8) | Preset | 35.8 (#28) | 49.8 (#29) | 67.2 (#34) | 27 |
+| 29 | Monk (Open Hand) | Preset | 41.0 (#23) | 34.2 (#48) | 59.2 (#44) | 27 |
+| 30 | Padlock: Greatsword (GWF, GWM) | Preset | 29.7 (#40) | 47.1 (#31) | 95.7 (#15) | 27 |
+| 31 | Padlock: Halberd of Vigilance (GWF, Polearm Master) | Preset | 26.2 (#47) | 54.5 (#22) | 103.0 (#13) | 27 |
+| 32 | Fighter 9 / Swashbuckler 3: Glaive (Polearm Master, GWM) | Preset | 38.1 (#26) | 36.1 (#44) | 57.9 (#47) | 26 |
+| 33 | Swashbuckler Rogue (Patch 8) | Preset | 36.6 (#27) | 38.6 (#41) | 54.5 (#51) | 25 |
+| 34 | Bhaalist Hexblade Battle Master (BM 11 / Hexblade 1) | Reddit (approx.) | 25.4 (#49) | 51.2 (#25) | 85.8 (#19) | 25 |
+| 35 | Hexblade Warlock (Patch 8) | Preset | 31.4 (#36) | 42.0 (#36) | 66.8 (#35) | 24 |
+| 36 | Radiant Protector (Crown Paladin 12) | Reddit (approx.) | 32.7 (#32) | 32.8 (#51) | 69.3 (#31) | 24 |
+| 37 | Sorcadin: Greatsword (GWF, GWM) | Preset | 32.2 (#34) | 36.5 (#42) | 65.0 (#38) | 24 |
+| 38 | Tempest Monk (Open Hand 6 / Tempest Cleric 6) | Reddit (approx.) | 30.4 (#39) | 50.2 (#28) | 52.2 (#54) | 24 |
+| 39 | 13. Jedi Consular | Build doc | 35.2 (#30) | 39.2 (#40) | 40.3 (#62) | 24 |
+| 40 | Thief Monoclass (Thief 12) | Reddit (approx.) | 33.2 (#31) | 36.3 (#43) | 54.4 (#52) | 24 |
+| 41 | Sorcadin: Halberd of Vigilance (GWF, Polearm Master) | Preset | 27.9 (#43) | 43.5 (#33) | 68.2 (#32) | 23 |
+| 42 | Sorcadin: Shadow Blade + shield | Preset | 27.1 (#44) | 47.5 (#30) | 66.4 (#36) | 23 |
+| 43 | Padlock: Glaive (GWF, Polearm Master) | Preset | 26.2 (#46) | 42.6 (#35) | 77.0 (#30) | 23 |
+| 44 | 28. Darkness Dirty Trickster | Build doc | 32.3 (#33) | 26.4 (#61) | 63.3 (#40) | 23 |
+| 45 | Astarion (Assassin, dual wield) | Preset | 31.1 (#37) | 40.5 (#38) | 49.4 (#57) | 23 |
+| 46 | 9. Hexblade Sorlock | Build doc | 23.4 (#54) | 33.7 (#50) | 83.2 (#22) | 21 |
+| 47 | Booming Smite Assassin (Oathbreaker 5 / Assassin 3 / Sorcerer 4) | Reddit (approx.) | 24.2 (#52) | 43.2 (#34) | 63.3 (#41) | 21 |
+| 48 | Filthy Harold Hunter (Hunter 11 / War Cleric 1) | Reddit (approx.) | 31.1 (#38) | 32.5 (#53) | 33.6 (#67) | 20 |
+| 49 | Sorcadin: Glaive (GWF, Polearm Master) | Preset | 27.9 (#42) | 32.3 (#54) | 49.8 (#56) | 20 |
+| 50 | 27. Improved Divine Smite Hex-Crown Paladin | Build doc | 23.4 (#53) | 39.4 (#39) | 61.7 (#42) | 20 |
+| 51 | Swarmkeeper Ranger (Patch 8) | Preset | 28.1 (#41) | 32.7 (#52) | 35.0 (#65) | 19 |
+| 52 | 23. Eldritch Blast Sorlock | Build doc | 24.3 (#51) | 29.4 (#56) | 58.7 (#46) | 19 |
+| 53 | Warlock (Eldritch Blast) | Preset | 26.9 (#45) | 28.2 (#59) | 43.9 (#59) | 19 |
+| 54 | Sorlock (Warlock 2 / Sorcerer) | Preset | 24.3 (#50) | 29.4 (#55) | 53.4 (#53) | 19 |
+| 55 | 21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer | Build doc | 21.8 (#56) | 35.6 (#45) | 50.0 (#55) | 18 |
+| 56 | 7. Patch 8 Hexadin / Lockadin | Build doc | 18.8 (#59) | 34.7 (#46) | 60.9 (#43) | 18 |
+| 57 | 4. Deathreaper | Build doc | 20.8 (#57) | 28.4 (#58) | 56.2 (#48) | 17 |
+| 58 | Fighter 8 / Swashbuckler 4: The Dancing Breeze (Dexterity, Polearm Master) | Preset | 17.1 (#63) | 15.4 (#75) | 91.5 (#17) | 17 |
+| 59 | 18. The 11/1 Fire Sorlock | Build doc | 14.1 (#66) | 34.1 (#49) | 79.2 (#27) | 17 |
+| 60 | 8. Shadow Sorcadin | Build doc | 23.3 (#55) | 27.3 (#60) | 38.4 (#63) | 17 |
+| 61 | 10. Pure 12 Bladesinging Wizard & 10 Bladesinger / 2 Stars Druid | Build doc | 19.5 (#58) | 34.5 (#47) | 45.5 (#58) | 17 |
+| 62 | 15. Perfect Celestial Monk | Build doc | 11.6 (#74) | 29.3 (#57) | 91.3 (#18) | 16 |
+| 63 | Fighter 6 / Swashbuckler 6: The Dancing Breeze (Dexterity, Polearm Master, Sentinel) | Preset | 17.1 (#62) | 15.4 (#74) | 79.8 (#26) | 16 |
+| 64 | Death Cleric: Spirit Guardians + Spiritual Weapon | Preset | 18.7 (#60) | 23.9 (#64) | 31.4 (#68) | 14 |
+| 65 | Light Cleric: Spirit Guardians + Spiritual Weapon | Preset | 16.1 (#64) | 23.9 (#63) | 31.3 (#69) | 13 |
+| 66 | Circle of Stars Druid (Patch 8) | Preset | 17.9 (#61) | 18.0 (#70) | 24.0 (#72) | 12 |
+| 67 | 19. The 10/2 Smite Swords Bard — SSB | Build doc | 11.8 (#73) | 26.4 (#62) | 43.7 (#61) | 12 |
+| 68 | 17. Skald Dual-Wielding Bard | Build doc | 13.4 (#70) | 20.1 (#67) | 43.7 (#60) | 12 |
+| 69 | 12. Unstoppable Death Monk | Build doc | 13.5 (#68) | 22.5 (#65) | 35.6 (#64) | 12 |
+| 70 | Storm Bard (Storm Sorcerer 6 / Swords Bard 6) | Reddit (approx.) | 15.1 (#65) | 19.8 (#68) | 23.8 (#73) | 11 |
+| 71 | 6. Tempest Bladesinger | Build doc | 13.7 (#67) | 16.3 (#71) | 33.8 (#66) | 11 |
+| 72 | Bladesinger Wizard (Patch 8) | Preset | 13.4 (#69) | 20.1 (#66) | 22.1 (#75) | 10 |
+| 73 | Evocation Wizard (Fireball, then Fire Bolt) | Preset | 12.3 (#72) | 15.5 (#73) | 30.6 (#70) | 10 |
+| 74 | Gale (Evoker) | Preset | 12.3 (#71) | 15.5 (#72) | 28.1 (#71) | 10 |
+| 75 | 24. Circle of the Stars / Light Cleric RadOrb Tank | Build doc | 10.9 (#75) | 18.6 (#69) | 23.1 (#74) | 9 |
+| 76 | 31. Camp Transmutation Alchemist & Stone Buffer | Build doc | 9.5 (#76) | 8.9 (#76) | 17.9 (#77) | 7 |
+| 77 | 30. Camp Land Druid Buffer | Build doc | 7.9 (#77) | 7.0 (#78) | 9.8 (#78) | 5 |
+| 78 | 14. Death Cleric Necromancer | Build doc | 5.8 (#78) | 7.8 (#77) | 18.3 (#76) | 5 |
+| 79 | 29. Camp Cleric Party Buffer | Build doc | 5.4 (#79) | 5.0 (#79) | 7.4 (#79) | 4 |
 
-## Max nova (round 1)
+## Opening round, all out
 
 Round 1, everything: Bless, Haste, Phalar Aluve's Sing, advantage, the target held (melee hits crit), every limited resource spent.
 
 | # | Build | Source | Act 1 | Act 2 | Act 3 | Overall |
 |---|---|---|---|---|---|---|
-| 1 | Lae'zel (Champion, GWM) | Preset | 213.3 (#2) | 263.9 (#1) | 365.8 (#4) | 93 |
-| 2 | 2. Nuclear Pure Hexblade Warlock | Build doc | 175.5 (#4) | 243.0 (#3) | 457.3 (#1) | 91 |
-| 3 | Fire Marshal (Oathbreaker 7 / Fiend 5) | Reddit (approx.) | 214.8 (#1) | 231.8 (#4) | 341.8 (#6) | 88 |
-| 4 | 1. The Godblade | Build doc | 106.9 (#17) | 247.8 (#2) | 362.4 (#5) | 74 |
-| 5 | 32. Metamagic Godblade | Build doc | 106.9 (#18) | 231.1 (#5) | 377.9 (#3) | 73 |
-| 6 | Paladin (Smite) | Preset | 170.1 (#5) | 215.0 (#6) | 261.3 (#13) | 73 |
-| 7 | Path of Giants Barbarian (Patch 8) | Preset | 160.4 (#6) | 211.3 (#9) | 263.3 (#12) | 71 |
-| 8 | 20. Shadow Blade Eldritch Knight | Build doc | 119.5 (#13) | 178.3 (#12) | 393.3 (#2) | 70 |
-| 9 | Battle Master: Halberd of Vigilance (GWM, Savage Attacker, no reaction feats) | Preset | 131.8 (#10) | 202.7 (#10) | 308.2 (#10) | 69 |
-| 10 | Battle Master: Halberd of Vigilance (Polearm Master, GWM, Sentinel) | Preset | 103.6 (#21) | 212.7 (#8) | 320.0 (#9) | 66 |
-| 11 | 26. Pure Two-Handed GWM Hexblade | Build doc | 188.0 (#3) | 155.1 (#15) | 213.4 (#24) | 64 |
-| 12 | The Waterdeep Brat (EK 11 / Hexblade 1) | Reddit (approx.) | 69.4 (#46) | 213.5 (#7) | 334.9 (#8) | 62 |
-| 13 | 25. Action Surge Bladesinger Smiter | Build doc | 91.9 (#28) | 180.8 (#11) | 336.4 (#7) | 62 |
-| 14 | Padlock: Shadow Blade + shield | Preset | 134.8 (#9) | 168.8 (#14) | 249.4 (#15) | 60 |
-| 15 | Karlach (Berserker) | Preset | 140.1 (#8) | 171.7 (#13) | 210.1 (#25) | 59 |
-| 16 | 11. Ultimate Dark Knight | Build doc | 107.5 (#16) | 123.2 (#25) | 290.1 (#11) | 53 |
-| 17 | Shadow Blade Fiend Warlock (Warlock 9 / BM 3) | Reddit (approx.) | 145.7 (#7) | 142.8 (#19) | 173.6 (#31) | 53 |
-| 18 | Battle Master: Glaive (Polearm Master, GWM, Sentinel) | Preset | 103.6 (#20) | 152.9 (#16) | 225.7 (#19) | 52 |
-| 19 | 5. Arcane Deadeye | Build doc | 120.9 (#12) | 123.1 (#26) | 221.3 (#21) | 50 |
-| 20 | 3. Hexwing Phantom | Build doc | 100.6 (#23) | 123.8 (#24) | 234.3 (#16) | 48 |
-| 21 | Padlock: Halberd of Vigilance (GWF, Polearm Master) | Preset | 71.4 (#45) | 142.9 (#18) | 251.0 (#14) | 47 |
-| 22 | Radiant Protector (Crown Paladin 12) | Reddit (approx.) | 109.5 (#15) | 109.4 (#34) | 226.1 (#18) | 47 |
-| 23 | 13. Jedi Consular | Build doc | 123.8 (#11) | 128.8 (#22) | 144.7 (#42) | 46 |
-| 24 | Sorcadin: Shadow Blade + shield | Preset | 79.5 (#40) | 148.2 (#17) | 196.0 (#27) | 45 |
-| 25 | Padlock: Greatsword (GWF, GWM) | Preset | 83.3 (#37) | 125.4 (#23) | 224.5 (#20) | 45 |
-| 26 | Gloom Stalker (Archer) | Preset | 115.6 (#14) | 129.6 (#21) | 134.5 (#46) | 44 |
-| 27 | Sorcadin: Halberd of Vigilance (GWF, Polearm Master) | Preset | 88.8 (#35) | 121.5 (#27) | 173.2 (#32) | 42 |
-| 28 | 16. Karlach, God of Thunder | Build doc | 97.9 (#26) | 110.2 (#32) | 172.8 (#33) | 42 |
-| 29 | Sorcadin: Greatsword (GWF, GWM) | Preset | 104.9 (#19) | 104.3 (#38) | 155.8 (#36) | 41 |
-| 30 | 27. Improved Divine Smite Hex-Crown Paladin | Build doc | 77.8 (#42) | 120.5 (#29) | 184.5 (#29) | 41 |
-| 31 | Throwzerker (Giant, Tavern Brawler) | Preset | 97.9 (#25) | 121.2 (#28) | 136.1 (#44) | 40 |
-| 32 | 22. Tavern Brawler Open Hand Monk | Build doc | 89.8 (#31) | 131.7 (#20) | 131.7 (#47) | 40 |
-| 33 | Arcane Archer Fighter (Patch 8) | Preset | 90.9 (#29) | 108.7 (#35) | 168.4 (#34) | 40 |
-| 34 | Fighter 9 / Swashbuckler 3: Glaive (Polearm Master, GWM) | Preset | 103.6 (#22) | 100.4 (#42) | 145.1 (#41) | 39 |
-| 35 | Throwing Berserker GWM (Berserker 12) | Reddit (approx.) | 98.7 (#24) | 108.6 (#36) | 136.1 (#45) | 39 |
-| 36 | Padlock: Glaive (GWF, Polearm Master) | Preset | 71.4 (#44) | 109.6 (#33) | 183.4 (#30) | 38 |
-| 37 | Booming Smite Assassin (Oathbreaker 5 / Assassin 3 / Sorcerer 4) | Reddit (approx.) | 89.4 (#33) | 102.0 (#39) | 151.1 (#38) | 38 |
-| 38 | 9. Hexblade Sorlock | Build doc | 62.0 (#51) | 79.5 (#53) | 231.7 (#17) | 37 |
-| 39 | 10. Pure 12 Bladesinging Wizard & 10 Bladesinger / 2 Stars Druid | Build doc | 63.9 (#49) | 119.2 (#30) | 154.1 (#37) | 36 |
-| 40 | Hexblade Warlock (Patch 8) | Preset | 81.8 (#38) | 97.1 (#44) | 149.7 (#39) | 36 |
-| 41 | Drunken Master Monk (Patch 8) | Preset | 89.8 (#30) | 101.8 (#40) | 113.7 (#52) | 35 |
-| 42 | Bhaalist Hexblade Battle Master (BM 11 / Hexblade 1) | Reddit (approx.) | 45.6 (#62) | 108.0 (#37) | 188.5 (#28) | 34 |
-| 43 | Monk (Open Hand) | Preset | 95.2 (#27) | 71.4 (#55) | 145.7 (#40) | 34 |
-| 44 | Drunken Master Thief (Drunken Master 8 / Thief 4) | Reddit (approx.) | 89.8 (#32) | 101.8 (#41) | 101.8 (#55) | 34 |
-| 45 | Sorcadin: Glaive (GWF, Polearm Master) | Preset | 88.8 (#34) | 88.5 (#46) | 123.2 (#49) | 34 |
-| 46 | Swashbuckler Rogue (Patch 8) | Preset | 67.9 (#47) | 99.7 (#43) | 130.8 (#48) | 33 |
-| 47 | Tempest Monk (Open Hand 6 / Tempest Cleric 6) | Reddit (approx.) | 65.4 (#48) | 110.7 (#31) | 114.5 (#51) | 32 |
-| 48 | Fighter 6 / Swashbuckler 6: The Dancing Breeze (Dexterity, Polearm Master, Sentinel) | Preset | 56.7 (#53) | 52.3 (#64) | 215.2 (#22) | 31 |
-| 49 | Fighter 8 / Swashbuckler 4: The Dancing Breeze (Dexterity, Polearm Master) | Preset | 56.7 (#54) | 52.3 (#65) | 215.1 (#23) | 31 |
-| 50 | 18. The 11/1 Fire Sorlock | Build doc | 40.6 (#63) | 96.6 (#45) | 167.9 (#35) | 31 |
-| 51 | Filthy Harold Hunter (Hunter 11 / War Cleric 1) | Reddit (approx.) | 81.1 (#39) | 84.9 (#50) | 97.7 (#59) | 30 |
-| 52 | 7. Patch 8 Hexadin / Lockadin | Build doc | 62.7 (#50) | 81.2 (#52) | 140.1 (#43) | 30 |
-| 53 | Swarmkeeper Ranger (Patch 8) | Preset | 78.3 (#41) | 87.2 (#48) | 92.2 (#61) | 30 |
-| 54 | 28. Darkness Dirty Trickster | Build doc | 83.9 (#36) | 49.3 (#67) | 110.1 (#53) | 27 |
-| 55 | Bladesinger Wizard (Patch 8) | Preset | 53.5 (#57) | 87.4 (#47) | 103.0 (#54) | 27 |
-| 56 | 8. Shadow Sorcadin | Build doc | 71.5 (#43) | 71.5 (#54) | 84.4 (#64) | 26 |
-| 57 | Astarion (Assassin, dual wield) | Preset | 54.9 (#56) | 83.7 (#51) | 97.4 (#60) | 26 |
-| 58 | 21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer | Build doc | 49.2 (#61) | 85.9 (#49) | 100.9 (#56) | 26 |
-| 59 | 15. Perfect Celestial Monk | Build doc | 22.6 (#74) | 56.2 (#61) | 197.1 (#26) | 25 |
-| 60 | Thief Monoclass (Thief 12) | Reddit (approx.) | 59.6 (#52) | 66.2 (#57) | 99.5 (#57) | 25 |
-| 61 | 23. Eldritch Blast Sorlock | Build doc | 53.4 (#59) | 58.6 (#60) | 120.7 (#50) | 24 |
-| 62 | Sorlock (Warlock 2 / Sorcerer) | Preset | 53.4 (#58) | 58.6 (#59) | 98.5 (#58) | 23 |
-| 63 | Warlock (Eldritch Blast) | Preset | 55.1 (#55) | 58.6 (#58) | 88.9 (#62) | 22 |
-| 64 | 6. Tempest Bladesinger | Build doc | 49.6 (#60) | 68.0 (#56) | 73.0 (#66) | 22 |
-| 65 | Storm Bard (Storm Sorcerer 6 / Swords Bard 6) | Reddit (approx.) | 30.7 (#70) | 55.4 (#62) | 77.7 (#65) | 17 |
-| 66 | 19. The 10/2 Smite Swords Bard — SSB | Build doc | 21.9 (#76) | 53.9 (#63) | 85.8 (#63) | 16 |
-| 67 | 17. Skald Dual-Wielding Bard | Build doc | 26.8 (#72) | 51.1 (#66) | 72.5 (#67) | 16 |
-| 68 | 4. Deathreaper | Build doc | 36.4 (#64) | 36.0 (#70) | 66.6 (#68) | 15 |
-| 69 | Evocation Wizard (Fireball, then Fire Bolt) | Preset | 32.0 (#68) | 40.0 (#69) | 59.5 (#69) | 14 |
-| 70 | Gale (Evoker) | Preset | 32.0 (#67) | 40.0 (#68) | 56.0 (#70) | 14 |
-| 71 | Light Cleric: Spirit Guardians + Spiritual Weapon | Preset | 34.5 (#65) | 34.7 (#71) | 45.8 (#72) | 13 |
-| 72 | Circle of Stars Druid (Patch 8) | Preset | 31.8 (#69) | 33.7 (#72) | 44.8 (#73) | 12 |
-| 73 | Death Cleric: Spirit Guardians + Spiritual Weapon | Preset | 33.7 (#66) | 28.8 (#73) | 38.0 (#75) | 12 |
-| 74 | 31. Camp Transmutation Alchemist & Stone Buffer | Build doc | 24.1 (#73) | 23.9 (#74) | 53.7 (#71) | 11 |
-| 75 | 24. Circle of the Stars / Light Cleric RadOrb Tank | Build doc | 30.2 (#71) | 23.4 (#75) | 28.5 (#77) | 10 |
-| 76 | 12. Unstoppable Death Monk | Build doc | 22.6 (#75) | 19.1 (#77) | 41.9 (#74) | 9 |
-| 77 | 30. Camp Land Druid Buffer | Build doc | 19.6 (#77) | 19.2 (#76) | 28.4 (#78) | 8 |
-| 78 | 29. Camp Cleric Party Buffer | Build doc | 18.0 (#78) | 18.0 (#78) | 27.0 (#79) | 7 |
-| 79 | 14. Death Cleric Necromancer | Build doc | 11.7 (#79) | 15.6 (#79) | 36.6 (#76) | 6 |
+| 1 | 2. Nuclear Pure Hexblade Warlock | Build doc | 175.5 (#4) | 443.9 (#2) | 795.3 (#1) | 94 |
+| 2 | 1. The Godblade | Build doc | 106.9 (#17) | 448.1 (#1) | 622.4 (#4) | 76 |
+| 3 | 20. Shadow Blade Eldritch Knight | Build doc | 119.5 (#13) | 339.5 (#4) | 750.9 (#2) | 75 |
+| 4 | 32. Metamagic Godblade | Build doc | 106.9 (#18) | 394.4 (#3) | 652.3 (#3) | 73 |
+| 5 | Lae'zel (Champion, GWM) | Preset | 213.3 (#2) | 263.9 (#5) | 365.8 (#5) | 68 |
+| 6 | Fire Marshal (Oathbreaker 7 / Fiend 5) | Reddit (approx.) | 214.8 (#1) | 231.8 (#6) | 341.8 (#6) | 65 |
+| 7 | Paladin (Smite) | Preset | 170.1 (#5) | 215.0 (#7) | 261.3 (#13) | 53 |
+| 8 | Path of Giants Barbarian (Patch 8) | Preset | 160.4 (#6) | 211.3 (#10) | 263.3 (#12) | 52 |
+| 9 | 26. Pure Two-Handed GWM Hexblade | Build doc | 188.0 (#3) | 155.1 (#15) | 213.4 (#24) | 50 |
+| 10 | Battle Master: Halberd of Vigilance (GWM, Savage Attacker, no reaction feats) | Preset | 131.8 (#10) | 202.7 (#11) | 308.2 (#10) | 48 |
+| 11 | Battle Master: Halberd of Vigilance (Polearm Master, GWM, Sentinel) | Preset | 103.6 (#21) | 212.7 (#9) | 320.0 (#9) | 45 |
+| 12 | Padlock: Shadow Blade + shield | Preset | 134.8 (#9) | 168.8 (#14) | 249.4 (#15) | 44 |
+| 13 | Karlach (Berserker) | Preset | 140.1 (#8) | 171.7 (#13) | 210.1 (#25) | 43 |
+| 14 | 25. Action Surge Bladesinger Smiter | Build doc | 91.9 (#28) | 180.8 (#12) | 336.4 (#7) | 42 |
+| 15 | The Waterdeep Brat (EK 11 / Hexblade 1) | Reddit (approx.) | 69.4 (#46) | 213.5 (#8) | 334.9 (#8) | 41 |
+| 16 | Shadow Blade Fiend Warlock (Warlock 9 / BM 3) | Reddit (approx.) | 145.7 (#7) | 142.8 (#19) | 173.6 (#31) | 41 |
+| 17 | 11. Ultimate Dark Knight | Build doc | 107.5 (#16) | 123.2 (#25) | 290.1 (#11) | 38 |
+| 18 | 5. Arcane Deadeye | Build doc | 120.9 (#12) | 123.1 (#26) | 221.3 (#21) | 37 |
+| 19 | Battle Master: Glaive (Polearm Master, GWM, Sentinel) | Preset | 103.6 (#20) | 152.9 (#16) | 225.7 (#19) | 37 |
+| 20 | 13. Jedi Consular | Build doc | 123.8 (#11) | 128.8 (#22) | 144.7 (#42) | 35 |
+| 21 | 3. Hexwing Phantom | Build doc | 100.6 (#23) | 123.8 (#24) | 234.3 (#16) | 35 |
+| 22 | Radiant Protector (Crown Paladin 12) | Reddit (approx.) | 109.5 (#15) | 109.4 (#34) | 226.1 (#18) | 35 |
+| 23 | Gloom Stalker (Archer) | Preset | 115.6 (#14) | 129.6 (#21) | 134.5 (#46) | 33 |
+| 24 | Padlock: Halberd of Vigilance (GWF, Polearm Master) | Preset | 71.4 (#45) | 142.9 (#18) | 251.0 (#14) | 32 |
+| 25 | Padlock: Greatsword (GWF, GWM) | Preset | 83.3 (#37) | 125.4 (#23) | 224.5 (#20) | 32 |
+| 26 | Sorcadin: Shadow Blade + shield | Preset | 79.5 (#40) | 148.2 (#17) | 196.0 (#27) | 32 |
+| 27 | 16. Karlach, God of Thunder | Build doc | 97.9 (#26) | 110.2 (#32) | 172.8 (#33) | 31 |
+| 28 | Sorcadin: Greatsword (GWF, GWM) | Preset | 104.9 (#19) | 104.3 (#38) | 155.8 (#36) | 31 |
+| 29 | Sorcadin: Halberd of Vigilance (GWF, Polearm Master) | Preset | 88.8 (#35) | 121.5 (#27) | 173.2 (#32) | 30 |
+| 30 | Throwzerker (Giant, Tavern Brawler) | Preset | 97.9 (#25) | 121.2 (#28) | 136.1 (#44) | 30 |
+| 31 | Fighter 9 / Swashbuckler 3: Glaive (Polearm Master, GWM) | Preset | 103.6 (#22) | 100.4 (#42) | 145.1 (#41) | 30 |
+| 32 | 22. Tavern Brawler Open Hand Monk | Build doc | 89.8 (#31) | 131.7 (#20) | 131.7 (#47) | 29 |
+| 33 | Arcane Archer Fighter (Patch 8) | Preset | 90.9 (#29) | 108.7 (#35) | 168.4 (#34) | 29 |
+| 34 | Throwing Berserker GWM (Berserker 12) | Reddit (approx.) | 98.7 (#24) | 108.6 (#36) | 136.1 (#45) | 29 |
+| 35 | 27. Improved Divine Smite Hex-Crown Paladin | Build doc | 77.8 (#42) | 120.5 (#29) | 184.5 (#29) | 29 |
+| 36 | Booming Smite Assassin (Oathbreaker 5 / Assassin 3 / Sorcerer 4) | Reddit (approx.) | 89.4 (#33) | 102.0 (#39) | 151.1 (#38) | 28 |
+| 37 | Padlock: Glaive (GWF, Polearm Master) | Preset | 71.4 (#44) | 109.6 (#33) | 183.4 (#30) | 27 |
+| 38 | Drunken Master Monk (Patch 8) | Preset | 89.8 (#30) | 101.8 (#40) | 113.7 (#52) | 26 |
+| 39 | Hexblade Warlock (Patch 8) | Preset | 81.8 (#38) | 97.1 (#44) | 149.7 (#39) | 26 |
+| 40 | Monk (Open Hand) | Preset | 95.2 (#27) | 71.4 (#55) | 145.7 (#40) | 26 |
+| 41 | Drunken Master Thief (Drunken Master 8 / Thief 4) | Reddit (approx.) | 89.8 (#32) | 101.8 (#41) | 101.8 (#55) | 26 |
+| 42 | Sorcadin: Glaive (GWF, Polearm Master) | Preset | 88.8 (#34) | 88.5 (#46) | 123.2 (#49) | 26 |
+| 43 | 10. Pure 12 Bladesinging Wizard & 10 Bladesinger / 2 Stars Druid | Build doc | 63.9 (#49) | 119.2 (#30) | 154.1 (#37) | 25 |
+| 44 | 9. Hexblade Sorlock | Build doc | 62.0 (#51) | 79.5 (#53) | 231.7 (#17) | 25 |
+| 45 | Swashbuckler Rogue (Patch 8) | Preset | 67.9 (#47) | 99.7 (#43) | 130.8 (#48) | 23 |
+| 46 | Tempest Monk (Open Hand 6 / Tempest Cleric 6) | Reddit (approx.) | 65.4 (#48) | 110.7 (#31) | 114.5 (#51) | 23 |
+| 47 | Bhaalist Hexblade Battle Master (BM 11 / Hexblade 1) | Reddit (approx.) | 45.6 (#62) | 108.0 (#37) | 188.5 (#28) | 23 |
+| 48 | Filthy Harold Hunter (Hunter 11 / War Cleric 1) | Reddit (approx.) | 81.1 (#39) | 84.9 (#50) | 97.7 (#59) | 23 |
+| 49 | Swarmkeeper Ranger (Patch 8) | Preset | 78.3 (#41) | 87.2 (#48) | 92.2 (#61) | 22 |
+| 50 | Fighter 6 / Swashbuckler 6: The Dancing Breeze (Dexterity, Polearm Master, Sentinel) | Preset | 56.7 (#53) | 52.3 (#64) | 215.2 (#22) | 22 |
+| 51 | Fighter 8 / Swashbuckler 4: The Dancing Breeze (Dexterity, Polearm Master) | Preset | 56.7 (#54) | 52.3 (#65) | 215.1 (#23) | 22 |
+| 52 | 7. Patch 8 Hexadin / Lockadin | Build doc | 62.7 (#50) | 81.2 (#52) | 140.1 (#43) | 22 |
+| 53 | 28. Darkness Dirty Trickster | Build doc | 83.9 (#36) | 49.3 (#67) | 110.1 (#53) | 21 |
+| 54 | 18. The 11/1 Fire Sorlock | Build doc | 40.6 (#63) | 96.6 (#45) | 167.9 (#35) | 21 |
+| 55 | 8. Shadow Sorcadin | Build doc | 71.5 (#43) | 71.5 (#54) | 84.4 (#64) | 20 |
+| 56 | Bladesinger Wizard (Patch 8) | Preset | 53.5 (#57) | 87.4 (#47) | 103.0 (#54) | 19 |
+| 57 | Astarion (Assassin, dual wield) | Preset | 54.9 (#56) | 83.7 (#51) | 97.4 (#60) | 19 |
+| 58 | Thief Monoclass (Thief 12) | Reddit (approx.) | 59.6 (#52) | 66.2 (#57) | 99.5 (#57) | 18 |
+| 59 | 21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer | Build doc | 49.2 (#61) | 85.9 (#49) | 100.9 (#56) | 18 |
+| 60 | 23. Eldritch Blast Sorlock | Build doc | 53.4 (#59) | 58.6 (#60) | 120.7 (#50) | 18 |
+| 61 | Sorlock (Warlock 2 / Sorcerer) | Preset | 53.4 (#58) | 58.6 (#59) | 98.5 (#58) | 17 |
+| 62 | Warlock (Eldritch Blast) | Preset | 55.1 (#55) | 58.6 (#58) | 88.9 (#62) | 17 |
+| 63 | 15. Perfect Celestial Monk | Build doc | 22.6 (#74) | 56.2 (#61) | 197.1 (#26) | 16 |
+| 64 | 6. Tempest Bladesinger | Build doc | 49.6 (#60) | 68.0 (#56) | 73.0 (#66) | 16 |
+| 65 | Storm Bard (Storm Sorcerer 6 / Swords Bard 6) | Reddit (approx.) | 30.7 (#70) | 55.4 (#62) | 77.7 (#65) | 12 |
+| 66 | 4. Deathreaper | Build doc | 36.4 (#64) | 36.0 (#70) | 66.6 (#68) | 11 |
+| 67 | 19. The 10/2 Smite Swords Bard — SSB | Build doc | 21.9 (#76) | 53.9 (#63) | 85.8 (#63) | 11 |
+| 68 | 17. Skald Dual-Wielding Bard | Build doc | 26.8 (#72) | 51.1 (#66) | 72.5 (#67) | 11 |
+| 69 | Evocation Wizard (Fireball, then Fire Bolt) | Preset | 32.0 (#68) | 40.0 (#69) | 59.5 (#69) | 10 |
+| 70 | Gale (Evoker) | Preset | 32.0 (#67) | 40.0 (#68) | 56.0 (#70) | 10 |
+| 71 | Light Cleric: Spirit Guardians + Spiritual Weapon | Preset | 34.5 (#65) | 34.7 (#71) | 45.8 (#72) | 10 |
+| 72 | Circle of Stars Druid (Patch 8) | Preset | 31.8 (#69) | 33.7 (#72) | 44.8 (#73) | 9 |
+| 73 | Death Cleric: Spirit Guardians + Spiritual Weapon | Preset | 33.7 (#66) | 28.8 (#73) | 38.0 (#75) | 9 |
+| 74 | 31. Camp Transmutation Alchemist & Stone Buffer | Build doc | 24.1 (#73) | 23.9 (#74) | 53.7 (#71) | 8 |
+| 75 | 24. Circle of the Stars / Light Cleric RadOrb Tank | Build doc | 30.2 (#71) | 23.4 (#75) | 28.5 (#77) | 8 |
+| 76 | 12. Unstoppable Death Monk | Build doc | 22.6 (#75) | 19.1 (#77) | 41.9 (#74) | 7 |
+| 77 | 30. Camp Land Druid Buffer | Build doc | 19.6 (#77) | 19.2 (#76) | 28.4 (#78) | 6 |
+| 78 | 29. Camp Cleric Party Buffer | Build doc | 18.0 (#78) | 18.0 (#78) | 27.0 (#79) | 5 |
+| 79 | 14. Death Cleric Necromancer | Build doc | 11.7 (#79) | 15.6 (#79) | 36.6 (#76) | 5 |
 
-## Reliable buffs, 3 enemies in reach
+## Typical party, 3 enemies in reach
 
-Bless, the build's own planned buffs, and advantage only with a dependable source of it (hover the Act cells). Area spells and auras hit up to their size, weapon attacks one enemy.
+Bless, the build's own planned buffs, and advantage only when it has a dependable source of its own. Area spells and auras hit up to their size, weapon attacks one enemy.
 
 | # | Build | Source | Act 1 | Act 2 | Act 3 | Overall |
 |---|---|---|---|---|---|---|
-| 1 | 1. The Godblade | Build doc | 73.7 (#2) | 161.3 (#1) | 296.9 (#2) | 99 |
-| 2 | 32. Metamagic Godblade | Build doc | 73.7 (#3) | 148.4 (#2) | 301.5 (#1) | 97 |
-| 3 | 25. Action Surge Bladesinger Smiter | Build doc | 58.9 (#7) | 109.7 (#3) | 185.0 (#4) | 69 |
-| 4 | 2. Nuclear Pure Hexblade Warlock | Build doc | 64.8 (#4) | 85.4 (#5) | 189.9 (#3) | 67 |
-| 5 | 26. Pure Two-Handed GWM Hexblade | Build doc | 75.2 (#1) | 63.9 (#13) | 84.2 (#23) | 56 |
-| 6 | Battle Master: Halberd of Vigilance (GWM, Savage Attacker, no reaction feats) | Preset | 56.8 (#8) | 84.4 (#6) | 119.0 (#8) | 56 |
-| 7 | Karlach (Berserker) | Preset | 61.9 (#5) | 73.7 (#8) | 80.5 (#29) | 52 |
-| 8 | Throwing Berserker GWM (Berserker 12) | Reddit (approx.) | 59.2 (#6) | 65.2 (#12) | 81.6 (#27) | 49 |
-| 9 | Path of Giants Barbarian (Patch 8) | Preset | 56.2 (#9) | 70.5 (#9) | 78.5 (#31) | 48 |
-| 10 | Battle Master: Halberd of Vigilance (Polearm Master, GWM, Sentinel) | Preset | 38.1 (#27) | 87.0 (#4) | 119.2 (#7) | 48 |
-| 11 | Lae'zel (Champion, GWM) | Preset | 50.5 (#11) | 70.1 (#10) | 98.8 (#15) | 48 |
-| 12 | 3. Hexwing Phantom | Build doc | 50.1 (#12) | 60.8 (#15) | 107.2 (#12) | 47 |
-| 13 | 5. Arcane Deadeye | Build doc | 52.2 (#10) | 50.4 (#31) | 106.5 (#13) | 45 |
-| 14 | Fire Marshal (Oathbreaker 7 / Fiend 5) | Reddit (approx.) | 48.3 (#16) | 50.9 (#30) | 114.7 (#9) | 45 |
-| 15 | 20. Shadow Blade Eldritch Knight | Build doc | 35.3 (#32) | 53.6 (#25) | 147.0 (#5) | 43 |
-| 16 | Padlock: Shadow Blade + shield | Preset | 44.8 (#19) | 60.3 (#17) | 92.7 (#18) | 43 |
-| 17 | 16. Karlach, God of Thunder | Build doc | 48.9 (#15) | 55.1 (#23) | 81.8 (#26) | 42 |
-| 18 | 22. Tavern Brawler Open Hand Monk | Build doc | 47.2 (#17) | 66.2 (#11) | 66.1 (#46) | 42 |
-| 19 | Throwzerker (Giant, Tavern Brawler) | Preset | 48.9 (#14) | 60.6 (#16) | 68.1 (#42) | 42 |
-| 20 | Paladin (Smite) | Preset | 46.3 (#18) | 58.0 (#20) | 78.2 (#32) | 41 |
-| 21 | 4. Deathreaper | Build doc | 38.9 (#25) | 56.0 (#22) | 107.8 (#11) | 41 |
-| 22 | Gloom Stalker (Archer) | Preset | 49.2 (#13) | 56.9 (#21) | 59.0 (#56) | 40 |
-| 23 | The Waterdeep Brat (EK 11 / Hexblade 1) | Reddit (approx.) | 25.9 (#57) | 74.2 (#7) | 113.7 (#10) | 39 |
-| 24 | Battle Master: Glaive (Polearm Master, GWM, Sentinel) | Preset | 38.1 (#26) | 62.4 (#14) | 83.5 (#24) | 39 |
-| 25 | 11. Ultimate Dark Knight | Build doc | 32.2 (#41) | 47.0 (#38) | 125.4 (#6) | 38 |
-| 26 | Sorlock (Warlock 2 / Sorcerer) | Preset | 32.8 (#36) | 59.7 (#18) | 89.2 (#21) | 37 |
-| 27 | Drunken Master Monk (Patch 8) | Preset | 44.4 (#20) | 52.0 (#27) | 56.0 (#58) | 37 |
-| 28 | Drunken Master Thief (Drunken Master 8 / Thief 4) | Reddit (approx.) | 44.4 (#21) | 52.0 (#28) | 55.2 (#61) | 37 |
-| 29 | Shadow Blade Fiend Warlock (Warlock 9 / BM 3) | Reddit (approx.) | 43.9 (#22) | 42.0 (#45) | 63.9 (#49) | 35 |
-| 30 | 23. Eldritch Blast Sorlock | Build doc | 32.8 (#37) | 59.7 (#19) | 74.9 (#35) | 35 |
-| 31 | Death Cleric: Spirit Guardians + Spiritual Weapon | Preset | 36.8 (#29) | 52.7 (#26) | 71.6 (#37) | 35 |
-| 32 | Padlock: Halberd of Vigilance (GWF, Polearm Master) | Preset | 26.2 (#56) | 54.5 (#24) | 103.0 (#14) | 34 |
-| 33 | Arcane Archer Fighter (Patch 8) | Preset | 35.8 (#31) | 49.8 (#33) | 67.2 (#43) | 34 |
-| 34 | Padlock: Greatsword (GWF, GWM) | Preset | 29.7 (#45) | 47.1 (#37) | 95.7 (#17) | 33 |
-| 35 | 18. The 11/1 Fire Sorlock | Build doc | 28.4 (#47) | 48.4 (#34) | 96.5 (#16) | 33 |
-| 36 | Monk (Open Hand) | Preset | 41.0 (#23) | 34.2 (#62) | 59.2 (#55) | 32 |
-| 37 | Tempest Monk (Open Hand 6 / Tempest Cleric 6) | Reddit (approx.) | 30.4 (#44) | 50.2 (#32) | 68.5 (#40) | 31 |
-| 38 | Bhaalist Hexblade Battle Master (BM 11 / Hexblade 1) | Reddit (approx.) | 25.4 (#59) | 51.2 (#29) | 85.8 (#22) | 31 |
-| 39 | Filthy Harold Hunter (Hunter 11 / War Cleric 1) | Reddit (approx.) | 40.2 (#24) | 42.2 (#43) | 42.4 (#73) | 31 |
-| 40 | Fighter 9 / Swashbuckler 3: Glaive (Polearm Master, GWM) | Preset | 38.1 (#28) | 36.1 (#56) | 57.9 (#57) | 31 |
-| 41 | Swashbuckler Rogue (Patch 8) | Preset | 36.6 (#30) | 38.6 (#52) | 54.5 (#62) | 30 |
-| 42 | Hexblade Warlock (Patch 8) | Preset | 31.4 (#42) | 42.0 (#44) | 66.8 (#44) | 30 |
-| 43 | Circle of Stars Druid (Patch 8) | Preset | 34.5 (#34) | 39.9 (#48) | 52.5 (#64) | 29 |
-| 44 | Sorcadin: Shadow Blade + shield | Preset | 27.1 (#52) | 47.5 (#36) | 66.4 (#45) | 29 |
-| 45 | Light Cleric: Spirit Guardians + Spiritual Weapon | Preset | 27.2 (#51) | 47.9 (#35) | 65.0 (#47) | 29 |
-| 46 | Sorcadin: Greatsword (GWF, GWM) | Preset | 32.2 (#40) | 36.5 (#54) | 65.0 (#48) | 29 |
-| 47 | Evocation Wizard (Fireball, then Fire Bolt) | Preset | 28.5 (#46) | 35.7 (#57) | 81.2 (#28) | 29 |
-| 48 | Padlock: Glaive (GWF, Polearm Master) | Preset | 26.2 (#55) | 42.6 (#42) | 77.0 (#33) | 29 |
-| 49 | Radiant Protector (Crown Paladin 12) | Reddit (approx.) | 32.7 (#38) | 32.8 (#64) | 69.3 (#38) | 29 |
-| 50 | Sorcadin: Halberd of Vigilance (GWF, Polearm Master) | Preset | 27.9 (#50) | 43.5 (#39) | 68.2 (#41) | 29 |
-| 51 | 14. Death Cleric Necromancer | Build doc | 25.0 (#60) | 43.0 (#41) | 75.0 (#34) | 28 |
-| 52 | Thief Monoclass (Thief 12) | Reddit (approx.) | 33.2 (#35) | 36.3 (#55) | 54.4 (#63) | 28 |
-| 53 | 13. Jedi Consular | Build doc | 35.2 (#33) | 39.2 (#51) | 40.3 (#74) | 28 |
-| 54 | Astarion (Assassin, dual wield) | Preset | 31.1 (#43) | 40.5 (#47) | 49.4 (#68) | 28 |
-| 55 | 28. Darkness Dirty Trickster | Build doc | 32.3 (#39) | 26.4 (#72) | 63.3 (#50) | 27 |
-| 56 | Booming Smite Assassin (Oathbreaker 5 / Assassin 3 / Sorcerer 4) | Reddit (approx.) | 24.2 (#62) | 43.2 (#40) | 63.3 (#51) | 27 |
-| 57 | 9. Hexblade Sorlock | Build doc | 23.4 (#64) | 33.7 (#63) | 83.2 (#25) | 27 |
-| 58 | 27. Improved Divine Smite Hex-Crown Paladin | Build doc | 23.4 (#63) | 39.4 (#49) | 61.7 (#52) | 25 |
-| 59 | 31. Camp Transmutation Alchemist & Stone Buffer | Build doc | 26.8 (#54) | 30.6 (#67) | 61.2 (#53) | 25 |
-| 60 | 12. Unstoppable Death Monk | Build doc | 24.6 (#61) | 38.2 (#53) | 52.4 (#65) | 25 |
-| 61 | Sorcadin: Glaive (GWF, Polearm Master) | Preset | 27.9 (#49) | 32.3 (#66) | 49.8 (#67) | 25 |
-| 62 | Gale (Evoker) | Preset | 20.0 (#68) | 35.4 (#59) | 73.9 (#36) | 24 |
-| 63 | 29. Camp Cleric Party Buffer | Build doc | 21.2 (#67) | 39.3 (#50) | 55.6 (#60) | 24 |
-| 64 | Swarmkeeper Ranger (Patch 8) | Preset | 28.1 (#48) | 32.7 (#65) | 35.0 (#77) | 23 |
-| 65 | Warlock (Eldritch Blast) | Preset | 26.9 (#53) | 28.2 (#70) | 43.9 (#70) | 23 |
-| 66 | 21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer | Build doc | 21.8 (#66) | 35.6 (#58) | 50.0 (#66) | 23 |
-| 67 | 7. Patch 8 Hexadin / Lockadin | Build doc | 18.8 (#70) | 34.7 (#60) | 60.9 (#54) | 22 |
-| 68 | 30. Camp Land Druid Buffer | Build doc | 25.5 (#58) | 29.4 (#68) | 37.8 (#76) | 22 |
-| 69 | 15. Perfect Celestial Monk | Build doc | 11.6 (#78) | 29.3 (#69) | 91.3 (#20) | 21 |
-| 70 | Fighter 8 / Swashbuckler 4: The Dancing Breeze (Dexterity, Polearm Master) | Preset | 17.1 (#72) | 15.4 (#79) | 91.5 (#19) | 21 |
-| 71 | 10. Pure 12 Bladesinging Wizard & 10 Bladesinger / 2 Stars Druid | Build doc | 19.5 (#69) | 34.5 (#61) | 45.5 (#69) | 21 |
-| 72 | 8. Shadow Sorcadin | Build doc | 23.3 (#65) | 27.3 (#71) | 38.4 (#75) | 20 |
-| 73 | 24. Circle of the Stars / Light Cleric RadOrb Tank | Build doc | 10.9 (#79) | 41.8 (#46) | 55.7 (#59) | 20 |
-| 74 | Fighter 6 / Swashbuckler 6: The Dancing Breeze (Dexterity, Polearm Master, Sentinel) | Preset | 17.1 (#71) | 15.4 (#78) | 79.8 (#30) | 20 |
-| 75 | 6. Tempest Bladesinger | Build doc | 13.7 (#74) | 16.3 (#77) | 68.7 (#39) | 17 |
-| 76 | 19. The 10/2 Smite Swords Bard — SSB | Build doc | 11.8 (#77) | 26.4 (#73) | 43.7 (#72) | 16 |
-| 77 | 17. Skald Dual-Wielding Bard | Build doc | 13.4 (#76) | 20.1 (#75) | 43.7 (#71) | 15 |
-| 78 | Storm Bard (Storm Sorcerer 6 / Swords Bard 6) | Reddit (approx.) | 15.1 (#73) | 19.8 (#76) | 23.8 (#78) | 13 |
-| 79 | Bladesinger Wizard (Patch 8) | Preset | 13.4 (#75) | 20.1 (#74) | 22.1 (#79) | 13 |
+| 1 | 1. The Godblade | Build doc | 73.7 (#2) | 289.2 (#1) | 522.7 (#2) | 99 |
+| 2 | 32. Metamagic Godblade | Build doc | 73.7 (#3) | 254.9 (#2) | 530.3 (#1) | 95 |
+| 3 | 2. Nuclear Pure Hexblade Warlock | Build doc | 64.8 (#4) | 152.0 (#3) | 332.2 (#3) | 67 |
+| 4 | 25. Action Surge Bladesinger Smiter | Build doc | 58.9 (#7) | 109.7 (#4) | 185.0 (#5) | 50 |
+| 5 | 26. Pure Two-Handed GWM Hexblade | Build doc | 75.2 (#1) | 63.9 (#14) | 84.2 (#23) | 46 |
+| 6 | 20. Shadow Blade Eldritch Knight | Build doc | 35.3 (#32) | 102.8 (#5) | 283.6 (#4) | 45 |
+| 7 | Battle Master: Halberd of Vigilance (GWM, Savage Attacker, no reaction feats) | Preset | 56.8 (#8) | 84.4 (#7) | 119.0 (#8) | 42 |
+| 8 | Karlach (Berserker) | Preset | 61.9 (#5) | 73.7 (#9) | 80.5 (#29) | 41 |
+| 9 | Throwing Berserker GWM (Berserker 12) | Reddit (approx.) | 59.2 (#6) | 65.2 (#13) | 81.6 (#27) | 39 |
+| 10 | Path of Giants Barbarian (Patch 8) | Preset | 56.2 (#9) | 70.5 (#10) | 78.5 (#31) | 38 |
+| 11 | Lae'zel (Champion, GWM) | Preset | 50.5 (#11) | 70.1 (#11) | 98.8 (#16) | 37 |
+| 12 | 3. Hexwing Phantom | Build doc | 50.1 (#12) | 60.8 (#16) | 107.2 (#12) | 36 |
+| 13 | 5. Arcane Deadeye | Build doc | 52.2 (#10) | 50.4 (#32) | 106.5 (#13) | 36 |
+| 14 | Fire Marshal (Oathbreaker 7 / Fiend 5) | Reddit (approx.) | 48.3 (#16) | 50.9 (#31) | 114.7 (#9) | 34 |
+| 15 | Battle Master: Halberd of Vigilance (Polearm Master, GWM, Sentinel) | Preset | 38.1 (#27) | 87.0 (#6) | 119.2 (#7) | 34 |
+| 16 | 16. Karlach, God of Thunder | Build doc | 48.9 (#15) | 55.1 (#24) | 81.8 (#26) | 33 |
+| 17 | Throwzerker (Giant, Tavern Brawler) | Preset | 48.9 (#14) | 60.6 (#17) | 68.1 (#42) | 33 |
+| 18 | 22. Tavern Brawler Open Hand Monk | Build doc | 47.2 (#17) | 66.2 (#12) | 66.1 (#46) | 33 |
+| 19 | Padlock: Shadow Blade + shield | Preset | 44.8 (#19) | 60.3 (#18) | 92.7 (#18) | 33 |
+| 20 | Paladin (Smite) | Preset | 46.3 (#18) | 58.0 (#21) | 78.2 (#32) | 32 |
+| 21 | Gloom Stalker (Archer) | Preset | 49.2 (#13) | 56.9 (#22) | 59.0 (#56) | 32 |
+| 22 | 4. Deathreaper | Build doc | 38.9 (#25) | 56.0 (#23) | 107.8 (#11) | 30 |
+| 23 | Battle Master: Glaive (Polearm Master, GWM, Sentinel) | Preset | 38.1 (#26) | 62.4 (#15) | 83.5 (#24) | 29 |
+| 24 | Drunken Master Monk (Patch 8) | Preset | 44.4 (#20) | 52.0 (#27) | 56.0 (#58) | 29 |
+| 25 | Drunken Master Thief (Drunken Master 8 / Thief 4) | Reddit (approx.) | 44.4 (#21) | 52.0 (#28) | 55.2 (#61) | 29 |
+| 26 | Shadow Blade Fiend Warlock (Warlock 9 / BM 3) | Reddit (approx.) | 43.9 (#22) | 42.0 (#45) | 63.9 (#49) | 28 |
+| 27 | 11. Ultimate Dark Knight | Build doc | 32.2 (#41) | 47.0 (#38) | 125.4 (#6) | 28 |
+| 28 | The Waterdeep Brat (EK 11 / Hexblade 1) | Reddit (approx.) | 25.9 (#57) | 74.2 (#8) | 113.7 (#10) | 27 |
+| 29 | Sorlock (Warlock 2 / Sorcerer) | Preset | 32.8 (#36) | 59.7 (#19) | 89.2 (#21) | 27 |
+| 30 | Death Cleric: Spirit Guardians + Spiritual Weapon | Preset | 36.8 (#29) | 52.7 (#26) | 71.6 (#37) | 27 |
+| 31 | 23. Eldritch Blast Sorlock | Build doc | 32.8 (#37) | 59.7 (#20) | 74.9 (#35) | 26 |
+| 32 | Monk (Open Hand) | Preset | 41.0 (#23) | 34.2 (#62) | 59.2 (#55) | 26 |
+| 33 | Arcane Archer Fighter (Patch 8) | Preset | 35.8 (#31) | 49.8 (#34) | 67.2 (#43) | 26 |
+| 34 | 18. The 11/1 Fire Sorlock | Build doc | 30.0 (#45) | 51.2 (#29) | 100.9 (#15) | 26 |
+| 35 | Filthy Harold Hunter (Hunter 11 / War Cleric 1) | Reddit (approx.) | 40.2 (#24) | 42.2 (#43) | 42.4 (#73) | 25 |
+| 36 | Fighter 9 / Swashbuckler 3: Glaive (Polearm Master, GWM) | Preset | 38.1 (#28) | 36.1 (#56) | 57.9 (#57) | 25 |
+| 37 | Padlock: Greatsword (GWF, GWM) | Preset | 29.7 (#46) | 47.1 (#37) | 95.7 (#17) | 25 |
+| 38 | Padlock: Halberd of Vigilance (GWF, Polearm Master) | Preset | 26.2 (#56) | 54.5 (#25) | 103.0 (#14) | 24 |
+| 39 | Swashbuckler Rogue (Patch 8) | Preset | 36.6 (#30) | 38.6 (#52) | 54.5 (#62) | 24 |
+| 40 | Tempest Monk (Open Hand 6 / Tempest Cleric 6) | Reddit (approx.) | 30.4 (#44) | 50.2 (#33) | 68.5 (#40) | 24 |
+| 41 | Circle of Stars Druid (Patch 8) | Preset | 34.5 (#34) | 39.9 (#48) | 52.5 (#64) | 23 |
+| 42 | Hexblade Warlock (Patch 8) | Preset | 31.4 (#42) | 42.0 (#44) | 66.8 (#44) | 23 |
+| 43 | 13. Jedi Consular | Build doc | 35.2 (#33) | 39.2 (#51) | 40.3 (#74) | 23 |
+| 44 | Radiant Protector (Crown Paladin 12) | Reddit (approx.) | 32.7 (#38) | 32.8 (#64) | 69.3 (#38) | 23 |
+| 45 | Sorcadin: Greatsword (GWF, GWM) | Preset | 32.2 (#40) | 36.5 (#54) | 65.0 (#48) | 23 |
+| 46 | Bhaalist Hexblade Battle Master (BM 11 / Hexblade 1) | Reddit (approx.) | 25.4 (#59) | 51.2 (#30) | 85.8 (#22) | 23 |
+| 47 | Thief Monoclass (Thief 12) | Reddit (approx.) | 33.2 (#35) | 36.3 (#55) | 54.4 (#63) | 22 |
+| 48 | Evocation Wizard (Fireball, then Fire Bolt) | Preset | 28.5 (#47) | 35.7 (#57) | 81.2 (#28) | 22 |
+| 49 | Light Cleric: Spirit Guardians + Spiritual Weapon | Preset | 27.2 (#51) | 47.9 (#35) | 65.0 (#47) | 22 |
+| 50 | Sorcadin: Halberd of Vigilance (GWF, Polearm Master) | Preset | 27.9 (#50) | 43.5 (#39) | 68.2 (#41) | 22 |
+| 51 | Sorcadin: Shadow Blade + shield | Preset | 27.1 (#52) | 47.5 (#36) | 66.4 (#45) | 22 |
+| 52 | Astarion (Assassin, dual wield) | Preset | 31.1 (#43) | 40.5 (#47) | 49.4 (#68) | 22 |
+| 53 | Padlock: Glaive (GWF, Polearm Master) | Preset | 26.2 (#55) | 42.6 (#42) | 77.0 (#33) | 21 |
+| 54 | 28. Darkness Dirty Trickster | Build doc | 32.3 (#39) | 26.4 (#72) | 63.3 (#50) | 21 |
+| 55 | 14. Death Cleric Necromancer | Build doc | 25.0 (#60) | 43.0 (#41) | 75.0 (#34) | 21 |
+| 56 | Booming Smite Assassin (Oathbreaker 5 / Assassin 3 / Sorcerer 4) | Reddit (approx.) | 24.2 (#62) | 43.2 (#40) | 63.3 (#51) | 20 |
+| 57 | 9. Hexblade Sorlock | Build doc | 23.4 (#64) | 33.7 (#63) | 83.2 (#25) | 19 |
+| 58 | 31. Camp Transmutation Alchemist & Stone Buffer | Build doc | 26.8 (#54) | 30.6 (#67) | 61.2 (#53) | 19 |
+| 59 | Sorcadin: Glaive (GWF, Polearm Master) | Preset | 27.9 (#49) | 32.3 (#66) | 49.8 (#67) | 19 |
+| 60 | 27. Improved Divine Smite Hex-Crown Paladin | Build doc | 23.4 (#63) | 39.4 (#49) | 61.7 (#52) | 19 |
+| 61 | 12. Unstoppable Death Monk | Build doc | 24.6 (#61) | 38.2 (#53) | 52.4 (#65) | 19 |
+| 62 | Swarmkeeper Ranger (Patch 8) | Preset | 28.1 (#48) | 32.7 (#65) | 35.0 (#77) | 18 |
+| 63 | Warlock (Eldritch Blast) | Preset | 26.9 (#53) | 28.2 (#70) | 43.9 (#70) | 18 |
+| 64 | Gale (Evoker) | Preset | 20.0 (#68) | 35.4 (#59) | 73.9 (#36) | 18 |
+| 65 | 29. Camp Cleric Party Buffer | Build doc | 21.2 (#67) | 39.3 (#50) | 55.6 (#60) | 17 |
+| 66 | 30. Camp Land Druid Buffer | Build doc | 25.5 (#58) | 29.4 (#68) | 37.8 (#76) | 17 |
+| 67 | 21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer | Build doc | 21.8 (#66) | 35.6 (#58) | 50.0 (#66) | 17 |
+| 68 | 7. Patch 8 Hexadin / Lockadin | Build doc | 18.8 (#70) | 34.7 (#60) | 60.9 (#54) | 16 |
+| 69 | 8. Shadow Sorcadin | Build doc | 23.3 (#65) | 27.3 (#71) | 38.4 (#75) | 16 |
+| 70 | 10. Pure 12 Bladesinging Wizard & 10 Bladesinger / 2 Stars Druid | Build doc | 19.5 (#69) | 34.5 (#61) | 45.5 (#69) | 16 |
+| 71 | Fighter 8 / Swashbuckler 4: The Dancing Breeze (Dexterity, Polearm Master) | Preset | 17.1 (#72) | 15.4 (#79) | 91.5 (#19) | 15 |
+| 72 | Fighter 6 / Swashbuckler 6: The Dancing Breeze (Dexterity, Polearm Master, Sentinel) | Preset | 17.1 (#71) | 15.4 (#78) | 79.8 (#30) | 14 |
+| 73 | 15. Perfect Celestial Monk | Build doc | 11.6 (#78) | 29.3 (#69) | 91.3 (#20) | 14 |
+| 74 | 24. Circle of the Stars / Light Cleric RadOrb Tank | Build doc | 10.9 (#79) | 41.8 (#46) | 55.7 (#59) | 13 |
+| 75 | 6. Tempest Bladesinger | Build doc | 13.7 (#74) | 16.3 (#77) | 68.7 (#39) | 12 |
+| 76 | 19. The 10/2 Smite Swords Bard — SSB | Build doc | 11.8 (#77) | 26.4 (#73) | 43.7 (#72) | 11 |
+| 77 | 17. Skald Dual-Wielding Bard | Build doc | 13.4 (#76) | 20.1 (#75) | 43.7 (#71) | 11 |
+| 78 | Storm Bard (Storm Sorcerer 6 / Swords Bard 6) | Reddit (approx.) | 15.1 (#73) | 19.8 (#76) | 23.8 (#78) | 10 |
+| 79 | Bladesinger Wizard (Patch 8) | Preset | 13.4 (#75) | 20.1 (#74) | 22.1 (#79) | 10 |
 
 ## Gear variants
 
-Each build with gear found by search for every act (weapons stay as planned): max damage (Reliable buffs, 1 enemy), max armour class, and the best overall score (docs/scoring.md). Damage is Reliable buffs against 1 enemy.
+Each build with gear found by search for every act (weapons stay as planned): max damage (Typical party, 1 enemy), max armour class, and the best overall score (docs/scoring.md). Damage is Typical party against 1 enemy.
 
 | Build | Gear | Damage 1 / 2 / 3 | AC 1 / 2 / 3 | Score 1 / 2 / 3 | Items that change |
 |---|---|---|---|---|---|
-| 1. The Godblade | Planned gear | 73.7 / 161.3 / 221.1 | 25 / 24 / 27 | 64 / 68 / 78 | - |
-| 1. The Godblade | Max damage gear | 77.2 / 170.1 / 221.1 | 25 / 24 / 27 | 66 / 68 / 78 | Act 1: Strange Conduit Ring; Act 2: Strange Conduit Ring |
-| 1. The Godblade | Max AC gear | 67.8 / 151.8 / 204.2 | 26 / 25 / 28 | 62 / 68 / 78 | Act 1: Ring of Protection; Act 2: Ring of Protection; Act 3: Ring of Protection |
-| 1. The Godblade | Best overall score gear | 73.7 / 161.3 / 221.1 | 25 / 24 / 27 | 64 / 68 / 78 | - |
+| 1. The Godblade | Planned gear | 73.7 / 289.2 / 381.5 | 25 / 24 / 27 | 64 / 68 / 80 | - |
+| 1. The Godblade | Max damage gear | 77.2 / 316.4 / 381.5 | 25 / 24 / 27 | 66 / 68 / 80 | Act 1: Strange Conduit Ring; Act 2: Strange Conduit Ring |
+| 1. The Godblade | Max AC gear | 67.8 / 279.7 / 347.7 | 26 / 25 / 28 | 62 / 68 / 80 | Act 1: Ring of Protection; Act 2: Ring of Protection; Act 3: Ring of Protection |
+| 1. The Godblade | Best overall score gear | 73.7 / 289.2 / 381.5 | 25 / 24 / 27 | 64 / 68 / 80 | - |
 | 10. Pure 12 Bladesinging Wizard & 10 Bladesinger / 2 Stars Druid | Planned gear | 19.5 / 34.5 / 45.5 | 16 / 16 / 17 | 24 / 25 / 28 | - |
 | 10. Pure 12 Bladesinging Wizard & 10 Bladesinger / 2 Stars Druid | Max damage gear | 25.1 / 46.8 / 61.7 | 17 / 18 / 19 | 28 / 32 / 35 | Act 1: Gloves of Dexterity, Caustic Band; Act 2: Gloves of Dexterity, Caustic Band, The Graceful Cloth; Act 3: Gloves of Dexterity, Caustic Band, The Graceful Cloth, Mask of Soul Perception, Cloak of the Weave |
 | 10. Pure 12 Bladesinging Wizard & 10 Bladesinger / 2 Stars Druid | Max AC gear | 24.8 / 43.0 / 54.4 | 19 / 21 / 25 | 31 / 36 / 47 | Act 1: The Graceful Cloth, Wondrous Gloves, Ring of Protection, Caustic Band; Act 2: The Graceful Cloth, Wondrous Gloves, Ring of Protection, Caustic Band, Cloak of Protection, Evasive Shoes; Act 3: Studded Leather Armour +2, Wondrous Gloves, Ring of Protection, Caustic Band, Cloak of Protection, Evasive Shoes, Mask of Soul Perception |
@@ -398,14 +398,14 @@ Each build with gear found by search for every act (weapons stay as planned): ma
 | 19. The 10/2 Smite Swords Bard — SSB | Max damage gear | 15.1 / 34.1 / 52.4 | 15 / 16 / 20 | 29 / 36 / 43 | Act 1: The Graceful Cloth, Caustic Band; Act 2: Dark Justiciar Gauntlets (Rare), The Graceful Cloth, Caustic Band; Act 3: Dark Justiciar Gauntlets (Rare), Risky Ring |
 | 19. The 10/2 Smite Swords Bard — SSB | Max AC gear | 13.6 / 26.4 / 43.7 | 18 / 21 / 25 | 32 / 42 / 50 | Act 1: Padded Armour +2, Ring of Protection, Caustic Band; Act 2: Padded Armour +2, Ring of Protection, Evasive Shoes; Act 3: Ring of Protection, Shield (Hope) |
 | 19. The 10/2 Smite Swords Bard — SSB | Best overall score gear | 11.8 / 26.4 / 43.7 | 18 / 20 / 24 | 32 / 40 / 51 | Act 1: Padded Armour +2, Ring of Protection, The Whispering Promise; Act 2: Padded Armour +2, The Whispering Promise, Evasive Shoes; Act 3: The Whispering Promise, Shield (Hope) |
-| 2. Nuclear Pure Hexblade Warlock | Planned gear | 64.8 / 85.4 / 189.9 | 20 / 21 / 22 | 58 / 54 / 63 | - |
-| 2. Nuclear Pure Hexblade Warlock | Max damage gear | 73.7 / 94.1 / 189.9 | 20 / 21 / 22 | 63 / 56 / 63 | Act 1: Ring of Arcane Synergy; Act 2: Ring of Arcane Synergy |
-| 2. Nuclear Pure Hexblade Warlock | Max AC gear | 58.9 / 79.7 / 172.9 | 21 / 22 / 23 | 59 / 56 / 63 | Act 1: Ring of Protection; Act 2: Ring of Protection; Act 3: Ring of Protection |
-| 2. Nuclear Pure Hexblade Warlock | Best overall score gear | 73.7 / 79.7 / 161.4 | 20 / 21 / 23 | 63 / 60 / 70 | Act 1: Ring of Arcane Synergy; Act 2: Risky Ring; Act 3: Risky Ring, Ring of Protection |
-| 20. Shadow Blade Eldritch Knight | Planned gear | 35.3 / 53.6 / 147.0 | 13 / 13 / 20 | 27 / 26 / 47 | - |
-| 20. Shadow Blade Eldritch Knight | Max damage gear | 49.2 / 74.7 / 147.0 | 14 / 15 / 20 | 36 / 36 / 47 | Act 1: Gloves of Dexterity, Warped Headband of Intellect; Act 2: Gloves of Dexterity, Warped Headband of Intellect, The Graceful Cloth |
-| 20. Shadow Blade Eldritch Knight | Max AC gear | 36.1 / 54.3 / 133.3 | 22 / 23 / 21 | 43 / 41 / 47 | Act 1: Ring of Protection, Adamantine Scale Mail, Wondrous Gloves, Warped Headband of Intellect, Absolute's Warboard; Act 2: Ring of Protection, Adamantine Scale Mail, Wondrous Gloves, Warped Headband of Intellect, Absolute's Warboard, Cloak of Protection; Act 3: Ring of Protection |
-| 20. Shadow Blade Eldritch Knight | Best overall score gear | 49.2 / 60.8 / 133.3 | 20 / 21 / 20 | 47 / 50 / 52 | Act 1: Adamantine Scale Mail, Gloves of Dexterity, Warped Headband of Intellect, Absolute's Warboard; Act 2: Risky Ring, Adamantine Scale Mail, Gloves of Dexterity, Warped Headband of Intellect, Absolute's Warboard, Cloak of Protection; Act 3: Risky Ring |
+| 2. Nuclear Pure Hexblade Warlock | Planned gear | 64.8 / 152.0 / 332.2 | 20 / 21 / 22 | 58 / 66 / 67 | - |
+| 2. Nuclear Pure Hexblade Warlock | Max damage gear | 73.7 / 170.3 / 332.2 | 20 / 21 / 22 | 63 / 66 / 67 | Act 1: Ring of Arcane Synergy; Act 2: Ring of Arcane Synergy |
+| 2. Nuclear Pure Hexblade Warlock | Max AC gear | 58.9 / 146.2 / 298.1 | 21 / 22 / 23 | 59 / 69 / 70 | Act 1: Ring of Protection; Act 2: Ring of Protection; Act 3: Ring of Protection |
+| 2. Nuclear Pure Hexblade Warlock | Best overall score gear | 73.7 / 146.2 / 298.1 | 20 / 22 / 23 | 63 / 69 / 70 | Act 1: Ring of Arcane Synergy; Act 2: Ring of Protection; Act 3: Ring of Protection |
+| 20. Shadow Blade Eldritch Knight | Planned gear | 35.3 / 102.8 / 283.6 | 13 / 13 / 20 | 27 / 38 / 56 | - |
+| 20. Shadow Blade Eldritch Knight | Max damage gear | 49.2 / 144.5 / 283.6 | 14 / 15 / 20 | 36 / 50 / 56 | Act 1: Gloves of Dexterity, Warped Headband of Intellect; Act 2: Gloves of Dexterity, Warped Headband of Intellect, The Graceful Cloth |
+| 20. Shadow Blade Eldritch Knight | Max AC gear | 36.1 / 104.2 / 256.1 | 22 / 23 / 21 | 43 / 53 / 59 | Act 1: Ring of Protection, Adamantine Scale Mail, Wondrous Gloves, Warped Headband of Intellect, Absolute's Warboard; Act 2: Ring of Protection, Adamantine Scale Mail, Wondrous Gloves, Warped Headband of Intellect, Absolute's Warboard, Cloak of Protection; Act 3: Ring of Protection |
+| 20. Shadow Blade Eldritch Knight | Best overall score gear | 49.2 / 135.1 / 256.1 | 20 / 21 / 21 | 47 / 63 / 59 | Act 1: Adamantine Scale Mail, Gloves of Dexterity, Warped Headband of Intellect, Absolute's Warboard; Act 2: Adamantine Scale Mail, Gloves of Dexterity, Warped Headband of Intellect, Absolute's Warboard, Cloak of Protection; Act 3: Ring of Protection |
 | 21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer | Planned gear | 21.8 / 35.6 / 50.0 | 14 / 14 / 15 | 22 / 26 / 25 | - |
 | 21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer | Max damage gear | 33.5 / 48.1 / 69.1 | 15 / 15 / 15 | 29 / 32 / 29 | Act 1: The Graceful Cloth, Gloves of Archery, Caustic Band; Act 2: The Graceful Cloth, Gloves of Archery, Caustic Band, Marksmanship Hat; Act 3: The Graceful Cloth, Helldusk Gloves, Caustic Band, Marksmanship Hat |
 | 21. 5/4/3 Gloom Stalker / Assassin / Arcane Archer | Max AC gear | 26.3 / 40.7 / 55.9 | 20 / 22 / 22 | 37 / 43 / 40 | Act 1: Adamantine Scale Mail, Wondrous Gloves, Ring of Protection, Caustic Band; Act 2: Adamantine Scale Mail, Wondrous Gloves, Ring of Protection, Caustic Band, Marksmanship Hat, Cloak of Protection, Evasive Shoes; Act 3: Adamantine Scale Mail, Wondrous Gloves, Ring of Protection, Caustic Band, Marksmanship Hat, Cloak of Protection, Evasive Shoes |
@@ -454,10 +454,10 @@ Each build with gear found by search for every act (weapons stay as planned): ma
 | 31. Camp Transmutation Alchemist & Stone Buffer | Max damage gear | 10.1 / 11.7 / 24.2 | 14 / 16 / 18 | 17 / 25 / 29 | Act 1: Daredevil Gloves; Act 2: Risky Ring, Ketheric's Shield; Act 3: Risky Ring, Ketheric's Shield, Robe of the Weave, Hood of the Weave, Cloak of the Weave |
 | 31. Camp Transmutation Alchemist & Stone Buffer | Max AC gear | 10.1 / 8.9 / 20.2 | 19 / 21 / 21 | 21 / 29 / 30 | Act 1: Infernal Robe, Gloves of Dexterity, Ring of Protection; Act 2: Infernal Robe, Ring of Protection, Cloak of Protection, Evasive Shoes, Iron-Banded Shield +1; Act 3: Infernal Robe, Ring of Protection, Cloak of Protection, Evasive Shoes, Iron-Banded Shield +1, Hood of the Weave |
 | 31. Camp Transmutation Alchemist & Stone Buffer | Best overall score gear | 10.1 / 8.9 / 20.2 | 19 / 21 / 21 | 21 / 29 / 30 | Act 1: Infernal Robe, Gloves of Dexterity, Ring of Protection; Act 2: Infernal Robe, Ring of Protection, Cloak of Protection, Evasive Shoes, Iron-Banded Shield +1; Act 3: Infernal Robe, Ring of Protection, Cloak of Protection, Evasive Shoes, Iron-Banded Shield +1, Hood of the Weave |
-| 32. Metamagic Godblade | Planned gear | 73.7 / 148.4 / 225.7 | 25 / 24 / 26 | 64 / 69 / 78 | - |
-| 32. Metamagic Godblade | Max damage gear | 77.2 / 153.7 / 225.7 | 25 / 24 / 26 | 66 / 69 / 78 | Act 1: Strange Conduit Ring; Act 2: Strange Conduit Ring |
-| 32. Metamagic Godblade | Max AC gear | 67.8 / 138.8 / 208.8 | 26 / 25 / 27 | 62 / 69 / 78 | Act 1: Ring of Protection; Act 2: Ring of Protection; Act 3: Ring of Protection |
-| 32. Metamagic Godblade | Best overall score gear | 73.7 / 148.4 / 225.7 | 25 / 24 / 26 | 64 / 69 / 78 | - |
+| 32. Metamagic Godblade | Planned gear | 73.7 / 254.9 / 389.1 | 25 / 24 / 26 | 64 / 69 / 80 | - |
+| 32. Metamagic Godblade | Max damage gear | 77.2 / 275.1 / 389.1 | 25 / 24 / 26 | 66 / 69 / 80 | Act 1: Strange Conduit Ring; Act 2: Strange Conduit Ring |
+| 32. Metamagic Godblade | Max AC gear | 67.8 / 245.3 / 355.3 | 26 / 25 / 27 | 62 / 69 / 80 | Act 1: Ring of Protection; Act 2: Ring of Protection; Act 3: Ring of Protection |
+| 32. Metamagic Godblade | Best overall score gear | 73.7 / 254.9 / 389.1 | 25 / 24 / 26 | 64 / 69 / 80 | - |
 | 4. Deathreaper | Planned gear | 20.8 / 28.4 / 56.2 | 17 / 19 / 21 | 45 / 44 / 52 | - |
 | 4. Deathreaper | Max damage gear | 22.2 / 32.8 / 60.0 | 17 / 19 / 21 | 45 / 46 / 53 | Act 1: Caustic Band; Act 2: Risky Ring; Act 3: Risky Ring |
 | 4. Deathreaper | Max AC gear | 20.8 / 28.4 / 56.2 | 19 / 20 / 22 | 49 / 46 / 55 | Act 1: Absolute's Warboard; Act 2: Ring of Protection; Act 3: Ring of Protection |

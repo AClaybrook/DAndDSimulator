@@ -26,20 +26,20 @@ REFERENCE_ENEMIES = {
 REFERENCE_ATTACK = {"1": 5, "2": 6, "3": 7}
 SCENARIOS = {
     "plain": "No buffs",
-    "advantage": "Advantage",
+    "advantage": "Always advantage",
     "bless": "Bless",
     "bless_advantage": "Bless + advantage",
-    "reliable": "Reliable buffs",
-    "nova": "Max nova (round 1)",
-    "best": "Best case (everything)",
-    "planned": "As planned",
+    "reliable": "Typical party",
+    "nova": "Opening round, all out",
+    "best": "Everything lined up",
+    "planned": "Own buffs only",
 }
 SCENARIO_NOTES = {
     "plain": "No outside help. Self cast Hex and Divine Favour stay, Reckless Attack still gives Barbarians advantage",
     "advantage": "Everyone attacks with advantage",
     "bless": "Everyone is Blessed",
     "bless_advantage": "Everyone is Blessed and attacks with advantage",
-    "reliable": "Bless, the build's own planned buffs, and advantage only with a dependable source of it (hover the Act cells)",
+    "reliable": "Bless, the build's own planned buffs, and advantage only when it has a dependable source of its own",
     "nova": "Round 1, everything: Bless, Haste, Phalar Aluve's Sing, advantage, the target held (melee hits crit), every limited resource spent",
     "best": "A whole fight with everything: the build's own buffs plus Bless, Haste, Rapture and the Drakethroat Glaive's elemental weapon, "
             "the better of its own elixir and Bloodlust (whose extra action needs a kill, so only against 2+ enemies), advantage, the target held with every attack "
@@ -134,6 +134,12 @@ def scenario_enemy(enemy, scenario, honour=False):
         enemy.save_disadvantage = list(dict.fromkeys([*(enemy.save_disadvantage or []), "intelligence", "wisdom", "charisma"]))
     return enemy
 
+def ready_enemy(build, act, enemy=None):
+    """ An enemy (None: the act's typical one) as the build leaves it on its own every fight: a Resonance Stone it carries doubles psychic
+        damage, its Reverberation lowers saves (bg3.synergy) """
+    from bg3.synergy import party_enemy # pylint: disable=import-outside-toplevel
+    return party_enemy([build], act, enemy or reference_enemy(act))[0]
+
 def scenario_character(build, act, items=None):
     """ compile_build for a build that carries a scenario """
     changed, _, held = scenario_build(build, build.scenario, act)
@@ -147,7 +153,7 @@ def scenario_character(build, act, items=None):
     return character
 
 def damage_by_count(build, scenario, act, counts=ENEMY_COUNTS, enemy=None, rounds=ROUNDS_PER_FIGHT):
-    """ {enemies: expected damage per round} for a scenario at an act, against the act's typical enemy or another one. Best case takes the
+    """ {enemies: expected damage per round} for a scenario at an act, against the act's typical enemy as the build leaves it (ready_enemy) or another one. Best case takes the
         better of the build's own elixir and Bloodlust for each number of enemies (Bloodlust's extra action only comes against a group) """
     build = replace(build, scenario=scenario)
     if scenario == "best" and "elixir:elixir_of_bloodlust" not in build.buffs.get(str(act), []):
@@ -160,7 +166,7 @@ def damage_by_count(build, scenario, act, counts=ENEMY_COUNTS, enemy=None, round
 
 def _damage_by_count(build, act, counts, enemy, rounds):
     character = compile_build(build, act)
-    enemy = scenario_enemy(enemy or reference_enemy(act), build.scenario, build.honour)
+    enemy = scenario_enemy(enemy or ready_enemy(build, act), build.scenario, build.honour)
     return expected_damage_by_enemies(character, enemy, rounds_for(build.scenario, rounds), counts)
 
 # Area spells each class can cast in the builder (BG3 spell lists, subclass expanded lists)

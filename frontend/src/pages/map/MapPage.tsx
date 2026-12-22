@@ -1,11 +1,14 @@
 import {
-  Anchor, Badge, Center, Checkbox, Chip, Grid, Group, Loader, MultiSelect, ScrollArea, SegmentedControl, Stack, Switch, Tabs, Text,
+  Anchor, Badge, Center, Checkbox, Chip, Grid, Group, Loader, MultiSelect, ScrollArea, SegmentedControl, Select, Stack, Switch, Tabs, Text,
 } from '@mantine/core'
+import { useMediaQuery } from '@mantine/hooks'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { bg3, type MapData, type MapPoint } from '../../api'
+import { ActPicker } from '../../components/FightBar'
 import { PageHeader, Section } from '../../components/Layout'
 import { Plot, type PlotClick } from '../../components/Plot'
+import { memberLabel } from '../../format'
 import { useParty } from '../../party'
 import { useUrlState } from '../../urlState'
 import { placeLabels } from './labels'
@@ -39,9 +42,12 @@ function spotsOf(data: MapData, mapKey: string, f: Filters, search: string[], pa
 
 export function MapPage() {
   const data = useQuery({ queryKey: ['map'], queryFn: bg3.mapData, staleTime: Infinity })
-  const { party, collected, toggleCollected } = useParty()
-  const [mapKey, setMapKey] = useUrlState('region', 'wilderness')
-  const [act, setActState] = useUrlState('act', '1')
+  const { party, collected, toggleCollected, act } = useParty()
+  const narrow = useMediaQuery('(max-width: 48em)')
+  const [region, setMapKey] = useUrlState('region', 'wilderness')
+  // The act picks the regions shown, the party's gear and the items with no spot
+  const ofAct = useMemo(() => (data.data?.maps ?? []).filter((m) => String(m.act) === act), [data.data, act])
+  const mapKey = useMemo(() => (ofAct.find((m) => m.key === region) ?? ofAct[0])?.key ?? region, [ofAct, region])
   const [search, setSearch] = useState<string[]>([])
   const [selected, setSelected] = useState<string | null>(null)
   const [tab, setTab] = useState<string | null>('party')
@@ -55,12 +61,6 @@ export function MapPage() {
   const wanted = useMemo(() => new Set(shownGear.filter((g) => !collected.includes(g.key)).map((g) => g.key)), [shownGear, collected])
   const users = useMemo(() => Object.fromEntries((gear.data ?? []).map((g) => [g.key, g.users])), [gear.data])
   const set = (change: Partial<Filters>) => setFilters((f) => ({ ...f, ...change }))
-  // The act picks the regions shown, the party's gear and the items with no spot
-  const setAct = (a: string) => {
-    setActState(a)
-    setMapKey(data.data?.maps.find((m) => String(m.act) === a)?.key ?? mapKey)
-    setSelected(null)
-  }
 
   const spots = useMemo(() => (data.data ? spotsOf(data.data, mapKey, filters, search, wanted) : []), [data.data, mapKey, filters, search, wanted])
   const figure = useMemo(() => (data.data ? mapFigure(data.data, mapKey, spots, filters, search, wanted, users) : null), [data.data, mapKey, spots, filters, search, wanted, users])
@@ -71,7 +71,6 @@ export function MapPage() {
   const d = data.data
   const chosen = spots.find((s) => s.id === selected)
   const names = [...new Set(d.points.map((p) => p.name))].sort()
-  const actMaps = d.maps.filter((m) => String(m.act) === act)
   const shape = (() => { const m = d.maps.find((x) => x.key === mapKey); return m?.image && m.width && m.height ? { width: m.width, height: m.height } : null })()
   const mapName = (key: string) => { const m = d.maps.find((x) => x.key === key)!; return `${m.label} (Act ${m.act})` }
   const found = search.map((name) => ({ name, maps: [...new Set(d.points.filter((p) => p.name === name).map((p) => mapName(p.map)))] }))
@@ -83,9 +82,11 @@ export function MapPage() {
   return (
     <>
       <PageHeader title="Item map" subtitle="Where to find the notable gear and key pickups. Click a marker for its items; scroll to zoom."
-        actions={<SegmentedControl size="xs" value={act} onChange={setAct} data={d.acts.map((a) => ({ value: String(a), label: `Act ${a}` }))} />} />
-      <SegmentedControl fullWidth value={mapKey} onChange={(k) => { setMapKey(k); setSelected(null) }} mb="md"
-        data={actMaps.map((m) => ({ value: m.key, label: <Group gap={6} justify="center" wrap="nowrap"><span>{m.label}</span><Badge size="xs" variant="light">{counts[m.key]}</Badge></Group> }))} />
+        actions={<ActPicker />} />
+      {narrow
+        ? <Select value={mapKey} onChange={(k) => { if (k) { setMapKey(k); setSelected(null) } }} allowDeselect={false} mb="md" aria-label="Area" data={ofAct.map((m) => ({ value: m.key, label: `${m.label} (${counts[m.key] ?? 0})` }))} />
+        : <SegmentedControl fullWidth value={mapKey} onChange={(k) => { setMapKey(k); setSelected(null) }} mb="md"
+        data={ofAct.map((m) => ({ value: m.key, label: <Group gap={6} justify="center" wrap="nowrap"><span className="ellipsis">{m.label}</span><Badge size="xs" variant="light" style={{ flexShrink: 0 }}>{counts[m.key]}</Badge></Group> }))} />}
       <Grid gap="md">
         <Grid.Col span={{ base: 12, lg: 8 }}>
           <Section padding="xs">
@@ -126,14 +127,14 @@ export function MapPage() {
               </Tabs.List>
               <ScrollArea h="68vh" mt="xs" offsetScrollbars>
                 <Tabs.Panel value="party">
-                  <Text size="xs" c="dimmed" mb="xs">Gold rings: gear your planner party wears at Act {act}. Tick items as you collect them.</Text>
+                  <Text size="xs" c="dimmed" mb="xs">Gold rings: gear your party wears in Act {act}. Tick items as you collect them.</Text>
                   {party.length > 1 && (
                     <Chip.Group multiple value={party.map((b) => b.name).filter((n) => !hiddenMembers.includes(n))}
                       onChange={(shown) => setHiddenMembers(party.map((b) => b.name).filter((n) => !shown.includes(n)))}>
-                      <Group gap={4} mb="sm">{party.map((b) => <Chip key={b.uid} value={b.name} size="xs">{b.name.split(' (')[0]}</Chip>)}</Group>
+                      <Group gap={4} mb="sm">{party.map((b) => <Chip key={b.uid} value={b.name} size="xs">{memberLabel(b)}</Chip>)}</Group>
                     </Chip.Group>
                   )}
-                  {!party.length && <Text size="sm" c="dimmed">Add characters in the Party planner to see their gear here.</Text>}
+                  {!party.length && <Text size="sm" c="dimmed">Add characters on the Party page to see their gear here.</Text>}
                   <Stack gap={8}>
                     {shownGear.map((g) => (
                       <Checkbox key={g.key} size="xs" checked={collected.includes(g.key)} onChange={() => toggleCollected(g.key)}
